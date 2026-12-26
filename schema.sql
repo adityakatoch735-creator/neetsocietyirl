@@ -217,7 +217,7 @@ CREATE TABLE IF NOT EXISTS `sessions` (
   `data` TEXT,
   `updated_at` TEXT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-CREATE INDEX `ix_sessions_updated_at` ON `sessions` (`updated_at`);
+CREATE INDEX `ix_sessions_updated_at` ON `sessions` (`updated_at`(32));
 
 -- stats
 CREATE TABLE IF NOT EXISTS `stats` (
