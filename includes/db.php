@@ -390,7 +390,7 @@ function schema_tables(): array
                 'sid'        => ['str', 191],
                 'user_id'    => ['int'],
                 'data'       => ['text'],
-                'updated_at' => ['text'],
+                'updated_at' => ['str', 32],
             ],
             'pk_text' => 'sid',
             'indexes' => [['updated_at']],
