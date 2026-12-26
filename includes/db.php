@@ -40,7 +40,8 @@ function db(): PDO
             $pdo->exec("SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci");
         }
     } catch (Throwable $e) {
-        http_response_code(500);
+    error_log('Database connection failed: ' . $e->getMessage());
+    http_response_code(500);
         if (cfg('debug')) {
             exit('Database connection failed: ' . htmlspecialchars($e->getMessage())
                 . '<br><br>Fix <code>config/config.php</code>, then open <code>/install.php</code>.');
