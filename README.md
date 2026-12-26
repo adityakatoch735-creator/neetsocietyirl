@@ -1,0 +1,88 @@
+# NEET Society — free student portal
+
+A chapter-first study portal for NEET (Physics, Chemistry, Botany, Zoology): roadmap
+cards per subject, a bottom-sheet for every chapter with one-shot lectures, short notes
+and a PYQ-style practice set, plus progress, streaks, weak-chapter revision and a full
+admin content editor. **Everything is free to students** — no paywall, no upsell.
+
+Plain **PHP 8.1+ / MySQL**, no framework, no build step. Written to run on a ₹100–300/mo
+shared host. See **[DEPLOY.md](DEPLOY.md)** for setup, and the same file for troubleshooting.
+
+## Try it locally
+
+```bash
+cp config/config.sample.php config/config.php     # then set 'driver' => 'sqlite'
+php tools/seed.php && php tools/seed-questions.php   # or just open install.php
+php -S 0.0.0.0:8080 -t .
+```
+
+Open <http://127.0.0.1:8080/> and run `/install.php?token=...` (the token comes from
+`NEET_INSTALL_TOKEN`) — it asks you to choose the admin email and password. Nothing in
+this repo carries a credential: the sample config uses `change-me` placeholders and
+`config/config.php` is git-ignored. The test scripts read `ADMIN_EMAIL` / `ADMIN_PASS`
+from the environment, or from `tools/creds.local.sh` (git-ignored, never shipped).
+
+```bash
+bash tools/smoke.sh      # 74 end-to-end assertions over HTTP; exits non-zero on failure
+```
+
+## Layout
+
+| Path | What it is |
+|---|---|
+| `index.php` | public landing page |
+| `portal/roadmap.php` | student home: subject cards, streak, "do this next" |
+| `portal/subject.php?slug=physics` | unit sections + every chapter with a tick circle |
+| `portal/chapter-modal.php?id=` | the chapter sheet: lectures, notes, practice, mark done |
+| `portal/quiz.php?chapter=` · `practice.php` · `dashboard.php` · `notes.php` · `profile.php` | practice sets, answer review, analytics, notes, account |
+| `portal/api.php?do=` | JSON writes: `toggle-done`, `flag`, `log-minutes`, `submit-attempt`, `reset-progress` |
+| `portal/admin/` | content editor (`manage.php`), bulk MCQ paste (`bulk.php`), users, settings |
+| `includes/` | bootstrap, db (PDO + schema), auth, content queries, helpers, icons, views, crud |
+| `install.php` | one-time: create tables, seed the syllabus, make the admin, self-lock |
+| `schema.sql` | MySQL DDL generated from the same definition (`php tools/gen-schema.php`) |
+| `tools/` | seeders, lecture scraper, smoke suite, screenshot scripts |
+
+## Content already in the box
+
+NTA syllabus structure — 4 subjects, 24 units, 96 chapters with weightage, difficulty,
+NCERT page ranges and time estimates; **288 lecture rows carrying 193 real YouTube links**
+(one-shot / NCERT / PYQ per chapter, scraped by `tools/fetch-lectures.mjs`); a short-note
+stub per chapter; 194 MCQs with explanations and source years. Replace any of it from the
+admin panel — the seeders are idempotent and will not overwrite your edits.
+
+## Data model
+
+`users · subjects · units · chapters · lectures · notes · questions · chapter_progress ·
+practice_attempts · practice_answers · bookmarks · study_log · announcements · settings · stats`
+
+Deleting a subject/unit/chapter from the admin cascades to its children (the delete button
+tells you how many rows will go). Deleting a user removes their progress, attempts and
+answers.
+
+## How progress is scored
+
+- roadmap % = chapters done ÷ chapters in the subject
+- mastery = 60 points for finishing a chapter + up to 40 from your best quiz score
+- a chapter counts as done by practice at **≥70%** (NEET marking: +4 / −1)
+- streak = consecutive days with an activity row in `study_log`
+- "Do this next" = highest remaining NTA weightage
+
+## Not affiliated with NTA
+
+Weightage figures are approximate and study-based; the footer says so. Lecture links point
+at publicly listed YouTube videos — swap in your own from **Admin → Lectures**.
+
+## Hosting
+
+* **Shared hosting / cPanel / VPS (MySQL)** — see [DEPLOY.md](DEPLOY.md). This is the
+  zero-change path: upload, create a database, open `install.php`.
+* **Vercel free (Hobby)** — see [DEPLOY-VERCEL.md](DEPLOY-VERCEL.md). Vercel has no PHP
+  runtime, so the repo ships `Dockerfile.vercel`: Vercel builds a `php:8.3-apache` image and
+  routes traffic to it, with the data in a free MySQL-compatible TiDB Cloud Starter
+  instance. Sessions and the install lock live in SQL because serverless filesystems are
+  per-instance and read-only.
+* **Local preview, no MySQL** — `php tools/seed.php`, then
+  `php -S 0.0.0.0:8080 -t .` and open `http://localhost:8080`.
+
+Check any deployment with `BASE=https://yourdomain bash tools/smoke.sh` (87 assertions) and
+`curl -s https://yourdomain/health.php`.

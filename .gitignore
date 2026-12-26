@@ -1,0 +1,26 @@
+config/config.php
+storage/*
+!storage/.gitkeep
+assets/uploads/*
+!assets/uploads/.gitkeep
+tools/portal.sqlite*
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+node_modules/
+
+# local verification artefacts - never part of the repo or the image
+shots/
+tools/shot-*.mjs
+tools/check-card.mjs
+preview/
+
+# never track real credentials
+.env
+.env.local
+storage/.env
+*.pem
+
+# local dev credentials for the test scripts (never commit, never ship)
+tools/creds.local.sh
+tools/php
