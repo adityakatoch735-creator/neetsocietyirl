@@ -1,6 +1,7 @@
 # Some Basic Concepts in Chemistry — Lesson 2: Mole concept and stoichiometry
 
 **Content key:** che-u01-l02-mole-concept-stoichiometry  
+**Chapter key:** che-u01-mole-stoichiometry
 **Official unit:** Chemistry Unit 1 — Some Basic Concepts in Chemistry  
 **Syllabus baseline:** NEET UG 2026, provisional for NEET UG 2027  
 **Content type:** Original written lesson  
