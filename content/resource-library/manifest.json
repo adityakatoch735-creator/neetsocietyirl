@@ -41,6 +41,46 @@
       "description": "Topic recap and revision checklist.",
       "file": "chemistry/che-u01-matter-atomic-theory/revision.pdf",
       "sort_order": 10
+    },
+    {
+      "subject_slug": "chemistry",
+      "chapter_key": "che-u01-mole-stoichiometry",
+      "category": "study_material",
+      "resource_type": "complete_notes",
+      "title": "Atomic Masses, Mole Concept and Stoichiometry — Complete Notes",
+      "description": "Detailed original explanations, formulae and worked examples.",
+      "file": "chemistry/che-u01-mole-stoichiometry/complete-notes.pdf",
+      "sort_order": 10
+    },
+    {
+      "subject_slug": "chemistry",
+      "chapter_key": "che-u01-mole-stoichiometry",
+      "category": "practice",
+      "resource_type": "dpp",
+      "title": "Atomic Masses, Mole Concept and Stoichiometry — DPP",
+      "description": "15 original numerical and conceptual exercises with answer key.",
+      "file": "chemistry/che-u01-mole-stoichiometry/dpp.pdf",
+      "sort_order": 20
+    },
+    {
+      "subject_slug": "chemistry",
+      "chapter_key": "che-u01-mole-stoichiometry",
+      "category": "practice",
+      "resource_type": "neet_mcqs",
+      "title": "Atomic Masses, Mole Concept and Stoichiometry — Original NEET-style MCQs",
+      "description": "15 original single-correct questions with explanations; not official PYQs.",
+      "file": "chemistry/che-u01-mole-stoichiometry/neet-mcqs.pdf",
+      "sort_order": 30
+    },
+    {
+      "subject_slug": "chemistry",
+      "chapter_key": "che-u01-mole-stoichiometry",
+      "category": "revision",
+      "resource_type": "quick_revision",
+      "title": "Atomic Masses, Mole Concept and Stoichiometry — Quick Revision",
+      "description": "Formula sheet, problem-solving sequence and recall checks.",
+      "file": "chemistry/che-u01-mole-stoichiometry/revision.pdf",
+      "sort_order": 10
     }
   ]
 }
