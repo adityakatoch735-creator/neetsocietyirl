@@ -78,10 +78,12 @@ echo "  info: first chapter id=$CID"
 
 echo "== 6. chapter modal =="
 M=$(curl -sL -b $J -c $J "$BASE/portal/chapter-modal.php?id=$CID")
-chk "modal has lecture rows" "$M" 'class="lecture-row'
-chk "modal has youtube link" "$M" 'youtube.com'
-chk "modal has notes" "$M" 'Short notes'
-case "$M" in *"Start practice"*|*"No question set yet"*) ok "modal practice block present";; *) no "modal practice block present";; esac
+chk "modal has study material section" "$M" 'Study material'
+chk "modal has lecture section" "$M" 'Lectures'
+chk "modal has practice section" "$M" 'Practice'
+chk "modal has revision section" "$M" 'Revision'
+chk "modal has empty subsection labels" "$M" 'chapter-subsection-empty'
+case "$M" in *"Start practice"*|*"No question set yet"*) no "legacy practice block is hidden";; *) ok "legacy practice block is hidden";; esac
 chk "mark-as-done button" "$M" 'data-done='
 THUMB=$(printf '%s' "$M" | grep -oE 'i\.ytimg\.com/vi/[A-Za-z0-9_-]{11}' | head -1)
 echo "  info: hero thumbnail=$THUMB"
