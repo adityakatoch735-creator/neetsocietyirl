@@ -36,8 +36,9 @@
       "one_shot": "https://www.youtube.com/watch?v=itpAp-AVHvI"
     },
     "9": {
-      "playlist": "https://www.youtube.com/watch?v=5S5Wu7GG2JI",
-      "one_shot": "https://www.youtube.com/watch?v=HEbtSbtLtAM"
+      "lecture_1": "https://www.youtube.com/watch?v=5S5Wu7GG2JI",
+      "lecture_2": "https://www.youtube.com/watch?v=HEbtSbtLtAM",
+      "one_shot": "https://www.youtube.com/watch?v=FJ8ST6ac6Mg"
     },
     "10": {
       "playlist": "https://www.youtube.com/watch?list=PLF_7kfnwLFCEvhpUaPoDQvhPwug0aZ1R4&v=mphn5DiugP4",
@@ -58,7 +59,8 @@
     "14": {
       "playlist": "https://www.youtube.com/watch?list=PLF_7kfnwLFCE6mi_so22MJJ988uaHBJaQ&v=svd52GIjvDU",
       "playlist_2": "https://www.youtube.com/watch?list=PLF_7kfnwLFCELMB-TfYgbfAN2nuP-z4t5&v=0X2ZRsOqBms",
-      "one_shot": "https://www.youtube.com/watch?v=qPVoaN0Mxkg"
+      "one_shot": "https://www.youtube.com/watch?v=qPVoaN0Mxkg",
+      "one_shot_2": "https://www.youtube.com/watch?v=t_2V7-gN6Fw"
     },
     "15": {
       "playlist": "https://www.youtube.com/watch?list=PLF_7kfnwLFCEmTm6t7akZcPRExU6wuVAU&v=K9Fa4UW704g",
