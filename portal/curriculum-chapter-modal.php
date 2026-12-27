@@ -55,10 +55,10 @@ $chapterContentFiles = [];
 $contentDir = dirname(__DIR__) . '/content/lecture-library/' . ($subjectSlug === 'botany' || $subjectSlug === 'zoology' ? 'biology' : $subjectSlug);
 foreach ((glob($contentDir . '/*.md') ?: []) as $contentFile) {
     $contentBody = file_get_contents($contentFile);
-    if (!is_string($contentBody) || !preg_match('/^\\*\\*Chapter key:\\*\\*\\s*' . preg_quote($key, '/') . '\\s*$/m', $contentBody)) continue;
-    preg_match('/^#\\s+(.+)$/m', $contentBody, $contentTitle);
-    preg_match('/^\\*\\*Content key:\\*\\*\\s*(.+)$/m', $contentBody, $contentKey);
-    preg_match('/^\\*\\*Content type:\\*\\*\\s*(.+)$/m', $contentBody, $contentType);
+    if (!is_string($contentBody) || !preg_match('/^\*\*Chapter key:\*\*\s*' . preg_quote($key, '/') . '\s*$/m', $contentBody)) continue;
+    preg_match('/^#\s+(.+)$/m', $contentBody, $contentTitle);
+    preg_match('/^\*\*Content key:\*\*\s*(.+)$/m', $contentBody, $contentKey);
+    preg_match('/^\*\*Content type:\*\*\s*(.+)$/m', $contentBody, $contentType);
     $chapterContentFiles[] = [
         'title' => trim($contentTitle[1] ?? basename($contentFile, '.md')),
         'content_key' => trim($contentKey[1] ?? ''),
@@ -66,8 +66,6 @@ foreach ((glob($contentDir . '/*.md') ?: []) as $contentFile) {
     ];
 }
 usort($chapterContentFiles, static fn($a, $b) => strcmp($a['content_key'], $b['content_key']));
-foreach ($chapterContentFiles as $contentIndex => &$contentItem) { $contentItem['content_index'] = $contentIndex; }
-unset($contentItem);
 foreach ($chapterContentFiles as $contentIndex => &$contentItem) { $contentItem['content_index'] = $contentIndex; }
 unset($contentItem);
 $chapterResourceRows = [];
