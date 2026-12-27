@@ -51,7 +51,7 @@ function b2_upload_pdf(string $tmpPath, string $objectKey, string $mime = 'appli
     $path = b2_object_path($c['bucket'], $objectKey);
     $canonicalHeaders = "host:" . $c['host'] . "\n"
         . "x-amz-content-sha256:" . $payloadHash . "\n"
-        . "x-amz-date:" . $amzDate . "\n";
+        . "x-amz-date:" . $amzDate;
     $signedHeaders = 'host;x-amz-content-sha256;x-amz-date';
     $canonicalRequest = "PUT\n" . $path . "\n\n" . $canonicalHeaders . "\n" . $signedHeaders . "\n" . $payloadHash;
     $scope = $date . '/' . $c['region'] . '/s3/aws4_request';
@@ -104,7 +104,7 @@ function b2_presigned_get_url(string $objectKey, int $expires = 3600): string
         $queryParts[] = rawurlencode($name) . '=' . rawurlencode($value);
     }
     $canonicalQuery = implode('&', $queryParts);
-    $canonicalRequest = "GET\n" . $path . "\n" . $canonicalQuery . "\nhost:" . $c['host'] . "\n\nhost\nUNSIGNED-PAYLOAD";
+    $canonicalRequest = "GET\n" . $path . "\n" . $canonicalQuery . "\nhost:" . $c['host'] . "\nhost\nUNSIGNED-PAYLOAD";
     $stringToSign = "AWS4-HMAC-SHA256\n" . $amzDate . "\n" . $scope . "\n" . hash('sha256', $canonicalRequest);
     $signature = hash_hmac('sha256', $stringToSign, b2_signing_key($c['secret'], $date, $c['region']));
     return $c['endpoint'] . $path . '?' . $canonicalQuery . '&X-Amz-Signature=' . $signature;
