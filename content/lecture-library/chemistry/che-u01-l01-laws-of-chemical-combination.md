@@ -1,6 +1,7 @@
 # Some Basic Concepts in Chemistry — Lesson 1: Laws of chemical combination
 
 **Content key:** che-u01-l01-laws-of-chemical-combination  
+**Chapter key:** che-u01-matter-atomic-theory
 **Official unit:** Chemistry Unit 1 — Some Basic Concepts in Chemistry  
 **Syllabus baseline:** NEET UG 2026, provisional for NEET UG 2027  
 **Content type:** Original written lesson  
