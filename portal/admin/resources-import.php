@@ -13,6 +13,7 @@ $errors = [];
 $messages = [];
 $batchSize = 8;
 $offset = max(0, (int) ($_GET['offset'] ?? 0));
+$autoImport = (($_POST['auto'] ?? '0') === '1');
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_check();
@@ -102,15 +103,20 @@ require __DIR__ . '/_top.php';
  <?php if ($errors): ?><div class="alert err"><?php foreach ($errors as $error): ?><div><?= e($error) ?></div><?php endforeach; ?></div><?php endif; ?>
  <?php if ($messages): ?><div class="alert ok"><?php foreach ($messages as $message): ?><div><?= e($message) ?></div><?php endforeach; ?></div><?php endif; ?>
  <?php if ($hasMore): ?>
- <form method="post" class="form">
+ <form method="post" class="form" id="repository-import-form">
   <?= csrf_field() ?>
   <input type="hidden" name="offset" value="<?= (int) $offset ?>">
-  <button class="btn btn-primary" type="submit">Import next <?= (int) min($batchSize, $total - $done) ?> PDFs</button>
+  <input type="hidden" name="auto" value="1">
+  <button class="btn btn-primary" type="submit"><?= $autoImport ? 'Continue importing…' : 'Start full PDF import' ?> (next <?= (int) min($batchSize, $total - $done) ?>)</button>
  </form>
  <?php elseif ($total > 0): ?>
  <p class="muted">All manifest entries have been processed. You can click the import button again after adding more PDFs to GitHub; existing entries are updated rather than duplicated.</p>
  <?php else: ?>
  <p class="muted">No PDFs are listed yet. Once the PDF files and manifest are committed to GitHub, they will appear here automatically after the next Render deployment.</p>
+ <?php endif; ?>
+ <?php if ($autoImport && $hasMore && !$errors): ?>
+ <p class="muted">Import is continuing automatically in small batches. Keep this page open until it finishes.</p>
+ <script>window.setTimeout(function(){var f=document.getElementById('repository-import-form');if(f)f.requestSubmit();},900);</script>
  <?php endif; ?>
  <p><a class="mini-link" href="<?= e(url('portal/admin/resources-index.php')) ?>">← Back to resource manager</a></p>
 </div>
