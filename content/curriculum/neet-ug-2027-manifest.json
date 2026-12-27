@@ -23,6 +23,22 @@
       "official_unit_name": "Physics and Measurement",
       "app_subjects": [
         "physics"
+      ],
+      "app_chapters": [
+        {
+          "key": "phy-u01-measurements",
+          "name": "Units, Dimensions and Measurement",
+          "app_subjects": [
+            "physics"
+          ],
+          "topics": [
+            "Systems of units and SI units",
+            "Fundamental and derived units",
+            "Least count and measurement instruments",
+            "Significant figures and errors in measurement",
+            "Dimensions of physical quantities and dimensional analysis"
+          ]
+        }
       ]
     },
     {
@@ -32,6 +48,36 @@
       "official_unit_name": "Kinematics",
       "app_subjects": [
         "physics"
+      ],
+      "app_chapters": [
+        {
+          "key": "phy-u02-motion-1d",
+          "name": "Motion in a Straight Line",
+          "app_subjects": [
+            "physics"
+          ],
+          "topics": [
+            "Frame of reference and position",
+            "Distance, displacement, speed and velocity",
+            "Uniform and non-uniform motion",
+            "Acceleration and equations of uniformly accelerated motion",
+            "Position-time and velocity-time graphs"
+          ]
+        },
+        {
+          "key": "phy-u02-vectors-projectiles",
+          "name": "Vectors and Motion in a Plane",
+          "app_subjects": [
+            "physics"
+          ],
+          "topics": [
+            "Scalars and vectors",
+            "Vector addition, subtraction and products",
+            "Unit vectors and resolution of vectors",
+            "Relative velocity",
+            "Projectile motion and uniform circular motion"
+          ]
+        }
       ]
     },
     {
@@ -41,6 +87,34 @@
       "official_unit_name": "Laws of Motion",
       "app_subjects": [
         "physics"
+      ],
+      "app_chapters": [
+        {
+          "key": "phy-u03-newton-laws",
+          "name": "Newton's Laws and Momentum",
+          "app_subjects": [
+            "physics"
+          ],
+          "topics": [
+            "Inertia and Newton's three laws",
+            "Momentum and impulse",
+            "Conservation of linear momentum",
+            "Equilibrium of concurrent forces"
+          ]
+        },
+        {
+          "key": "phy-u03-friction-circular",
+          "name": "Friction and Circular Motion",
+          "app_subjects": [
+            "physics"
+          ],
+          "topics": [
+            "Static, kinetic and rolling friction",
+            "Laws of friction",
+            "Centripetal force",
+            "Vehicle on level and banked circular roads"
+          ]
+        }
       ]
     },
     {
@@ -50,6 +124,34 @@
       "official_unit_name": "Work, Energy, and Power",
       "app_subjects": [
         "physics"
+      ],
+      "app_chapters": [
+        {
+          "key": "phy-u04-work-energy",
+          "name": "Work, Energy and Power",
+          "app_subjects": [
+            "physics"
+          ],
+          "topics": [
+            "Work by constant and variable forces",
+            "Kinetic and potential energy",
+            "Work-energy theorem and power",
+            "Spring potential energy",
+            "Conservation of mechanical energy; conservative and non-conservative forces"
+          ]
+        },
+        {
+          "key": "phy-u04-collisions",
+          "name": "Vertical Circular Motion and Collisions",
+          "app_subjects": [
+            "physics"
+          ],
+          "topics": [
+            "Motion in a vertical circle",
+            "Elastic and inelastic collisions in one dimension",
+            "Collisions in two dimensions"
+          ]
+        }
       ]
     },
     {
@@ -59,6 +161,35 @@
       "official_unit_name": "Rotational Motion",
       "app_subjects": [
         "physics"
+      ],
+      "app_chapters": [
+        {
+          "key": "phy-u05-com",
+          "name": "Centre of Mass and Rotational Dynamics",
+          "app_subjects": [
+            "physics"
+          ],
+          "topics": [
+            "Centre of mass of particle systems and rigid bodies",
+            "Rotational variables and equations of motion",
+            "Torque and angular momentum",
+            "Conservation of angular momentum"
+          ]
+        },
+        {
+          "key": "phy-u05-inertia-equilibrium",
+          "name": "Moment of Inertia and Rigid-Body Equilibrium",
+          "app_subjects": [
+            "physics"
+          ],
+          "topics": [
+            "Moment of inertia and radius of gyration",
+            "Standard moments of inertia",
+            "Parallel and perpendicular axis theorems",
+            "Equilibrium of rigid bodies",
+            "Comparison of linear and rotational motion"
+          ]
+        }
       ]
     },
     {
@@ -68,6 +199,33 @@
       "official_unit_name": "Gravitation",
       "app_subjects": [
         "physics"
+      ],
+      "app_chapters": [
+        {
+          "key": "phy-u06-gravitation-field",
+          "name": "Gravitation and Gravitational Field",
+          "app_subjects": [
+            "physics"
+          ],
+          "topics": [
+            "Universal law of gravitation",
+            "Acceleration due to gravity and variation with altitude and depth",
+            "Kepler's laws of planetary motion"
+          ]
+        },
+        {
+          "key": "phy-u06-satellites",
+          "name": "Gravitational Potential and Satellites",
+          "app_subjects": [
+            "physics"
+          ],
+          "topics": [
+            "Gravitational potential energy and potential",
+            "Escape velocity",
+            "Orbital velocity and satellite motion",
+            "Time period and energy of satellites"
+          ]
+        }
       ]
     },
     {
@@ -77,6 +235,38 @@
       "official_unit_name": "Properties of Solids and Liquids",
       "app_subjects": [
         "physics"
+      ],
+      "app_chapters": [
+        {
+          "key": "phy-u07-elasticity-fluids",
+          "name": "Elasticity and Fluid Mechanics",
+          "app_subjects": [
+            "physics"
+          ],
+          "topics": [
+            "Elastic behaviour and stress-strain relationship",
+            "Hooke's law and elastic moduli",
+            "Pressure in fluids and Pascal's law",
+            "Viscosity, Stokes' law and terminal velocity",
+            "Streamline and turbulent flow; critical velocity",
+            "Bernoulli's principle and applications"
+          ]
+        },
+        {
+          "key": "phy-u07-surface-thermal",
+          "name": "Surface Tension and Thermal Properties",
+          "app_subjects": [
+            "physics"
+          ],
+          "topics": [
+            "Surface energy, surface tension and angle of contact",
+            "Excess pressure, drops, bubbles and capillary rise",
+            "Heat, temperature and thermal expansion",
+            "Specific heat capacity and calorimetry",
+            "Change of state and latent heat",
+            "Conduction, convection and radiation"
+          ]
+        }
       ]
     },
     {
@@ -86,6 +276,32 @@
       "official_unit_name": "Thermodynamics",
       "app_subjects": [
         "physics"
+      ],
+      "app_chapters": [
+        {
+          "key": "phy-u08-thermodynamic-laws",
+          "name": "Thermal Equilibrium and First Law",
+          "app_subjects": [
+            "physics"
+          ],
+          "topics": [
+            "Thermal equilibrium and Zeroth law",
+            "Temperature, heat, work and internal energy",
+            "First law of thermodynamics",
+            "Isothermal and adiabatic processes"
+          ]
+        },
+        {
+          "key": "phy-u08-second-law",
+          "name": "Second Law of Thermodynamics",
+          "app_subjects": [
+            "physics"
+          ],
+          "topics": [
+            "Reversible and irreversible processes",
+            "Second law and direction of thermodynamic processes"
+          ]
+        }
       ]
     },
     {
@@ -95,6 +311,23 @@
       "official_unit_name": "Kinetic Theory of Gases",
       "app_subjects": [
         "physics"
+      ],
+      "app_chapters": [
+        {
+          "key": "phy-u09-gas-kinetic",
+          "name": "Kinetic Theory of Gases",
+          "app_subjects": [
+            "physics"
+          ],
+          "topics": [
+            "Equation of state of an ideal gas",
+            "Work done in compressing a gas",
+            "Kinetic theory assumptions and pressure",
+            "Kinetic interpretation of temperature and RMS speed",
+            "Degrees of freedom and equipartition of energy",
+            "Specific heat capacities, mean free path and Avogadro's number"
+          ]
+        }
       ]
     },
     {
@@ -104,6 +337,37 @@
       "official_unit_name": "Oscillations and Waves",
       "app_subjects": [
         "physics"
+      ],
+      "app_chapters": [
+        {
+          "key": "phy-u10-shm",
+          "name": "Oscillations and Simple Harmonic Motion",
+          "app_subjects": [
+            "physics"
+          ],
+          "topics": [
+            "Periodic motion, time period and frequency",
+            "Displacement-time functions and phase",
+            "SHM equation and characteristics",
+            "Spring-mass system and restoring force",
+            "Energy in SHM",
+            "Simple pendulum and time period"
+          ]
+        },
+        {
+          "key": "phy-u10-wave-motion",
+          "name": "Wave Motion and Superposition",
+          "app_subjects": [
+            "physics"
+          ],
+          "topics": [
+            "Longitudinal and transverse waves",
+            "Speed and displacement relation of progressive waves",
+            "Superposition and reflection of waves",
+            "Standing waves in strings and organ pipes",
+            "Fundamental modes, harmonics and beats"
+          ]
+        }
       ]
     },
     {
@@ -113,6 +377,48 @@
       "official_unit_name": "Electrostatics",
       "app_subjects": [
         "physics"
+      ],
+      "app_chapters": [
+        {
+          "key": "phy-u11-charge-field",
+          "name": "Electric Charges and Electric Field",
+          "app_subjects": [
+            "physics"
+          ],
+          "topics": [
+            "Electric charge and conservation of charge",
+            "Coulomb's law and superposition",
+            "Continuous charge distributions",
+            "Electric field and field lines",
+            "Electric dipole, dipole field and torque"
+          ]
+        },
+        {
+          "key": "phy-u11-gauss-potential",
+          "name": "Gauss's Law and Electric Potential",
+          "app_subjects": [
+            "physics"
+          ],
+          "topics": [
+            "Electric flux and Gauss's law applications",
+            "Electric potential and potential difference",
+            "Equipotential surfaces and potential energy",
+            "Conductors, insulators, dielectrics and polarization"
+          ]
+        },
+        {
+          "key": "phy-u11-capacitors",
+          "name": "Capacitance and Capacitors",
+          "app_subjects": [
+            "physics"
+          ],
+          "topics": [
+            "Capacitance and parallel-plate capacitor",
+            "Series and parallel combinations",
+            "Dielectric effect",
+            "Energy stored in a capacitor"
+          ]
+        }
       ]
     },
     {
@@ -122,6 +428,35 @@
       "official_unit_name": "Current Electricity",
       "app_subjects": [
         "physics"
+      ],
+      "app_chapters": [
+        {
+          "key": "phy-u12-current-basics",
+          "name": "Electric Current and Resistance",
+          "app_subjects": [
+            "physics"
+          ],
+          "topics": [
+            "Electric current, drift velocity and mobility",
+            "Ohm's law and V-I characteristics",
+            "Resistance, resistivity and conductivity",
+            "Electrical energy and power",
+            "Series and parallel resistors; temperature dependence"
+          ]
+        },
+        {
+          "key": "phy-u12-circuits",
+          "name": "Cells and Circuit Laws",
+          "app_subjects": [
+            "physics"
+          ],
+          "topics": [
+            "EMF, potential difference and internal resistance",
+            "Cells in series and parallel",
+            "Kirchhoff's laws and applications",
+            "Wheatstone bridge and metre bridge"
+          ]
+        }
       ]
     },
     {
@@ -131,6 +466,35 @@
       "official_unit_name": "Magnetic Effects of Current and Magnetism",
       "app_subjects": [
         "physics"
+      ],
+      "app_chapters": [
+        {
+          "key": "phy-u13-magnetic-field-current",
+          "name": "Magnetic Field Due to Currents",
+          "app_subjects": [
+            "physics"
+          ],
+          "topics": [
+            "Biot-Savart law and circular loop",
+            "Ampere's law, straight wire and solenoid",
+            "Force on moving charges in electric and magnetic fields",
+            "Force between parallel current-carrying conductors"
+          ]
+        },
+        {
+          "key": "phy-u13-magnetic-moment",
+          "name": "Magnetic Forces and Magnetic Materials",
+          "app_subjects": [
+            "physics"
+          ],
+          "topics": [
+            "Force and torque on current loops",
+            "Moving-coil galvanometer and conversion to ammeter/voltmeter",
+            "Current loop and magnetic dipole moment",
+            "Bar magnet and magnetic field on axial/equatorial lines",
+            "Para-, dia- and ferromagnetism; temperature effects"
+          ]
+        }
       ]
     },
     {
@@ -140,6 +504,34 @@
       "official_unit_name": "Electromagnetic Induction and Alternating Currents",
       "app_subjects": [
         "physics"
+      ],
+      "app_chapters": [
+        {
+          "key": "phy-u14-induction",
+          "name": "Electromagnetic Induction",
+          "app_subjects": [
+            "physics"
+          ],
+          "topics": [
+            "Faraday's law and induced EMF/current",
+            "Lenz's law and eddy currents",
+            "Self and mutual inductance"
+          ]
+        },
+        {
+          "key": "phy-u14-ac-circuits",
+          "name": "Alternating Current and Applications",
+          "app_subjects": [
+            "physics"
+          ],
+          "topics": [
+            "AC peak and RMS values",
+            "Reactance and impedance",
+            "Series LCR circuit and resonance",
+            "Power in AC circuits and wattless current",
+            "AC generator and transformer"
+          ]
+        }
       ]
     },
     {
@@ -149,6 +541,21 @@
       "official_unit_name": "Electromagnetic Waves",
       "app_subjects": [
         "physics"
+      ],
+      "app_chapters": [
+        {
+          "key": "phy-u15-em-waves",
+          "name": "Electromagnetic Waves and Spectrum",
+          "app_subjects": [
+            "physics"
+          ],
+          "topics": [
+            "Displacement current",
+            "Nature and transverse character of electromagnetic waves",
+            "Electromagnetic spectrum: radio to gamma rays",
+            "Applications of electromagnetic waves"
+          ]
+        }
       ]
     },
     {
@@ -158,6 +565,38 @@
       "official_unit_name": "Optics",
       "app_subjects": [
         "physics"
+      ],
+      "app_chapters": [
+        {
+          "key": "phy-u16-geometrical-optics",
+          "name": "Ray Optics and Optical Instruments",
+          "app_subjects": [
+            "physics"
+          ],
+          "topics": [
+            "Reflection and spherical mirrors; mirror formula",
+            "Refraction at plane and spherical surfaces",
+            "Thin lens formula, lens maker formula and magnification",
+            "Total internal reflection and applications",
+            "Power and combination of lenses",
+            "Prism, microscope and astronomical telescope"
+          ]
+        },
+        {
+          "key": "phy-u16-wave-optics",
+          "name": "Wave Optics",
+          "app_subjects": [
+            "physics"
+          ],
+          "topics": [
+            "Wavefront and Huygens' principle",
+            "Reflection and refraction using Huygens' principle",
+            "Interference and Young's double-slit experiment",
+            "Coherent sources and fringe width",
+            "Single-slit diffraction",
+            "Polarisation, Brewster's law and Polaroids"
+          ]
+        }
       ]
     },
     {
@@ -167,6 +606,32 @@
       "official_unit_name": "Dual Nature of Matter and Radiation",
       "app_subjects": [
         "physics"
+      ],
+      "app_chapters": [
+        {
+          "key": "phy-u17-photoelectric",
+          "name": "Photoelectric Effect and Particle Nature of Light",
+          "app_subjects": [
+            "physics"
+          ],
+          "topics": [
+            "Dual nature of radiation",
+            "Hertz and Lenard observations",
+            "Photoelectric effect and Einstein's equation",
+            "Particle nature of light"
+          ]
+        },
+        {
+          "key": "phy-u17-matter-waves",
+          "name": "Matter Waves",
+          "app_subjects": [
+            "physics"
+          ],
+          "topics": [
+            "Wave nature of particles",
+            "de Broglie relation"
+          ]
+        }
       ]
     },
     {
@@ -176,6 +641,33 @@
       "official_unit_name": "Atoms and Nuclei",
       "app_subjects": [
         "physics"
+      ],
+      "app_chapters": [
+        {
+          "key": "phy-u18-atomic-model",
+          "name": "Atomic Models and Spectra",
+          "app_subjects": [
+            "physics"
+          ],
+          "topics": [
+            "Alpha-particle scattering and Rutherford model",
+            "Bohr model and energy levels",
+            "Hydrogen spectrum"
+          ]
+        },
+        {
+          "key": "phy-u18-nuclear-physics",
+          "name": "Nuclear Physics",
+          "app_subjects": [
+            "physics"
+          ],
+          "topics": [
+            "Composition and size of nucleus",
+            "Atomic masses and mass-energy relation",
+            "Mass defect and binding energy per nucleon",
+            "Nuclear fission and fusion"
+          ]
+        }
       ]
     },
     {
@@ -185,6 +677,33 @@
       "official_unit_name": "Electronic Devices",
       "app_subjects": [
         "physics"
+      ],
+      "app_chapters": [
+        {
+          "key": "phy-u19-semiconductors",
+          "name": "Semiconductors and Diodes",
+          "app_subjects": [
+            "physics"
+          ],
+          "topics": [
+            "Semiconductor basics and p-n junction diode",
+            "I-V characteristics in forward and reverse bias",
+            "Diode as rectifier",
+            "LED, photodiode and solar cell",
+            "Zener diode and voltage regulation"
+          ]
+        },
+        {
+          "key": "phy-u19-logic-gates",
+          "name": "Digital Logic Gates",
+          "app_subjects": [
+            "physics"
+          ],
+          "topics": [
+            "OR, AND and NOT gates",
+            "NAND and NOR gates"
+          ]
+        }
       ]
     },
     {
@@ -194,6 +713,38 @@
       "official_unit_name": "Experimental Skills",
       "app_subjects": [
         "physics"
+      ],
+      "app_chapters": [
+        {
+          "key": "phy-u20-measurement-practicals",
+          "name": "Measurement and Mechanics Experiments",
+          "app_subjects": [
+            "physics"
+          ],
+          "topics": [
+            "Vernier calipers and screw gauge",
+            "Simple pendulum and energy dissipation",
+            "Metre scale and principle of moments",
+            "Young's modulus experiment",
+            "Surface tension and viscosity experiments",
+            "Resonance tube and specific heat capacity"
+          ]
+        },
+        {
+          "key": "phy-u20-electric-optics-practicals",
+          "name": "Electricity and Optics Experiments",
+          "app_subjects": [
+            "physics"
+          ],
+          "topics": [
+            "Resistivity by metre bridge and resistance by Ohm's law",
+            "Galvanometer resistance and figure of merit",
+            "Focal length of mirrors and lens by parallax",
+            "Prism deviation and refractive index of glass slab",
+            "p-n junction and Zener diode characteristics",
+            "Identification of diode, LED, resistor and capacitor"
+          ]
+        }
       ]
     },
     {
@@ -203,6 +754,34 @@
       "official_unit_name": "Some Basic Concepts in Chemistry",
       "app_subjects": [
         "chemistry"
+      ],
+      "app_chapters": [
+        {
+          "key": "che-u01-matter-atomic-theory",
+          "name": "Matter, Atoms and Laws of Chemical Combination",
+          "app_subjects": [
+            "chemistry"
+          ],
+          "topics": [
+            "Nature and classification of matter",
+            "Dalton's atomic theory",
+            "Atoms, molecules, elements and compounds",
+            "Laws of chemical combination"
+          ]
+        },
+        {
+          "key": "che-u01-mole-stoichiometry",
+          "name": "Atomic Masses, Mole Concept and Stoichiometry",
+          "app_subjects": [
+            "chemistry"
+          ],
+          "topics": [
+            "Atomic and molecular masses; molar mass",
+            "Mole concept and percentage composition",
+            "Empirical and molecular formulae",
+            "Chemical equations and stoichiometric calculations"
+          ]
+        }
       ]
     },
     {
@@ -212,6 +791,36 @@
       "official_unit_name": "Atomic Structure",
       "app_subjects": [
         "chemistry"
+      ],
+      "app_chapters": [
+        {
+          "key": "che-u02-radiation-bohr",
+          "name": "Radiation, Photoelectric Effect and Bohr Model",
+          "app_subjects": [
+            "chemistry"
+          ],
+          "topics": [
+            "Electromagnetic radiation and photoelectric effect",
+            "Hydrogen spectrum",
+            "Bohr postulates, orbit radii and energy levels",
+            "Limitations of Bohr model"
+          ]
+        },
+        {
+          "key": "che-u02-quantum-model",
+          "name": "Quantum Mechanical Model and Electronic Configuration",
+          "app_subjects": [
+            "chemistry"
+          ],
+          "topics": [
+            "Dual nature and de Broglie relation",
+            "Heisenberg uncertainty principle",
+            "Quantum mechanical model and orbitals",
+            "Ψ and Ψ² for 1s and 2s orbitals",
+            "Quantum numbers and orbital shapes",
+            "Aufbau, Pauli and Hund rules; electronic configuration"
+          ]
+        }
       ]
     },
     {
@@ -221,6 +830,47 @@
       "official_unit_name": "Chemical Bonding and Molecular Structure",
       "app_subjects": [
         "chemistry"
+      ],
+      "app_chapters": [
+        {
+          "key": "che-u03-ionic-bonding",
+          "name": "Ionic Bonding and Lattice Enthalpy",
+          "app_subjects": [
+            "chemistry"
+          ],
+          "topics": [
+            "Lewis approach and ionic bond formation",
+            "Factors affecting ionic bond formation",
+            "Lattice enthalpy calculations"
+          ]
+        },
+        {
+          "key": "che-u03-covalent-vbt",
+          "name": "Covalent Bonding and Valence Bond Theory",
+          "app_subjects": [
+            "chemistry"
+          ],
+          "topics": [
+            "Electronegativity, Fajan's rule and dipole moment",
+            "VSEPR theory and molecular shapes",
+            "Valence bond theory and hybridisation",
+            "Resonance"
+          ]
+        },
+        {
+          "key": "che-u03-molecular-orbital",
+          "name": "Molecular Orbital and Other Bonding",
+          "app_subjects": [
+            "chemistry"
+          ],
+          "topics": [
+            "LCAO and bonding/antibonding orbitals",
+            "Sigma and pi bonds",
+            "MO configurations of homonuclear diatomic molecules",
+            "Bond order, bond length and bond energy",
+            "Metallic bonding and hydrogen bonding"
+          ]
+        }
       ]
     },
     {
@@ -230,6 +880,36 @@
       "official_unit_name": "Chemical Thermodynamics",
       "app_subjects": [
         "chemistry"
+      ],
+      "app_chapters": [
+        {
+          "key": "che-u04-thermo-basics",
+          "name": "Thermodynamic Systems and First Law",
+          "app_subjects": [
+            "chemistry"
+          ],
+          "topics": [
+            "System, surroundings and thermodynamic properties",
+            "State functions and types of processes",
+            "Heat, work, internal energy and enthalpy",
+            "Heat capacity and molar heat capacity",
+            "First law and Hess's law"
+          ]
+        },
+        {
+          "key": "che-u04-enthalpy-spontaneity",
+          "name": "Enthalpy, Entropy and Gibbs Energy",
+          "app_subjects": [
+            "chemistry"
+          ],
+          "topics": [
+            "Enthalpies of bond dissociation, combustion and formation",
+            "Atomisation, sublimation and phase transition enthalpies",
+            "Hydration, ionisation and solution enthalpies",
+            "Second law and spontaneity",
+            "Entropy of universe, Gibbs energy and equilibrium constant"
+          ]
+        }
       ]
     },
     {
@@ -239,6 +919,35 @@
       "official_unit_name": "Solutions",
       "app_subjects": [
         "chemistry"
+      ],
+      "app_chapters": [
+        {
+          "key": "che-u05-concentration",
+          "name": "Concentration Terms and Solution Vapour Pressure",
+          "app_subjects": [
+            "chemistry"
+          ],
+          "topics": [
+            "Molarity, molality and mole fraction",
+            "Mass and volume percentage",
+            "Vapour pressure and Raoult's law",
+            "Ideal and non-ideal solutions; composition plots"
+          ]
+        },
+        {
+          "key": "che-u05-colligative",
+          "name": "Colligative Properties and Molar Mass",
+          "app_subjects": [
+            "chemistry"
+          ],
+          "topics": [
+            "Relative lowering of vapour pressure",
+            "Elevation of boiling point and depression of freezing point",
+            "Osmotic pressure",
+            "Molar mass determination",
+            "Abnormal molar mass and van't Hoff factor"
+          ]
+        }
       ]
     },
     {
@@ -248,6 +957,48 @@
       "official_unit_name": "Equilibrium",
       "app_subjects": [
         "chemistry"
+      ],
+      "app_chapters": [
+        {
+          "key": "che-u06-physical-equilibrium",
+          "name": "Dynamic and Physical Equilibrium",
+          "app_subjects": [
+            "chemistry"
+          ],
+          "topics": [
+            "Meaning and characteristics of dynamic equilibrium",
+            "Solid-liquid, liquid-gas and solid-gas equilibria",
+            "Henry's law"
+          ]
+        },
+        {
+          "key": "che-u06-chemical-equilibrium",
+          "name": "Chemical Equilibrium",
+          "app_subjects": [
+            "chemistry"
+          ],
+          "topics": [
+            "Law of chemical equilibrium and Kp/Kc",
+            "Relationship of Gibbs energy with equilibrium",
+            "Effects of concentration, pressure, temperature and catalyst",
+            "Le Chatelier's principle"
+          ]
+        },
+        {
+          "key": "che-u06-ionic-equilibrium",
+          "name": "Ionic Equilibrium",
+          "app_subjects": [
+            "chemistry"
+          ],
+          "topics": [
+            "Strong and weak electrolytes; ionisation",
+            "Arrhenius, Brønsted-Lowry and Lewis acids/bases",
+            "Ionisation constants and pH",
+            "Common-ion effect and salt hydrolysis",
+            "Solubility product and sparingly soluble salts",
+            "Buffer solutions"
+          ]
+        }
       ]
     },
     {
@@ -257,6 +1008,48 @@
       "official_unit_name": "Redox Reactions and Electrochemistry",
       "app_subjects": [
         "chemistry"
+      ],
+      "app_chapters": [
+        {
+          "key": "che-u07-redox",
+          "name": "Redox Reactions and Oxidation Numbers",
+          "app_subjects": [
+            "chemistry"
+          ],
+          "topics": [
+            "Electronic concepts of oxidation and reduction",
+            "Oxidation number rules",
+            "Balancing redox reactions"
+          ]
+        },
+        {
+          "key": "che-u07-conductance",
+          "name": "Conductance in Electrolytic Solutions",
+          "app_subjects": [
+            "chemistry"
+          ],
+          "topics": [
+            "Electrolytic and metallic conduction",
+            "Conductance and molar conductivity",
+            "Variation with concentration",
+            "Kohlrausch's law and applications"
+          ]
+        },
+        {
+          "key": "che-u07-electrochemical-cells",
+          "name": "Electrochemical Cells and Applications",
+          "app_subjects": [
+            "chemistry"
+          ],
+          "topics": [
+            "Electrolytic and galvanic cells",
+            "Electrodes and electrode potentials",
+            "Cell reactions, EMF and measurement",
+            "Nernst equation and applications",
+            "Cell potential and Gibbs energy",
+            "Dry cell, lead accumulator and fuel cells"
+          ]
+        }
       ]
     },
     {
@@ -266,6 +1059,34 @@
       "official_unit_name": "Chemical Kinetics",
       "app_subjects": [
         "chemistry"
+      ],
+      "app_chapters": [
+        {
+          "key": "che-u08-rate-laws",
+          "name": "Reaction Rates and Rate Laws",
+          "app_subjects": [
+            "chemistry"
+          ],
+          "topics": [
+            "Rate of reaction and factors affecting rate",
+            "Elementary and complex reactions",
+            "Order, molecularity, rate law and rate constant",
+            "Zero- and first-order integrated rate equations",
+            "Half-life and characteristics of reaction orders"
+          ]
+        },
+        {
+          "key": "che-u08-temperature-collision",
+          "name": "Temperature Dependence and Collision Theory",
+          "app_subjects": [
+            "chemistry"
+          ],
+          "topics": [
+            "Effect of temperature on reaction rate",
+            "Arrhenius equation and activation energy",
+            "Collision theory of bimolecular gaseous reactions"
+          ]
+        }
       ]
     },
     {
@@ -275,6 +1096,22 @@
       "official_unit_name": "Classification of Elements and Periodicity in Properties",
       "app_subjects": [
         "chemistry"
+      ],
+      "app_chapters": [
+        {
+          "key": "che-u09-periodic-table",
+          "name": "Modern Periodic Table and Periodic Trends",
+          "app_subjects": [
+            "chemistry"
+          ],
+          "topics": [
+            "Modern periodic law and long form periodic table",
+            "s, p, d and f blocks",
+            "Atomic and ionic radii",
+            "Ionisation enthalpy and electron gain enthalpy",
+            "Valence, oxidation states and chemical reactivity"
+          ]
+        }
       ]
     },
     {
@@ -284,6 +1121,20 @@
       "official_unit_name": "P-Block Elements",
       "app_subjects": [
         "chemistry"
+      ],
+      "app_chapters": [
+        {
+          "key": "che-u10-pblock",
+          "name": "P-Block Elements: Groups 13–18",
+          "app_subjects": [
+            "chemistry"
+          ],
+          "topics": [
+            "General electronic configuration and periodic trends",
+            "Physical and chemical trends across periods and down groups",
+            "Anomalous/unique behaviour of the first element in each group"
+          ]
+        }
       ]
     },
     {
@@ -293,6 +1144,34 @@
       "official_unit_name": "d- and f-Block Elements",
       "app_subjects": [
         "chemistry"
+      ],
+      "app_chapters": [
+        {
+          "key": "che-u11-transition",
+          "name": "Transition Elements",
+          "app_subjects": [
+            "chemistry"
+          ],
+          "topics": [
+            "General introduction, occurrence and electronic configuration",
+            "Physical properties and ionisation enthalpy trends",
+            "Oxidation states, atomic radii and colour",
+            "Catalytic and magnetic behaviour; complex formation",
+            "Interstitial compounds and alloys",
+            "Preparation, properties and uses of potassium dichromate and potassium permanganate"
+          ]
+        },
+        {
+          "key": "che-u11-inner-transition",
+          "name": "Inner Transition Elements",
+          "app_subjects": [
+            "chemistry"
+          ],
+          "topics": [
+            "Lanthanoids: configuration, oxidation states and contraction",
+            "Actinoids: configuration and oxidation states"
+          ]
+        }
       ]
     },
     {
@@ -302,6 +1181,33 @@
       "official_unit_name": "Coordination Compounds",
       "app_subjects": [
         "chemistry"
+      ],
+      "app_chapters": [
+        {
+          "key": "che-u12-coordination-basics",
+          "name": "Coordination Compounds: Nomenclature and Structure",
+          "app_subjects": [
+            "chemistry"
+          ],
+          "topics": [
+            "Introduction and Werner's theory",
+            "Ligands, coordination number, denticity and chelation",
+            "IUPAC nomenclature of mononuclear compounds",
+            "Isomerism in coordination compounds"
+          ]
+        },
+        {
+          "key": "che-u12-coordination-bonding",
+          "name": "Bonding, Properties and Applications",
+          "app_subjects": [
+            "chemistry"
+          ],
+          "topics": [
+            "Valence bond approach and basic crystal field theory",
+            "Colour and magnetic properties",
+            "Importance in qualitative analysis, metal extraction and biological systems"
+          ]
+        }
       ]
     },
     {
@@ -311,6 +1217,33 @@
       "official_unit_name": "Purification and Characterisation of Organic Compounds",
       "app_subjects": [
         "chemistry"
+      ],
+      "app_chapters": [
+        {
+          "key": "che-u13-purification",
+          "name": "Purification of Organic Compounds",
+          "app_subjects": [
+            "chemistry"
+          ],
+          "topics": [
+            "Crystallisation and sublimation",
+            "Distillation and differential extraction",
+            "Chromatography: principles and applications"
+          ]
+        },
+        {
+          "key": "che-u13-analysis",
+          "name": "Qualitative and Quantitative Organic Analysis",
+          "app_subjects": [
+            "chemistry"
+          ],
+          "topics": [
+            "Detection of nitrogen, sulphur, phosphorus and halogens",
+            "Estimation of carbon, hydrogen, nitrogen, halogens and sulphur/phosphorus",
+            "Empirical and molecular formula calculations",
+            "Numerical problems in organic quantitative analysis"
+          ]
+        }
       ]
     },
     {
@@ -320,6 +1253,35 @@
       "official_unit_name": "Some Basic Principles of Organic Chemistry",
       "app_subjects": [
         "chemistry"
+      ],
+      "app_chapters": [
+        {
+          "key": "che-u14-structure-nomenclature",
+          "name": "Carbon Structure, Functional Groups and Nomenclature",
+          "app_subjects": [
+            "chemistry"
+          ],
+          "topics": [
+            "Tetravalency, shapes and hybridisation of carbon",
+            "Classification by functional groups",
+            "Homologous series and isomerism",
+            "Trivial and IUPAC nomenclature"
+          ]
+        },
+        {
+          "key": "che-u14-reaction-mechanisms",
+          "name": "Bond Fission, Electronic Effects and Reactions",
+          "app_subjects": [
+            "chemistry"
+          ],
+          "topics": [
+            "Homolytic and heterolytic bond fission",
+            "Free radicals, carbocations and carbanions; stability",
+            "Electrophiles and nucleophiles",
+            "Inductive, electromeric, resonance and hyperconjugation effects",
+            "Substitution, addition, elimination and rearrangement"
+          ]
+        }
       ]
     },
     {
@@ -329,6 +1291,47 @@
       "official_unit_name": "Hydrocarbons",
       "app_subjects": [
         "chemistry"
+      ],
+      "app_chapters": [
+        {
+          "key": "che-u15-alkanes",
+          "name": "Alkanes",
+          "app_subjects": [
+            "chemistry"
+          ],
+          "topics": [
+            "Classification, nomenclature and preparation",
+            "Properties and reactions of alkanes",
+            "Ethane conformations: sawhorse and Newman projections",
+            "Free-radical halogenation mechanism"
+          ]
+        },
+        {
+          "key": "che-u15-alkenes-alkynes",
+          "name": "Alkenes and Alkynes",
+          "app_subjects": [
+            "chemistry"
+          ],
+          "topics": [
+            "Preparation, properties and reactions of alkenes",
+            "Geometrical isomerism and electrophilic addition",
+            "Markovnikov and peroxide effects; ozonolysis and polymerisation",
+            "Alkyne acidity and addition reactions"
+          ]
+        },
+        {
+          "key": "che-u15-aromatics",
+          "name": "Aromatic Hydrocarbons",
+          "app_subjects": [
+            "chemistry"
+          ],
+          "topics": [
+            "Benzene structure, aromaticity and nomenclature",
+            "Electrophilic substitution: halogenation and nitration",
+            "Friedel-Crafts alkylation and acylation",
+            "Directive influence of substituents"
+          ]
+        }
       ]
     },
     {
@@ -338,6 +1341,21 @@
       "official_unit_name": "Organic Compounds Containing Halogens",
       "app_subjects": [
         "chemistry"
+      ],
+      "app_chapters": [
+        {
+          "key": "che-u16-haloalkanes",
+          "name": "Organic Compounds Containing Halogens",
+          "app_subjects": [
+            "chemistry"
+          ],
+          "topics": [
+            "Preparation and properties of halogen compounds",
+            "Nature of carbon-halogen bond",
+            "Substitution reaction mechanisms",
+            "Uses and environmental effects of chloroform, iodoform, freons and DDT"
+          ]
+        }
       ]
     },
     {
@@ -347,6 +1365,49 @@
       "official_unit_name": "Organic Compounds Containing Oxygen",
       "app_subjects": [
         "chemistry"
+      ],
+      "app_chapters": [
+        {
+          "key": "che-u17-alcohols-phenols-ethers",
+          "name": "Alcohols, Phenols and Ethers",
+          "app_subjects": [
+            "chemistry"
+          ],
+          "topics": [
+            "Preparation, properties and reactions",
+            "Identification of primary, secondary and tertiary alcohols",
+            "Dehydration of alcohols",
+            "Phenol acidity and electrophilic substitution",
+            "Reimer-Tiemann reaction",
+            "Structure of ethers"
+          ]
+        },
+        {
+          "key": "che-u17-carbonyl",
+          "name": "Aldehydes and Ketones",
+          "app_subjects": [
+            "chemistry"
+          ],
+          "topics": [
+            "Carbonyl group and nucleophilic addition",
+            "Relative reactivity of aldehydes and ketones",
+            "HCN, ammonia derivatives and Grignard additions",
+            "Oxidation and reduction; Clemmensen and Wolff-Kishner",
+            "Alpha-hydrogen acidity, aldol, Cannizzaro and haloform reactions",
+            "Chemical tests distinguishing aldehydes and ketones"
+          ]
+        },
+        {
+          "key": "che-u17-carboxylic-acids",
+          "name": "Carboxylic Acids",
+          "app_subjects": [
+            "chemistry"
+          ],
+          "topics": [
+            "Preparation, properties and reactions",
+            "Acidic strength and factors affecting acidity"
+          ]
+        }
       ]
     },
     {
@@ -356,6 +1417,32 @@
       "official_unit_name": "Organic Compounds Containing Nitrogen",
       "app_subjects": [
         "chemistry"
+      ],
+      "app_chapters": [
+        {
+          "key": "che-u18-amines",
+          "name": "Amines",
+          "app_subjects": [
+            "chemistry"
+          ],
+          "topics": [
+            "Preparation, properties and reactions",
+            "Nomenclature and classification",
+            "Structure and basic character",
+            "Identification of primary, secondary and tertiary amines"
+          ]
+        },
+        {
+          "key": "che-u18-diazonium",
+          "name": "Diazonium Salts",
+          "app_subjects": [
+            "chemistry"
+          ],
+          "topics": [
+            "Preparation and properties within syllabus scope",
+            "Importance in synthetic organic chemistry"
+          ]
+        }
       ]
     },
     {
@@ -365,6 +1452,47 @@
       "official_unit_name": "Biomolecules",
       "app_subjects": [
         "chemistry"
+      ],
+      "app_chapters": [
+        {
+          "key": "che-u19-carbohydrates",
+          "name": "Carbohydrates",
+          "app_subjects": [
+            "chemistry"
+          ],
+          "topics": [
+            "Classification of carbohydrates",
+            "Aldoses and ketoses",
+            "Glucose and fructose",
+            "Constituent monosaccharides of sucrose, lactose and maltose"
+          ]
+        },
+        {
+          "key": "che-u19-proteins-enzymes",
+          "name": "Proteins and Enzymes",
+          "app_subjects": [
+            "chemistry"
+          ],
+          "topics": [
+            "Alpha-amino acids and peptide bond",
+            "Polypeptides and levels of protein structure",
+            "Protein denaturation",
+            "Enzymes"
+          ]
+        },
+        {
+          "key": "che-u19-vitamins-nucleic",
+          "name": "Vitamins, Nucleic Acids and Hormones",
+          "app_subjects": [
+            "chemistry"
+          ],
+          "topics": [
+            "Classification and functions of vitamins",
+            "Chemical constitution of DNA and RNA",
+            "Biological functions of nucleic acids",
+            "General introduction to hormones"
+          ]
+        }
       ]
     },
     {
@@ -374,6 +1502,47 @@
       "official_unit_name": "Principles Related to Practical Chemistry",
       "app_subjects": [
         "chemistry"
+      ],
+      "app_chapters": [
+        {
+          "key": "che-u20-functional-group-tests",
+          "name": "Detection of Elements and Functional Groups",
+          "app_subjects": [
+            "chemistry"
+          ],
+          "topics": [
+            "Detection of nitrogen, sulphur and halogens",
+            "Detection of alcoholic/phenolic hydroxyl groups",
+            "Detection of carbonyl, carboxyl and amino groups"
+          ]
+        },
+        {
+          "key": "che-u20-preparations",
+          "name": "Preparations and Titrimetric Exercises",
+          "app_subjects": [
+            "chemistry"
+          ],
+          "topics": [
+            "Mohr's salt and potash alum",
+            "Acetanilide, p-nitroacetanilide, aniline yellow and iodoform",
+            "Acid-base indicators and titrimetric principles",
+            "Oxalic acid vs KMnO4; Mohr's salt vs KMnO4"
+          ]
+        },
+        {
+          "key": "che-u20-salt-analysis-experiments",
+          "name": "Qualitative Salt Analysis and Experiments",
+          "app_subjects": [
+            "chemistry"
+          ],
+          "topics": [
+            "Specified cations and anions in qualitative salt analysis",
+            "Enthalpy of solution of CuSO4",
+            "Enthalpy of neutralisation of strong acid and strong base",
+            "Preparation of lyophilic and lyophobic sols",
+            "Kinetics of iodide ions with hydrogen peroxide"
+          ]
+        }
       ]
     },
     {
@@ -923,6 +2092,7 @@
     "app_subjects on Biology entries indicate allowed chapter ownership, not an instruction to duplicate every unit.",
     "No chapter IDs, production records, progress rows, or practice history are defined or modified by this manifest.",
     "No official NEET UG 2027 syllabus was found in the research pass dated 2026-12-27.",
-    "Biology app_chapters are editorial learning chapters mapped to official NTA/NMC unit scope; they are not separate official Botany/Zoology syllabus units."
+    "Biology app_chapters are editorial learning chapters mapped to official NTA/NMC unit scope; they are not separate official Botany/Zoology syllabus units.",
+    "Physics and Chemistry app_chapters are editorial chapter groupings of the official unit topic scope, not additional official NTA units. Their stable keys are application curriculum identifiers."
   ]
 }
