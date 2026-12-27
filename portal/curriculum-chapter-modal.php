@@ -118,50 +118,14 @@ $chemistryChapterMap = [
     'che-u20-salt-analysis-experiments' => ['special' => 'practical'],
 ];
 
-$chemistryExternalResources = [];
-if ($subjectSlug === 'chemistry') {
-    $chapterResource = $chemistryChapterMap[$key] ?? null;
-    $chemistryClass = (int) ($chapterResource['class'] ?? 11);
-    $chemistryPlaylist = $chemistryClass === 12
-        ? 'https://www.youtube.com/playlist?list=PLVLoWQFkZbhV5bQjRcjQxDh_ekf6xB3'
-        : 'https://www.youtube.com/playlist?list=PLJz-qWiTZc9aG4kDkbXDg23SKPC7zGBpx';
-    $lectureResources = ['playlist' => $chemistryPlaylist];
-    $chemistryChapterUrl = !empty($chapterResource['slug'])
-        ? 'https://neetnoteshub.site/chemistry/' . rawurlencode((string) $chapterResource['slug']) . '/'
-        : 'https://neetnoteshub.site/chemistry/';
-
-    if (($chapterResource['special'] ?? '') === 'practical') {
-        $chemistryExternalResources = [
-            'study_material' => [
-                ['title' => 'Practical Chemistry — official syllabus', 'description' => 'Open the practical chemistry section directly in the official NEET information bulletin', 'url' => 'https://nta.gov.in/cms/uploads/neet_Information_Bulletin_2026_6aee60b758.pdf#page=76'],
-                ['title' => 'Practical Chemistry — official syllabus PDF', 'description' => 'NTA · official scope for practical chemistry', 'url' => 'https://nta.gov.in/cms/uploads/neet_Information_Bulletin_2026_6aee60b758.pdf#page=76'],
-            ],
-            'practice' => [
-                ['title' => 'NEET Chemistry PYQs and practice', 'description' => 'Open the Chemistry practice bank directly', 'url' => 'https://neetnoteshub.site/pyq/'],
-            ],
-            'revision' => [
-                ['title' => 'Practical Chemistry — syllabus checklist', 'description' => 'Official NEET information bulletin · practical chemistry section', 'url' => 'https://nta.gov.in/cms/uploads/neet_Information_Bulletin_2026_6aee60b758.pdf#page=76'],
-                ['title' => 'Practical Chemistry — syllabus checklist', 'description' => 'Official NTA syllabus PDF', 'url' => 'https://nta.gov.in/cms/uploads/neet_Information_Bulletin_2026_6aee60b758.pdf#page=76'],
-            ],
-        ];
-    } else {
-        $chapterName = (string) ($chapter['name'] ?? 'Chemistry chapter');
-        $chemistryExternalResources = [
-            'study_material' => [
-                ['title' => $chapterName . ' — chapter notes', 'description' => 'NEET Notes Hub · opens this chapter directly with NCERT-mapped notes; no login or signup', 'url' => $chemistryChapterUrl],
-            ],
-            'practice' => [
-                ['title' => $chapterName . ' — PYQs and practice', 'description' => 'NEET Notes Hub · opens this chapter directly at its practice resources', 'url' => $chemistryChapterUrl . '#pyq-bank'],
-            ],
-            'revision' => [
-                ['title' => $chapterName . ' — quick revision', 'description' => 'NEET Notes Hub · opens this chapter directly; free access without signup', 'url' => $chemistryChapterUrl],
-            ],
-        ];
-    }
-}
-
+// Chemistry's non-YouTube default links have been cleared. Keep the chapter-mapped YouTube playlist above.
 $resourceGroups = [];
 foreach ($chapterResourceRows as $resourceRow) {
+    // Keep existing YouTube lecture links only. Old PDFs and non-YouTube links are hidden from students.
+    $resourceHost = strtolower((string) parse_url((string) ($resourceRow['resource_url'] ?? ''), PHP_URL_HOST));
+    if (!in_array($resourceHost, ['youtube.com', 'www.youtube.com', 'm.youtube.com', 'youtu.be', 'www.youtu.be'], true)) {
+        continue;
+    }
     // Private B2 objects are exposed only through short-lived signed download URLs.
     if (str_starts_with((string) ($resourceRow['resource_url'] ?? ''), 'b2://')) {
         $objectKey = substr((string) $resourceRow['resource_url'], 5);
@@ -221,9 +185,8 @@ $sections = [
         <div class="chapter-subsections">
           <?php
           $sectionKey = $sectionIndex === 0 ? 'study_material' : ($sectionIndex === 1 ? 'lectures' : ($sectionIndex === 2 ? 'practice' : 'revision'));
-          $externalItems = $subjectSlug === 'chemistry' ? ($chemistryExternalResources[$sectionKey] ?? []) : [];
-          // Admin-published resources take control of this section; hide built-in defaults to avoid duplicate/conflicting links.
-          if (!empty($resourceGroups[$sectionKey])) $externalItems = [];
+          // Legacy non-YouTube external defaults are intentionally cleared; YouTube lecture links remain below.
+          $externalItems = [];
         ?>
         <?php if ($externalItems): ?>
           <div class="chapter-resource-list">
