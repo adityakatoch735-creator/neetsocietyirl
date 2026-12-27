@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "source": "https://admission.aglasem.com/neet-preparation-videos/",
+  "checked_on": "2026-12-27",
+  "note": "Chapter-wise NEET Physics YouTube playlists and one-shot links. Links are external and may change or be removed.",
+  "units": {
+    "1": {
+      "playlist": "https://www.youtube.com/watch?list=PLF_7kfnwLFCFFKkWI8iRKE2RW7-orWJ2N&v=UuzZYVRcemY"
+    },
+    "2": {
+      "playlist": "https://www.youtube.com/watch?list=PLF_7kfnwLFCHamOEHrFDSVoI6wszQQheq&v=XIJAZM5G5Fg",
+      "one_shot": "https://www.youtube.com/watch?v=guqO7kTtYj4"
+    },
+    "3": {
+      "playlist": "https://www.youtube.com/watch?list=PLF_7kfnwLFCGcF1IhVgTiZ-Sf0pnKIOub&v=YzxUZzMrlfQ",
+      "one_shot": "https://www.youtube.com/watch?v=8THKAHMMwY8"
+    },
+    "4": {
+      "playlist": "https://www.youtube.com/watch?list=PLF_7kfnwLFCFS0k0WNHuTvjRxJFKQK5qr&v=65Ytcr-KweQ",
+      "one_shot": "https://www.youtube.com/watch?v=qBtNdn7j5pg"
+    },
+    "5": {
+      "playlist": "https://www.youtube.com/watch?list=PLhJuVeTJGsvjf5rLBeWi59q9ESmpZiWKi&v=Ak5uS3B8Gj0",
+      "one_shot": "https://www.youtube.com/watch?v=KprHesMeeqg"
+    },
+    "6": {
+      "playlist": "https://www.youtube.com/watch?list=PLF_7kfnwLFCEwyxzG-rg2uYeYA2q1S2d8&v=4K7cRxXuQ_k",
+      "one_shot": "https://www.youtube.com/watch?v=SD0_Yx356GA"
+    },
+    "7": {
+      "playlist": "https://www.youtube.com/watch?list=PLiGBKXyB_WBA70V8XgyIfXXC59-NQTxY2&v=yqw1Nf91fYA",
+      "one_shot": "https://www.youtube.com/watch?v=vsozTe2eu6Y"
+    },
+    "8": {
+      "playlist": "https://www.youtube.com/watch?list=PLF_7kfnwLFCFijVGjd7zrjtWrxi4-4xeY&v=q5CZUnsWkYQ",
+      "one_shot": "https://www.youtube.com/watch?v=itpAp-AVHvI"
+    },
+    "9": {
+      "playlist": "https://www.youtube.com/watch?v=5S5Wu7GG2JI",
+      "one_shot": "https://www.youtube.com/watch?v=HEbtSbtLtAM"
+    },
+    "10": {
+      "playlist": "https://www.youtube.com/watch?list=PLF_7kfnwLFCEvhpUaPoDQvhPwug0aZ1R4&v=mphn5DiugP4",
+      "one_shot": "https://www.youtube.com/watch?v=SFN19JP0qfw"
+    },
+    "11": {
+      "playlist": "https://www.youtube.com/watch?list=PLF_7kfnwLFCHjzvhflQjAOG97MgutH3Z5&v=m5VbK66a254",
+      "one_shot": "https://www.youtube.com/watch?v=iXHC9Qjl924"
+    },
+    "12": {
+      "playlist": "https://www.youtube.com/watch?list=PLF_7kfnwLFCFZ4OVmzjBSqMIAzDK_6b8f&v=IdAji34f7TE",
+      "one_shot": "https://www.youtube.com/watch?v=A2qXSSYL9lM"
+    },
+    "13": {
+      "playlist": "https://www.youtube.com/watch?list=PLF_7kfnwLFCF8sjVSdxn3yWAghIgVnw26&v=pJtE71ox6UA",
+      "one_shot": "https://www.youtube.com/watch?v=QUPXVv-ZhiE"
+    },
+    "14": {
+      "playlist": "https://www.youtube.com/watch?list=PLF_7kfnwLFCE6mi_so22MJJ988uaHBJaQ&v=svd52GIjvDU",
+      "playlist_2": "https://www.youtube.com/watch?list=PLF_7kfnwLFCELMB-TfYgbfAN2nuP-z4t5&v=0X2ZRsOqBms",
+      "one_shot": "https://www.youtube.com/watch?v=qPVoaN0Mxkg"
+    },
+    "15": {
+      "playlist": "https://www.youtube.com/watch?list=PLF_7kfnwLFCEmTm6t7akZcPRExU6wuVAU&v=K9Fa4UW704g",
+      "one_shot": "https://www.youtube.com/watch?v=CE3-X02W7AU"
+    },
+    "16": {
+      "playlist": "https://www.youtube.com/watch?list=PLF_7kfnwLFCHr4eZATw4YURnGNr6mwF5R&v=6vOzZ8esTSs",
+      "one_shot": "https://www.youtube.com/watch?v=CA9ATdI3O50"
+    },
+    "17": {
+      "playlist": "https://www.youtube.com/watch?list=PLF_7kfnwLFCHG4i2ZBF25z4rKNMdn36dt&v=2JYSVsXV3Ac",
+      "one_shot": "https://www.youtube.com/watch?v=xbd75rGqiWU"
+    },
+    "18": {
+      "playlist": "https://www.youtube.com/watch?list=PLF_7kfnwLFCEIWUPozXuKhG3f1BqhAC3_&v=PiUJXapv-w0",
+      "one_shot": "https://www.youtube.com/watch?v=3ahItMZDKO0"
+    },
+    "19": {
+      "playlist": "https://www.youtube.com/watch?list=PLCWm8jBxm8LK4zii3W27U0xXXhln6qcWq&v=dJUSRsegCoI",
+      "one_shot": "https://www.youtube.com/watch?v=F5IpIHzBvLQ"
+    }
+  }
+}
