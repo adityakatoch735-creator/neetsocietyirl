@@ -177,6 +177,38 @@ require __DIR__ . '/../partials/header.php';
         <p class="tiny muted">These are original draft lessons and still require subject-editor review before being treated as final.</p>
       <?php endif; ?>
     </section>
+    <section class="mt-l" aria-labelledby="chapter-library-title">
+      <div class="chapter-library-intro">
+        <div><div class="eyebrow">Chapter learning library</div><h2 id="chapter-library-title">Everything for this chapter</h2></div>
+        <p class="muted tiny">The sections are ready. Materials will appear here when added and reviewed.</p>
+      </div>
+      <?php
+      $chapterLibrary = [
+        ['title' => 'Study Material', 'icon' => 'book-open', 'description' => 'Read, understand and save your chapter resources.', 'items' => ['Complete Notes', 'Short Notes', 'NCERT Guide', 'Diagrams', 'Formula Sheet']],
+        ['title' => 'Lectures', 'icon' => 'play-circle', 'description' => 'Learn the chapter topic by topic.', 'items' => ['Topic-wise Lectures', 'One-Shot Lecture', 'Full Chapter Course', 'PYQ Discussion']],
+        ['title' => 'Practice', 'icon' => 'target', 'description' => 'Build accuracy and test your understanding.', 'items' => ['Daily Practice Problems (DPP)', 'NEET-level MCQs', 'Previous Year Questions (PYQs)', 'Chapter Test']],
+        ['title' => 'Revision', 'icon' => 'refresh-cw', 'description' => 'Revise efficiently and revisit weak areas.', 'items' => ['Quick Revision', 'Flashcards', 'Important Questions', 'Mistake Book']],
+      ];
+      ?>
+      <?php foreach ($chapterLibrary as $sectionIndex => $section): ?>
+        <section class="chapter-section" aria-labelledby="chapter-section-<?= $sectionIndex ?>">
+          <div class="chapter-section-head">
+            <div class="chapter-section-icon"><?= icon($section['icon'], 22) ?></div>
+            <div class="chapter-section-title">
+              <h3 id="chapter-section-<?= $sectionIndex ?>"><?= e($section['title']) ?></h3>
+              <span class="tiny muted"><?= e($section['description']) ?></span>
+            </div>
+            <span class="chapter-section-count"><?= count($section['items']) ?></span>
+          </div>
+          <div class="chapter-subsections">
+            <?php foreach ($section['items'] as $item): ?>
+              <div class="chapter-subsection"><span class="chapter-subsection-dot"></span><span><?= e($item) ?></span><span class="chapter-subsection-empty">Empty</span></div>
+            <?php endforeach; ?>
+          </div>
+          <div class="chapter-empty-state">No resources added yet — this is an intentionally empty content slot.</div>
+        </section>
+      <?php endforeach; ?>
+    </section>
     <div class="panel mt-m">
       <p class="muted" style="margin:0">Syllabus baseline: NEET UG 2026 official syllabus, provisional for NEET UG 2027. This is an app-level chapter grouping, not an additional official NTA unit.</p>
     </div>
