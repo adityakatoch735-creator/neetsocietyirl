@@ -298,7 +298,7 @@ function schema_tables(): array
                 'created_at'   => ['text'],
                 'updated_at'   => ['text'],
             ],
-            'indexes' => [['chapter_key', 'subject_slug', 'is_active', 'sort_order'], ['category'], ['created_by']],
+            'indexes' => [['chapter_key'], ['subject_slug'], ['is_active'], ['category'], ['created_by']],
         ],
         'questions' => [
             'columns' => [
