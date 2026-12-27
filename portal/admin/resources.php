@@ -41,6 +41,10 @@ foreach (($manifest['official_units'] ?? []) as $unit) {
 }
 if (!$chapter) { http_response_code(404); exit('Chapter not found.'); }
 
+if (!table_exists('chapter_resources')) {
+    http_response_code(503);
+    exit('The Chapter Resource Manager database migration has not been applied yet. Ask the administrator to review and approve migrations/20261227_add_chapter_resources.sql before enabling this page.');
+}
 $errors = [];
 $editId = (int) ($_GET['edit'] ?? 0);
 $editor = null;
