@@ -43,12 +43,14 @@ $colors = [];
 foreach ($subjects as $s) { $colors[$s['slug']] = $s['color']; }
 
 $PAGE_TITLE = 'My progress';
+$BODY_CLASS = 'lx';
+$EXTRA_HEAD = '<link rel="stylesheet" href="' . e(url('assets/css/liquid-glass.css')) . '?v=1">';
 require __DIR__ . '/../partials/head.php';
 require __DIR__ . '/../partials/header.php';
 ?>
 <main class="page" style="padding-top:22px">
   <div class="wrap">
-    <section class="dashboard-hero glass-panel">
+    <section class="dashboard-hero glass-panel lx-glass lx-raise">
       <div><div class="eyebrow">Quick start · NEET <?= e($U['target_year']) ?></div><h2>Ready for your next Physics session?</h2><p>Pick up from the first chapter or explore the complete Physics learning path.</p></div>
       <a class="btn btn-gold" href="<?= e(url('portal/subject.php?slug=physics')) ?>">Start Physics <?= icon('arrow', 17) ?></a>
     </section>
@@ -62,10 +64,10 @@ require __DIR__ . '/../partials/header.php';
       <div class="ring" style="--p:<?= $pct ?>;--c:var(--wine);width:112px;height:112px"><div style="width:88px;height:88px;font-size:24px"><?= $pct ?>%</div></div>
     </div>
 
-    <div class="panel dashboard-glass mt-m"><div class="eyebrow">Curriculum update</div><p class="muted">The 2027 syllabus map is available separately. This progress report still reflects chapter records currently stored in the legacy progress database; no student history has been remapped or reset.</p><a class="mini-link" href="<?= e(url('portal/curriculum.php')) ?>">Open updated curriculum <?= icon('arrow', 15) ?></a></div>
+    <div class="panel dashboard-glass lx-glass mt-m"><div class="eyebrow">Curriculum update</div><p class="muted">The 2027 syllabus map is available separately. This progress report still reflects chapter records currently stored in the legacy progress database; no student history has been remapped or reset.</p><a class="mini-link" href="<?= e(url('portal/curriculum.php')) ?>">Open updated curriculum <?= icon('arrow', 15) ?></a></div>
 
     <div class="dash-grid">
-      <div class="kpi">
+      <div class="kpi lx-glass lx-raise">
         <div class="k-top"><span class="eyebrow">Chapters cleared</span><?= icon('checkc', 20) ?></div>
         <div class="k-val"><?= $td ?><span class="muted" style="font-size:20px">/<?= $tt ?></span></div>
         <div class="k-sub">Syllabus finished · mastery score <?= $mastery ?>%</div>
@@ -82,7 +84,7 @@ require __DIR__ . '/../partials/header.php';
       </div>
     </div>
 
-    <div class="panel dashboard-glass">
+    <div class="panel dashboard-glass lx-glass">
       <div class="panel-head"><h3>Syllabus coverage by subject</h3><span class="tiny muted">bar = chapters done</span></div>
       <div class="split-bar">
         <?php foreach ($rows as $slug => $r): $w = $tt ? $r['total'] / $tt * 100 : 0; ?>
