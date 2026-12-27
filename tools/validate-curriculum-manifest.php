@@ -101,6 +101,25 @@ foreach (($data['official_units'] ?? []) as $index => $unit) {
     }
 }
 
+$seenAppChapterKeys = [];
+$appChapterCounts = ['physics' => 0, 'chemistry' => 0, 'botany' => 0, 'zoology' => 0];
+foreach (($data['official_units'] ?? []) as $unitIndex => $unit) {
+    $chapters = $unit['app_chapters'] ?? [];
+    if (!is_array($chapters)) { $errors[] = 'official_units[' . $unitIndex . '] app_chapters must be an array'; continue; }
+    foreach ($chapters as $chapterIndex => $chapter) {
+        $label = 'official_units[' . $unitIndex . '].app_chapters[' . $chapterIndex . ']';
+        if (!is_array($chapter)) { $errors[] = $label . ' must be an object'; continue; }
+        $chapterKey = (string) ($chapter['key'] ?? '');
+        if ($chapterKey === '' || isset($seenAppChapterKeys[$chapterKey])) { $errors[] = $label . ' has an empty or duplicate key: ' . $chapterKey; }
+        $seenAppChapterKeys[$chapterKey] = true;
+        if (trim((string) ($chapter['name'] ?? '')) === '') { $errors[] = $label . ' has an empty name'; }
+        $owners = $chapter['app_subjects'] ?? null;
+        if (!is_array($owners) || $owners === []) { $errors[] = $label . ' app_subjects must be a non-empty array'; }
+        else { foreach ($owners as $owner) { if (!isset($appChapterCounts[$owner])) { $errors[] = $label . ' has unsupported app subject: ' . (string) $owner; } else { $appChapterCounts[$owner]++; } } }
+        $topics = $chapter['topics'] ?? null;
+        if (!is_array($topics) || $topics === []) { $errors[] = $label . ' topics must be a non-empty array'; }
+    }
+}
 $expected = ['Physics' => 20, 'Chemistry' => 20, 'Biology' => 10];
 foreach ($expected as $subject => $count) {
     if (($counts[$subject] ?? 0) !== $count) {
@@ -122,4 +141,5 @@ echo "Physics: {$counts['Physics']} units\n";
 echo "Chemistry: {$counts['Chemistry']} units\n";
 echo "Biology: {$counts['Biology']} units (mapped to Botany/Zoology in app)\n";
 echo "Total official units: " . array_sum($counts) . "\n";
+echo "App chapters by view: " . json_encode($appChapterCounts) . "\n";
 echo "Read-only check; no database connection or writes performed.\n";
