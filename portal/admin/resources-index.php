@@ -47,7 +47,7 @@ require __DIR__ . '/_top.php';
    </select>
   </label>
   <label>Chapter
-   <select class="field" id="resource-chapter" name="key" required disabled>
+   <select class="field" id="resource-chapter" name="chapter_key" required disabled>
     <option value="">Choose a subject first</option>
    </select>
   </label>
