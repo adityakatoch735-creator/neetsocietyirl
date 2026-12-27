@@ -6,8 +6,8 @@
  */
 require_once '/opt/neet-deps/vendor/autoload.php';
 
-use Aws\\S3\\S3Client;
-use Aws\\Exception\\AwsException;
+use Aws\S3\S3Client;
+use Aws\Exception\AwsException;
 
 function b2_config(): array
 {
