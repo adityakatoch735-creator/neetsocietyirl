@@ -129,13 +129,17 @@ if ($subjectSlug === 'chemistry') {
 }
 $resourceGroups = [];
 foreach ($chapterResourceRows as $resourceRow) {
-    // Keep existing YouTube lecture links only. Old PDFs and non-YouTube links are hidden from students.
-    $resourceHost = strtolower((string) parse_url((string) ($resourceRow['resource_url'] ?? ''), PHP_URL_HOST));
-    if (!in_array($resourceHost, ['youtube.com', 'www.youtube.com', 'm.youtube.com', 'youtu.be', 'www.youtu.be'], true)) {
-        continue;
+    $storedResourceUrl = (string) ($resourceRow['resource_url'] ?? '');
+    $isPrivateB2File = str_starts_with($storedResourceUrl, 'b2://');
+    // Keep YouTube links and private B2 PDFs; hide all other external resources.
+    if (!$isPrivateB2File) {
+        $resourceHost = strtolower((string) parse_url($storedResourceUrl, PHP_URL_HOST));
+        if (!in_array($resourceHost, ['youtube.com', 'www.youtube.com', 'm.youtube.com', 'youtu.be', 'www.youtu.be'], true)) {
+            continue;
+        }
     }
     // Private B2 objects are exposed only through short-lived signed download URLs.
-    if (str_starts_with((string) ($resourceRow['resource_url'] ?? ''), 'b2://')) {
+    if ($isPrivateB2File) {
         $objectKey = substr((string) $resourceRow['resource_url'], 5);
         try {
             $resourceRow['resource_url'] = b2_presigned_get_url($objectKey, 3600);
