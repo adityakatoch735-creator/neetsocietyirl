@@ -12,7 +12,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
 endobj
 5 0 obj
-<< /Length 1026 >>
+<< /Length 1027 >>
 stream
 BT
 /F1 10 Tf
@@ -39,7 +39,8 @@ T*
 (10. [Ar]3d5 4s1. 11. [Ar]3d6; remove 4s first. 12. 4s: n+l=4; 3d: n+l=5.) Tj
 T*
 (13. 3 orbitals, 6 electrons. 14. Orbit is a classical path; orbital is a quantum state/probability description. 15. No; l must be 0 to n-1.) Tj
-ETendstream
+ET
+endstream
 endobj
 xref
 0 6
@@ -52,5 +53,5 @@ xref
 trailer
 << /Size 6 /Root 1 0 R >>
 startxref
-1388
+1389
 %%EOF

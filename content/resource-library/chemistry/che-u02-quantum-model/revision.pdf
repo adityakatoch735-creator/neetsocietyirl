@@ -12,7 +12,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
 endobj
 5 0 obj
-<< /Length 936 >>
+<< /Length 937 >>
 stream
 BT
 /F1 10 Tf
@@ -35,7 +35,8 @@ T*
 (Exceptions: Cr [Ar]3d5 4s1; Cu [Ar]3d10 4s1. Transition cations lose ns before \(n-1\)d.) Tj
 T*
 (Trap checks: l cannot equal n; p has 3 orbitals; d has 5; f has 7. Orbital is not a fixed path.) Tj
-ETendstream
+ET
+endstream
 endobj
 xref
 0 6
@@ -48,5 +49,5 @@ xref
 trailer
 << /Size 6 /Root 1 0 R >>
 startxref
-1297
+1298
 %%EOF
