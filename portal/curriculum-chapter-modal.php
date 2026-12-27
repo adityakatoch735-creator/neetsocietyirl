@@ -69,32 +69,110 @@ $resourceLabels = [
     'practice' => 'Practice',
     'revision' => 'Revision',
 ];
-// Verified external Chemistry learning resources. These links open the original publisher pages.
-$chemistryExternalResources = [
-    'study_material' => [
-        ['title' => 'NEET Chemistry chapter-wise revision notes', 'description' => 'PrepWiser · 20 NCERT chapters · free to read; PDF download may require free sign-in', 'url' => 'https://prepwiser.in/neet/revision-notes/chemistry/'],
-        ['title' => 'NEET Chemistry unit-wise notes', 'description' => 'Vedantu · 2027 revision notes for Physical, Organic and Inorganic Chemistry', 'url' => 'https://www.vedantu.com/neet/chemistry-revision-notes'],
-        ['title' => 'Official NCERT Chemistry textbooks', 'description' => 'NCERT · Class 11 and 12 textbook chapters', 'url' => 'https://ncert.nic.in/textbook.php?kech1=0-8'],
-        ['title' => 'Official NCERT Chemistry Class 12 textbook', 'description' => 'NCERT · Class 12 textbook chapters', 'url' => 'https://ncert.nic.in/textbook.php?lech1=0-8'],
-    ],
-    'lectures' => [
-        ['title' => 'NEET Chemistry Class 11 full course', 'description' => 'Magnet Brains · chapter lectures, DPP sheets and solutions where available', 'url' => 'https://www.magnetbrains.com/course/neet-chemistry-class-11-full-course/'],
-        ['title' => 'NEET Chemistry Class 12 full course', 'description' => 'Magnet Brains · chapter-wise course resources', 'url' => 'https://www.magnetbrains.com/course/neet-chemistry-class-12-full-course/'],
-    ],
-    'practice' => [
-        ['title' => 'Chapter-wise NEET Chemistry PYQs', 'description' => 'NEETCoaching · chapter-tagged questions with answers; independent archive, not NTA', 'url' => 'https://neetcoaching.com/neet/pyq/'],
-        ['title' => 'Official NTA previous papers and answer keys', 'description' => 'NTA Downloads · select NEET (UG), year and paper', 'url' => 'https://nta.ac.in/Downloads'],
-        ['title' => 'Chemistry DPP sheets and solutions', 'description' => 'Magnet Brains · available alongside selected chapter lessons', 'url' => 'https://www.magnetbrains.com/course/neet-chemistry-class-11-full-course/'],
-    ],
-    'revision' => [
-        ['title' => 'Chemistry formula sheets and quick revision', 'description' => 'PrepWiser · chapter-wise revision and formula sheets', 'url' => 'https://prepwiser.in/neet/revision-notes/chemistry/'],
-        ['title' => 'NEET Chemistry short notes', 'description' => 'Vedantu · unit-wise revision notes', 'url' => 'https://www.vedantu.com/neet/chemistry-revision-notes'],
-    ],
+// Chapter-specific external Chemistry resources. Each app chapter maps to the matching NEET unit page.
+$chemistryChapterMap = [
+    'che-u01-matter-atomic-theory' => ['slug' => 'some-basic-concepts-of-chemistry', 'class' => 11],
+    'che-u01-mole-stoichiometry' => ['slug' => 'some-basic-concepts-of-chemistry', 'class' => 11],
+    'che-u02-radiation-bohr' => ['slug' => 'structure-of-atom', 'class' => 11],
+    'che-u02-quantum-model' => ['slug' => 'structure-of-atom', 'class' => 11],
+    'che-u03-ionic-bonding' => ['slug' => 'chemical-bonding-and-molecular-structure', 'class' => 11],
+    'che-u03-covalent-vbt' => ['slug' => 'chemical-bonding-and-molecular-structure', 'class' => 11],
+    'che-u03-molecular-orbital' => ['slug' => 'chemical-bonding-and-molecular-structure', 'class' => 11],
+    'che-u04-thermo-basics' => ['slug' => 'chemical-thermodynamics', 'class' => 11],
+    'che-u04-enthalpy-spontaneity' => ['slug' => 'chemical-thermodynamics', 'class' => 11],
+    'che-u05-concentration' => ['slug' => 'solutions', 'class' => 12],
+    'che-u05-colligative' => ['slug' => 'solutions', 'class' => 12],
+    'che-u06-physical-equilibrium' => ['slug' => 'equilibrium', 'class' => 11],
+    'che-u06-chemical-equilibrium' => ['slug' => 'equilibrium', 'class' => 11],
+    'che-u06-ionic-equilibrium' => ['slug' => 'equilibrium', 'class' => 11],
+    'che-u07-redox' => ['slug' => 'redox-reactions', 'class' => 11],
+    'che-u07-conductance' => ['slug' => 'electrochemistry', 'class' => 12],
+    'che-u07-electrochemical-cells' => ['slug' => 'electrochemistry', 'class' => 12],
+    'che-u08-rate-laws' => ['slug' => 'chemical-kinetics', 'class' => 12],
+    'che-u08-temperature-collision' => ['slug' => 'chemical-kinetics', 'class' => 12],
+    'che-u09-periodic-table' => ['slug' => 'classification-of-elements-and-periodicity-in-properties', 'class' => 11],
+    'che-u10-pblock' => ['slug' => 'p-block-elements', 'class' => 12, 'both_classes' => true],
+    'che-u11-transition' => ['slug' => 'the-d-and-f-block-elements', 'class' => 12],
+    'che-u11-inner-transition' => ['slug' => 'the-d-and-f-block-elements', 'class' => 12],
+    'che-u12-coordination-basics' => ['slug' => 'coordination-compounds', 'class' => 12],
+    'che-u12-coordination-bonding' => ['slug' => 'coordination-compounds', 'class' => 12],
+    'che-u13-purification' => ['slug' => 'organic-chemistry-some-basic-principles-and-techniques', 'class' => 11],
+    'che-u13-analysis' => ['slug' => 'organic-chemistry-some-basic-principles-and-techniques', 'class' => 11],
+    'che-u14-structure-nomenclature' => ['slug' => 'organic-chemistry-some-basic-principles-and-techniques', 'class' => 11],
+    'che-u14-reaction-mechanisms' => ['slug' => 'organic-chemistry-some-basic-principles-and-techniques', 'class' => 11],
+    'che-u15-alkanes' => ['slug' => 'hydrocarbons', 'class' => 11],
+    'che-u15-alkenes-alkynes' => ['slug' => 'hydrocarbons', 'class' => 11],
+    'che-u15-aromatics' => ['slug' => 'hydrocarbons', 'class' => 11],
+    'che-u16-haloalkanes' => ['slug' => 'haloalkanes-and-haloarenes', 'class' => 12],
+    'che-u17-alcohols-phenols-ethers' => ['slug' => 'alcohols-phenols-and-ethers', 'class' => 12],
+    'che-u17-carbonyl' => ['slug' => 'aldehydes-ketones-and-carboxylic-acids', 'class' => 12],
+    'che-u17-carboxylic-acids' => ['slug' => 'aldehydes-ketones-and-carboxylic-acids', 'class' => 12],
+    'che-u18-amines' => ['slug' => 'amines', 'class' => 12],
+    'che-u18-diazonium' => ['slug' => 'amines', 'class' => 12],
+    'che-u19-carbohydrates' => ['slug' => 'biomolecules-chemistry', 'class' => 12],
+    'che-u19-proteins-enzymes' => ['slug' => 'biomolecules-chemistry', 'class' => 12],
+    'che-u19-vitamins-nucleic' => ['slug' => 'biomolecules-chemistry', 'class' => 12],
+    'che-u20-functional-group-tests' => ['special' => 'practical'],
+    'che-u20-preparations' => ['special' => 'practical'],
+    'che-u20-salt-analysis-experiments' => ['special' => 'practical'],
 ];
-if ($subjectSlug === 'chemistry' && in_array($key, ['che-u01-matter-atomic-theory', 'che-u01-mole-stoichiometry'], true)) {
-    $chemistryExternalResources['practice'][] = ['title' => 'DPP — Importance of Chemistry and Scientific Notation', 'description' => 'Magnet Brains · direct practice PDF for the opening Chemistry unit', 'url' => 'https://drive.google.com/file/d/1qXzXdaur1QRWkLobJ4TkS9JtHApkXpCO/view?usp=sharing'];
-    $chemistryExternalResources['study_material'][] = ['title' => 'Some Basic Concepts of Chemistry — chapter notes', 'description' => 'PrepWiser · free online notes and formula sheet', 'url' => 'https://prepwiser.in/neet/revision-notes/some-basic-concepts-of-chemistry/'];
-    $chemistryExternalResources['practice'][] = ['title' => 'Some Basic Concepts of Chemistry — NEET PYQs (2016–2026)', 'description' => 'PrepWiser · questions with answer key and PDF', 'url' => 'https://prepwiser.in/neet/pyq-pdfs/some-basic-concepts-of-chemistry/'];
+
+$chemistryExternalResources = [];
+if ($subjectSlug === 'chemistry') {
+    $chapterResource = $chemistryChapterMap[$key] ?? null;
+    if (($chapterResource['special'] ?? '') === 'practical') {
+        $chemistryExternalResources = [
+            'study_material' => [
+                ['title' => 'Principles Related to Practical Chemistry — NEET notes', 'description' => 'Prepzy · Unit 20 topic notes covering tests, preparations, titrations and salt analysis', 'url' => 'https://prepzy.ai/study-materials/neet/neet-ug/neet-chemistry/study-notes/principles-related-to-practical-chemistry'],
+                ['title' => 'Official NEET practical chemistry syllabus', 'description' => 'NTA · prescribed experiments, functional-group tests and salt-analysis scope', 'url' => 'https://nta.gov.in/cms/uploads/neet_Information_Bulletin_2026_6aee60b758.pdf#page=76'],
+                ['title' => 'Practical Chemistry topic notes', 'description' => 'ClearIITMedical · practical chemistry notes, part 1', 'url' => 'https://www.cleariitmedical.com/2019/04/chemistry-notes-principles-related-to-practical-chemistry-part-1.html'],
+            ],
+            'lectures' => [
+                ['title' => 'Complete Practical Chemistry — NEET/JEE one-shot', 'description' => 'Govind NEET · video lesson covering practical chemistry and salt analysis', 'url' => 'https://www.youtube.com/watch?v=XsnM8pPmpKQ'],
+            ],
+            'practice' => [
+                ['title' => 'Practical Chemistry topic-wise practice', 'description' => 'NEETIndia · free practice sets for functional-group tests, preparations, titrations and salt analysis', 'url' => 'https://neetindia.org/chemistry/principles-related-to-practical-chemistry/'],
+                ['title' => 'Official NTA previous papers and answer keys', 'description' => 'NTA Downloads · select NEET (UG), year and paper', 'url' => 'https://nta.ac.in/Downloads'],
+            ],
+            'revision' => [
+                ['title' => 'Practical Chemistry one-page cheat sheet', 'description' => 'ScoreChem · quick revision of tests, observations and titration facts', 'url' => 'https://scorechem.in/cheatsheets/neet-practical-chemistry.html'],
+                ['title' => 'Official NEET practical chemistry syllabus', 'description' => 'NTA · use as the final checklist for Unit 20', 'url' => 'https://nta.gov.in/cms/uploads/neet_Information_Bulletin_2026_6aee60b758.pdf#page=76'],
+            ],
+        ];
+    } elseif (is_array($chapterResource) && !empty($chapterResource['slug'])) {
+        $slug = $chapterResource['slug'];
+        $classNumber = (int) ($chapterResource['class'] ?? 11);
+        $courseUrl = $classNumber === 12
+            ? 'https://www.magnetbrains.com/course/neet-chemistry-class-12-full-course/'
+            : 'https://www.magnetbrains.com/course/neet-chemistry-class-11-full-course/';
+        $chapterPage = 'https://prepwiser.in/neet/revision-notes/' . rawurlencode($slug) . '/';
+        $formulaPage = 'https://prepwiser.in/neet/formula-sheets/' . rawurlencode($slug) . '/';
+        $pyqPage = 'https://prepwiser.in/neet/pyq-pdfs/' . rawurlencode($slug) . '/';
+        $ncertPage = $classNumber === 12
+            ? 'https://ncert.nic.in/textbook.php?lech1=0-8'
+            : 'https://ncert.nic.in/textbook.php?kech1=0-8';
+        $chemistryExternalResources = [
+            'study_material' => [
+                ['title' => $chapter['name'] . ' — chapter notes', 'description' => 'PrepWiser · direct chapter page; free to read online', 'url' => $chapterPage],
+                ['title' => $chapter['name'] . ' — official NCERT textbook', 'description' => 'NCERT Class ' . $classNumber . ' Chemistry · official textbook chapter list', 'url' => $ncertPage],
+            ],
+            'lectures' => [
+                ['title' => 'NEET Chemistry Class ' . $classNumber . ' — chapter lessons', 'description' => 'Magnet Brains · open the course and select this chapter; lesson and DPP availability varies by chapter', 'url' => $courseUrl],
+            ],
+            'practice' => [
+                ['title' => $chapter['name'] . ' — NEET PYQs with answers', 'description' => 'PrepWiser · direct chapter-wise past-paper questions and answer key', 'url' => $pyqPage],
+                ['title' => 'Chapter DPPs and solutions', 'description' => 'Magnet Brains · course index; use the matching chapter lesson where a DPP is provided', 'url' => $courseUrl],
+                ['title' => 'Official NTA previous papers and answer keys', 'description' => 'NTA Downloads · select NEET (UG), year and paper', 'url' => 'https://nta.ac.in/Downloads'],
+            ],
+            'revision' => [
+                ['title' => $chapter['name'] . ' — formula sheet', 'description' => 'PrepWiser · direct chapter formula sheet and application notes', 'url' => $formulaPage],
+                ['title' => $chapter['name'] . ' — quick revision notes', 'description' => 'PrepWiser · chapter concepts and common mistakes', 'url' => $chapterPage],
+            ],
+        ];
+        if (!empty($chapterResource['both_classes'])) {
+            $chemistryExternalResources['lectures'][] = ['title' => 'NEET Chemistry Class 11 — chapter lessons', 'description' => 'Magnet Brains · use for the Class 11 portion of this unit', 'url' => 'https://www.magnetbrains.com/course/neet-chemistry-class-11-full-course/'];
+        }
+    }
 }
 $resourceGroups = [];
 foreach ($chapterResourceRows as $resourceRow) {
