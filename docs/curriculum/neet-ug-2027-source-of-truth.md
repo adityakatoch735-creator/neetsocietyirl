@@ -136,3 +136,10 @@ Do not fabricate video URLs, teachers, or timestamps. A written lesson is not a 
 - Production schema reconciliation: pending.
 - Staging migration: not started.
 - Production migration: not authorized.
+
+
+## Current Biology app-chapter map
+
+The source-controlled manifest now includes 33 editorial `app_chapters` across the 10 official Biology units. Each chapter has a stable curriculum key, a Botany/Zoology ownership list, and topic headings mapped to the official unit. Plant-focused chapters are assigned to Botany; animal and human physiology/reproduction chapters are assigned to Zoology; genuinely shared areas (cell biology, biomolecules, genetics, evolution, biotechnology, ecology, and selected human-welfare content) are visible in both app views under the same stable key. These are portal navigation groupings, not additional NMC syllabus units. Do not create duplicate progress identities for a shared key.
+
+The subject page renders these app chapters under their official parent unit. Physics and Chemistry currently retain their 20 and 20 official unit headings respectively; detailed topic/chapter breakdown for those subjects remains future content work. The Biology topic headings are a concise mapping, not a verbatim full syllabus transcript; consult the official NTA bulletin for the complete scope.
