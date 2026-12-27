@@ -42,18 +42,25 @@ try {
     if ($existing && $existing['role'] !== 'admin') {
         throw new RuntimeException('That email belongs to a student account. No changes made.');
     }
+    $admins = q_all("SELECT id FROM users WHERE role = 'admin' ORDER BY id");
     if ($existing) {
         $adminId = (int) $existing['id'];
+    } elseif (count($admins) === 1) {
+        // A single existing administrator can be recovered without knowing its old email.
+        $adminId = (int) $admins[0]['id'];
+    } elseif (count($admins) > 1) {
+        throw new RuntimeException('Multiple administrators exist. Enter the email of the admin account you intend to recover.');
+    } else {
+        $adminId = 0;
+    }
+    if ($adminId > 0) {
         db_update('users', $adminId, [
             'name' => $name,
+            'email' => $email,
             'password_hash' => password_hash($password, PASSWORD_DEFAULT),
             'status' => 'active',
         ]);
     } else {
-        $adminCount = (int) q_val("SELECT COUNT(*) FROM users WHERE role = 'admin'");
-        if ($adminCount > 0) {
-            throw new RuntimeException('An administrator already exists. Use that administrator email to reset its password.');
-        }
         $adminId = db_insert('users', [
             'name' => $name,
             'email' => $email,
