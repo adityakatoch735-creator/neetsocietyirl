@@ -14,7 +14,12 @@ if (!is_array($manifest) || !is_array($manifest['official_units'] ?? null)) {
 $chapters = [];
 foreach ($manifest['official_units'] as $unit) {
     foreach (($unit['app_chapters'] ?? []) as $chapter) {
-        foreach (($chapter['app_subjects'] ?? []) as $slug) {
+        // Include subjects inherited from the parent unit as well as chapter-level mappings.
+        $chapterSubjects = array_unique(array_merge(
+            is_array($chapter['app_subjects'] ?? null) ? $chapter['app_subjects'] : [],
+            is_array($unit['app_subjects'] ?? null) ? $unit['app_subjects'] : []
+        ));
+        foreach ($chapterSubjects as $slug) {
             if (!in_array($slug, ['physics', 'chemistry', 'botany', 'zoology'], true)) continue;
             $chapters[$slug][] = [
                 'key' => (string) ($chapter['key'] ?? ''),
