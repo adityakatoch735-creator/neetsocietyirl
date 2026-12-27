@@ -36,7 +36,7 @@ function roadmap_card(array $s, array $doneMap, array $map): string
     $verb = $done ? 'Continue' : 'Start';
     $blurb = $s['blurb'] ?: (count($units) . ' units of NEET ' . $s['name']);
 
-    return '<article class="road-card lx-glass lx-raise" style="--c:' . e($s['color']) . '" data-subject-card="' . (int) $s['id'] . '">'
+    return '<article class="road-card" style="--c:' . e($s['color']) . '" data-subject-card="' . (int) $s['id'] . '">'
          . '<span class="pill pill-free free-flag">FREE</span>'
          . '<div class="icon-tile" style="background:' . e($s['tint']) . ';color:' . e($s['color']) . '">' . icon($s['icon'], 32) . '</div>'
          . '<h3>' . e($s['name']) . ' Roadmap</h3>'
