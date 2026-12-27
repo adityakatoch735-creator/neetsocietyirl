@@ -102,6 +102,7 @@ $sections = [
     <div class="chapter-library-intro">
       <span class="pill pill-grey">Chapter learning library</span>
       <p class="tiny muted">Choose a section to explore its study resources. New materials are published by the NEET Society admin.</p>
+      <?php if (is_admin()): ?><a class="mini-link" href="<?= e(url('portal/admin/resources.php?key=' . rawurlencode($key) . '&subject=' . rawurlencode($subjectSlug))) ?>">Manage chapter resources <?= icon('edit', 14) ?></a><?php endif; ?>
     </div>
     <?php foreach ($sections as $sectionIndex => $section): ?>
       <section class="chapter-section" aria-labelledby="curriculum-section-<?= $sectionIndex ?>">
@@ -109,14 +110,28 @@ $sections = [
           <div class="chapter-section-icon"><?= icon($section['icon'], 20) ?></div>
           <div class="chapter-section-title">
             <h3 id="curriculum-section-<?= $sectionIndex ?>"><?= e($section['title']) ?></h3>
-            <span class="tiny muted"><?= count($section['items']) ?> subsections · 0 resources</span>
+            <?php $sectionCategory = $sectionIndex === 0 ? 'study_material' : ($sectionIndex === 1 ? 'lectures' : ($sectionIndex === 2 ? 'practice' : 'revision')); $sectionResources = $resourceGroups[$sectionCategory] ?? []; ?>
+            <span class="tiny muted"><?= count($section['items']) ?> subsections · <?= count($sectionResources) ?> resources</span>
           </div>
-          <span class="chapter-section-count">0</span>
+          <span class="chapter-section-count"><?= count($sectionResources) ?></span>
         </div>
         <div class="chapter-subsections">
           <?php foreach ($section['items'] as $item): ?>
-            <?php $itemAvailable = $sectionIndex === 1 && (($item === 'Topic-wise Lectures' && (!empty($lectureResources['playlist']) || !empty($lectureResources['lecture_1']) || !empty($lectureResources['lecture_2']))) || ($item === 'Full Chapter Course' && !empty($lectureResources['playlist'])) || ($item === 'One-Shot Lecture' && (!empty($lectureResources['one_shot']) || !empty($lectureResources['one_shot_2'])))); ?>
-            <div class="chapter-subsection"><span class="chapter-subsection-dot" aria-hidden="true"></span><span><?= e($item) ?></span><span class="chapter-subsection-empty"><?= $itemAvailable ? 'Available' : 'Empty' ?></span></div>
+            <?php
+              $typeForItem = [
+                'Complete Notes' => 'complete_notes', 'Short Notes' => 'short_notes', 'NCERT Guide' => 'ncert_guide',
+                'Diagrams' => 'diagrams', 'Formula Sheet' => 'formula_sheet',
+                'Topic-wise Lectures' => 'topic_lecture', 'One-Shot Lecture' => 'one_shot', 'Full Chapter Course' => 'full_course',
+                'Daily Practice Problems (DPP)' => 'dpp', 'NEET-level MCQs' => 'neet_mcqs', 'Chapter Test' => 'chapter_test',
+                'Quick Revision' => 'quick_revision', 'Flashcards' => 'flashcards', 'Important Questions' => 'important_questions', 'Mistake Book' => 'mistake_book',
+              ];
+              $itemCount = 0;
+              foreach ($sectionResources as $sectionResource) {
+                  if (($sectionResource['resource_type'] ?? '') === ($typeForItem[$item] ?? '')) $itemCount++;
+              }
+              $itemAvailable = $itemCount > 0 || ($sectionIndex === 1 && (($item === 'Topic-wise Lectures' && (!empty($lectureResources['playlist']) || !empty($lectureResources['lecture_1']) || !empty($lectureResources['lecture_2']))) || ($item === 'Full Chapter Course' && !empty($lectureResources['playlist'])) || ($item === 'One-Shot Lecture' && (!empty($lectureResources['one_shot']) || !empty($lectureResources['one_shot_2']))));
+            ?>
+            <div class="chapter-subsection"><span class="chapter-subsection-dot" aria-hidden="true"></span><span><?= e($item) ?></span><span class="chapter-subsection-empty"><?= $itemAvailable ? 'Available' . ($itemCount ? ' · ' . $itemCount : '') : 'Empty' ?></span></div>
           <?php endforeach; ?>
         </div>
         <?php if (!empty($resourceGroups[$sectionIndex === 0 ? 'study_material' : ($sectionIndex === 1 ? 'lectures' : ($sectionIndex === 2 ? 'practice' : 'revision'))])): ?>
