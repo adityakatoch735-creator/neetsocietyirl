@@ -384,6 +384,57 @@
       "app_subjects": [
         "botany",
         "zoology"
+      ],
+      "app_chapters": [
+        {
+          "key": "bio-u01-botany-taxonomy",
+          "name": "The Living World and Taxonomy",
+          "app_subjects": [
+            "botany"
+          ],
+          "topics": [
+            "What is living?",
+            "Biodiversity and need for classification",
+            "Taxonomy and systematics",
+            "Species, taxonomical hierarchy and binomial nomenclature"
+          ]
+        },
+        {
+          "key": "bio-u01-botany-classification",
+          "name": "Biological Classification",
+          "app_subjects": [
+            "botany"
+          ],
+          "topics": [
+            "Five-kingdom classification",
+            "Monera, Protista and Fungi",
+            "Lichens, viruses and viroids"
+          ]
+        },
+        {
+          "key": "bio-u01-plant-kingdom",
+          "name": "Plant Kingdom",
+          "app_subjects": [
+            "botany"
+          ],
+          "topics": [
+            "Algae",
+            "Bryophytes",
+            "Pteridophytes",
+            "Gymnosperms"
+          ]
+        },
+        {
+          "key": "bio-u01-animal-kingdom",
+          "name": "Animal Kingdom",
+          "app_subjects": [
+            "zoology"
+          ],
+          "topics": [
+            "Non-chordates up to phyla",
+            "Chordates up to classes"
+          ]
+        }
       ]
     },
     {
@@ -394,6 +445,56 @@
       "app_subjects": [
         "botany",
         "zoology"
+      ],
+      "app_chapters": [
+        {
+          "key": "bio-u02-plant-morphology",
+          "name": "Morphology of Flowering Plants",
+          "app_subjects": [
+            "botany"
+          ],
+          "topics": [
+            "Root, stem and leaf; modifications",
+            "Inflorescence: racemose and cymose",
+            "Flower, fruit and seed"
+          ]
+        },
+        {
+          "key": "bio-u02-plant-anatomy",
+          "name": "Anatomy of Flowering Plants",
+          "app_subjects": [
+            "botany"
+          ],
+          "topics": [
+            "Plant tissues",
+            "Anatomy and functions of flowering-plant organs"
+          ]
+        },
+        {
+          "key": "bio-u02-plant-families",
+          "name": "Important Plant Families",
+          "app_subjects": [
+            "botany"
+          ],
+          "topics": [
+            "Malvaceae",
+            "Cruciferae",
+            "Leguminosae",
+            "Compositae",
+            "Graminae"
+          ]
+        },
+        {
+          "key": "bio-u02-animal-organisation",
+          "name": "Structural Organisation in Animals",
+          "app_subjects": [
+            "zoology"
+          ],
+          "topics": [
+            "Animal tissues",
+            "Morphology, anatomy and systems of insect and frog (brief account)"
+          ]
+        }
       ]
     },
     {
@@ -404,6 +505,49 @@
       "app_subjects": [
         "botany",
         "zoology"
+      ],
+      "app_chapters": [
+        {
+          "key": "bio-u03-cell",
+          "name": "Cell: The Unit of Life",
+          "app_subjects": [
+            "botany",
+            "zoology"
+          ],
+          "topics": [
+            "Cell theory",
+            "Prokaryotic and eukaryotic cells",
+            "Plant and animal cells",
+            "Cell envelope, membrane and cell wall",
+            "Cell organelles and endomembrane system",
+            "Cytoskeleton, cilia, flagella, centrioles and nucleus"
+          ]
+        },
+        {
+          "key": "bio-u03-biomolecules",
+          "name": "Biomolecules and Enzymes",
+          "app_subjects": [
+            "botany",
+            "zoology"
+          ],
+          "topics": [
+            "Proteins, carbohydrates, lipids and nucleic acids",
+            "Enzyme types, properties, action and nomenclature"
+          ]
+        },
+        {
+          "key": "bio-u03-cell-division",
+          "name": "Cell Cycle and Cell Division",
+          "app_subjects": [
+            "botany",
+            "zoology"
+          ],
+          "topics": [
+            "Cell cycle",
+            "Mitosis and meiosis",
+            "Significance of cell division"
+          ]
+        }
       ]
     },
     {
@@ -414,6 +558,46 @@
       "app_subjects": [
         "botany",
         "zoology"
+      ],
+      "app_chapters": [
+        {
+          "key": "bio-u04-photosynthesis",
+          "name": "Photosynthesis in Higher Plants",
+          "app_subjects": [
+            "botany"
+          ],
+          "topics": [
+            "Photosynthetic pigments and site",
+            "Photochemical and biosynthetic phases",
+            "Photophosphorylation and chemiosmotic hypothesis",
+            "Photorespiration and C3/C4 pathways",
+            "Factors affecting photosynthesis"
+          ]
+        },
+        {
+          "key": "bio-u04-respiration",
+          "name": "Respiration in Plants",
+          "app_subjects": [
+            "botany"
+          ],
+          "topics": [
+            "Glycolysis and fermentation",
+            "TCA cycle and electron transport system",
+            "ATP yield, amphibolic pathways and respiratory quotient"
+          ]
+        },
+        {
+          "key": "bio-u04-growth",
+          "name": "Plant Growth and Development",
+          "app_subjects": [
+            "botany"
+          ],
+          "topics": [
+            "Seed germination and growth phases",
+            "Differentiation, dedifferentiation and redifferentiation",
+            "Plant growth regulators"
+          ]
+        }
       ]
     },
     {
@@ -424,6 +608,81 @@
       "app_subjects": [
         "botany",
         "zoology"
+      ],
+      "app_chapters": [
+        {
+          "key": "bio-u05-breathing",
+          "name": "Breathing and Exchange of Gases",
+          "app_subjects": [
+            "zoology"
+          ],
+          "topics": [
+            "Human respiratory system and mechanism of breathing",
+            "Gas exchange, transport and regulation",
+            "Respiratory volumes and disorders"
+          ]
+        },
+        {
+          "key": "bio-u05-circulation",
+          "name": "Body Fluids and Circulation",
+          "app_subjects": [
+            "zoology"
+          ],
+          "topics": [
+            "Blood, blood groups and lymph",
+            "Heart, blood vessels and double circulation",
+            "Cardiac cycle, cardiac output, ECG and disorders"
+          ]
+        },
+        {
+          "key": "bio-u05-excretion",
+          "name": "Excretory Products and Their Elimination",
+          "app_subjects": [
+            "zoology"
+          ],
+          "topics": [
+            "Modes of excretion",
+            "Human excretory system and urine formation",
+            "Osmoregulation, kidney regulation and disorders",
+            "Dialysis and artificial kidney"
+          ]
+        },
+        {
+          "key": "bio-u05-movement",
+          "name": "Locomotion and Movement",
+          "app_subjects": [
+            "zoology"
+          ],
+          "topics": [
+            "Types of movement and skeletal muscle contraction",
+            "Skeletal system and joints",
+            "Muscular and skeletal disorders"
+          ]
+        },
+        {
+          "key": "bio-u05-neural",
+          "name": "Neural Control and Coordination",
+          "app_subjects": [
+            "zoology"
+          ],
+          "topics": [
+            "Neuron and nerves",
+            "Human nervous system",
+            "Generation and conduction of nerve impulse"
+          ]
+        },
+        {
+          "key": "bio-u05-chemical",
+          "name": "Chemical Coordination and Integration",
+          "app_subjects": [
+            "zoology"
+          ],
+          "topics": [
+            "Endocrine glands and hormones",
+            "Human endocrine system",
+            "Hormone action and related disorders"
+          ]
+        }
       ]
     },
     {
@@ -434,6 +693,48 @@
       "app_subjects": [
         "botany",
         "zoology"
+      ],
+      "app_chapters": [
+        {
+          "key": "bio-u06-flowering-reproduction",
+          "name": "Sexual Reproduction in Flowering Plants",
+          "app_subjects": [
+            "botany"
+          ],
+          "topics": [
+            "Flower structure and gametophyte development",
+            "Pollination and pollen-pistil interaction",
+            "Double fertilisation",
+            "Endosperm, embryo, seed and fruit development",
+            "Apomixis, parthenocarpy and polyembryony"
+          ]
+        },
+        {
+          "key": "bio-u06-human-reproduction",
+          "name": "Human Reproduction",
+          "app_subjects": [
+            "zoology"
+          ],
+          "topics": [
+            "Male and female reproductive systems",
+            "Gametogenesis and menstrual cycle",
+            "Fertilisation, implantation and embryonic development",
+            "Pregnancy, placenta, parturition and lactation"
+          ]
+        },
+        {
+          "key": "bio-u06-reproductive-health",
+          "name": "Reproductive Health",
+          "app_subjects": [
+            "zoology"
+          ],
+          "topics": [
+            "Reproductive health and prevention of STDs",
+            "Birth control and contraception",
+            "Infertility and assisted reproductive technologies",
+            "MTP and amniocentesis (syllabus scope)"
+          ]
+        }
       ]
     },
     {
@@ -444,6 +745,51 @@
       "app_subjects": [
         "botany",
         "zoology"
+      ],
+      "app_chapters": [
+        {
+          "key": "bio-u07-inheritance",
+          "name": "Principles of Inheritance and Variation",
+          "app_subjects": [
+            "botany",
+            "zoology"
+          ],
+          "topics": [
+            "Mendelian inheritance and deviations",
+            "Chromosome theory, linkage and crossing over",
+            "Sex determination and sex-linked inheritance",
+            "Mendelian and chromosomal disorders"
+          ]
+        },
+        {
+          "key": "bio-u07-molecular",
+          "name": "Molecular Basis of Inheritance",
+          "app_subjects": [
+            "botany",
+            "zoology"
+          ],
+          "topics": [
+            "DNA and RNA structure and DNA packaging",
+            "DNA replication and central dogma",
+            "Transcription, genetic code and translation",
+            "Gene regulation, Human Genome Project and DNA fingerprinting"
+          ]
+        },
+        {
+          "key": "bio-u07-evolution",
+          "name": "Evolution",
+          "app_subjects": [
+            "botany",
+            "zoology"
+          ],
+          "topics": [
+            "Origin and evidence of evolution",
+            "Darwinism and modern synthetic theory",
+            "Natural selection, gene flow and genetic drift",
+            "Hardy-Weinberg principle and adaptive radiation",
+            "Human evolution"
+          ]
+        }
       ]
     },
     {
@@ -454,6 +800,33 @@
       "app_subjects": [
         "botany",
         "zoology"
+      ],
+      "app_chapters": [
+        {
+          "key": "bio-u08-health",
+          "name": "Human Health and Disease",
+          "app_subjects": [
+            "zoology"
+          ],
+          "topics": [
+            "Pathogens and human diseases listed in the syllabus",
+            "Immunity and vaccines",
+            "Cancer, HIV/AIDS and substance-abuse awareness"
+          ]
+        },
+        {
+          "key": "bio-u08-microbes",
+          "name": "Microbes in Human Welfare",
+          "app_subjects": [
+            "botany",
+            "zoology"
+          ],
+          "topics": [
+            "Household food processing",
+            "Industrial production and sewage treatment",
+            "Energy generation, biocontrol agents and biofertilisers"
+          ]
+        }
       ]
     },
     {
@@ -464,6 +837,33 @@
       "app_subjects": [
         "botany",
         "zoology"
+      ],
+      "app_chapters": [
+        {
+          "key": "bio-u09-biotech-principles",
+          "name": "Biotechnology: Principles and Processes",
+          "app_subjects": [
+            "botany",
+            "zoology"
+          ],
+          "topics": [
+            "Genetic engineering",
+            "Recombinant DNA technology"
+          ]
+        },
+        {
+          "key": "bio-u09-biotech-applications",
+          "name": "Biotechnology and Its Applications",
+          "app_subjects": [
+            "botany",
+            "zoology"
+          ],
+          "topics": [
+            "Insulin, vaccines and gene therapy",
+            "GM organisms, Bt crops and transgenic animals",
+            "Biosafety, biopiracy and patents"
+          ]
+        }
       ]
     },
     {
@@ -474,6 +874,46 @@
       "app_subjects": [
         "botany",
         "zoology"
+      ],
+      "app_chapters": [
+        {
+          "key": "bio-u10-organisms",
+          "name": "Organisms and Populations",
+          "app_subjects": [
+            "botany",
+            "zoology"
+          ],
+          "topics": [
+            "Population interactions",
+            "Population attributes, growth, birth rate and death rate",
+            "Age distribution"
+          ]
+        },
+        {
+          "key": "bio-u10-ecosystem",
+          "name": "Ecosystem",
+          "app_subjects": [
+            "botany",
+            "zoology"
+          ],
+          "topics": [
+            "Ecosystem structure, productivity and decomposition",
+            "Energy flow and ecological pyramids"
+          ]
+        },
+        {
+          "key": "bio-u10-biodiversity",
+          "name": "Biodiversity and Conservation",
+          "app_subjects": [
+            "botany",
+            "zoology"
+          ],
+          "topics": [
+            "Patterns and importance of biodiversity",
+            "Biodiversity loss and conservation",
+            "Hotspots, endangered species and protected areas"
+          ]
+        }
       ]
     }
   ],
@@ -482,6 +922,7 @@
     "Biology is one official subject in the NMC syllabus. Botany and Zoology are application-level partitions only.",
     "app_subjects on Biology entries indicate allowed chapter ownership, not an instruction to duplicate every unit.",
     "No chapter IDs, production records, progress rows, or practice history are defined or modified by this manifest.",
-    "No official NEET UG 2027 syllabus was found in the research pass dated 2026-12-27."
+    "No official NEET UG 2027 syllabus was found in the research pass dated 2026-12-27.",
+    "Biology app_chapters are editorial learning chapters mapped to official NTA/NMC unit scope; they are not separate official Botany/Zoology syllabus units."
   ]
 }
