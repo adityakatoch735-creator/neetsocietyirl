@@ -89,25 +89,29 @@ $sections = [
         </div>
         <?php if ($sectionIndex === 1 && $lectureResources): ?>
           <div class="chapter-video-links">
-            <div class="eyebrow">YouTube lectures · Physics</div>
+            <div class="eyebrow">NEET Society player · Physics</div>
+            <div class="site-video-player" data-site-player hidden>
+              <div class="site-video-player-frame"><iframe title="Physics lecture" data-site-video allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></div>
+              <div class="site-video-player-caption"><span data-site-video-title>Now playing</span><button type="button" class="site-video-close" data-stop-video>Close player</button></div>
+            </div>
             <?php if (!empty($lectureResources['playlist'])): ?>
-              <a class="chapter-video-link" href="<?= e($lectureResources['playlist']) ?>" target="_blank" rel="noopener noreferrer"><span class="chapter-video-play"><?= icon('play', 17) ?></span><span><b>Full chapter playlist</b><small>Topic-wise classes · YouTube</small></span><?= icon('arrow', 15) ?></a>
+              <button type="button" class="chapter-video-link" data-play-video data-video-url="<?= e($lectureResources['playlist']) ?>"><span class="chapter-video-play"><?= icon('play', 17) ?></span><span><b>Full chapter playlist</b><small>Topic-wise classes · YouTube</small></span><?= icon('arrow', 15) ?></button>
             <?php endif; ?>
             <?php if (!empty($lectureResources['playlist_2'])): ?>
-              <a class="chapter-video-link" href="<?= e($lectureResources['playlist_2']) ?>" target="_blank" rel="noopener noreferrer"><span class="chapter-video-play"><?= icon('play', 17) ?></span><span><b>Additional lecture playlist</b><small>Topic-wise classes · YouTube</small></span><?= icon('arrow', 15) ?></a>
+              <button type="button" class="chapter-video-link" data-play-video data-video-url="<?= e($lectureResources['playlist_2']) ?>"><span class="chapter-video-play"><?= icon('play', 17) ?></span><span><b>Additional lecture playlist</b><small>Topic-wise classes · YouTube</small></span><?= icon('arrow', 15) ?></button>
             <?php endif; ?>
             <?php foreach (['lecture_1' => 'Topic lecture 1', 'lecture_2' => 'Topic lecture 2'] as $lectureKey => $lectureLabel): ?>
               <?php if (!empty($lectureResources[$lectureKey])): ?>
-                <a class="chapter-video-link" href="<?= e($lectureResources[$lectureKey]) ?>" target="_blank" rel="noopener noreferrer"><span class="chapter-video-play"><?= icon('play', 17) ?></span><span><b><?= e($lectureLabel) ?></b><small>Topic-wise class · YouTube</small></span><?= icon('arrow', 15) ?></a>
+                <button type="button" class="chapter-video-link" data-play-video data-video-url="<?= e($lectureResources[$lectureKey]) ?>"><span class="chapter-video-play"><?= icon('play', 17) ?></span><span><b><?= e($lectureLabel) ?></b><small>Topic-wise class · YouTube</small></span><?= icon('arrow', 15) ?></button>
               <?php endif; ?>
             <?php endforeach; ?>
             <?php if (!empty($lectureResources['one_shot'])): ?>
-              <a class="chapter-video-link" href="<?= e($lectureResources['one_shot']) ?>" target="_blank" rel="noopener noreferrer"><span class="chapter-video-play"><?= icon('play', 17) ?></span><span><b>One-shot revision</b><small>Single-session revision · YouTube</small></span><?= icon('arrow', 15) ?></a>
+              <button type="button" class="chapter-video-link" data-play-video data-video-url="<?= e($lectureResources['one_shot']) ?>"><span class="chapter-video-play"><?= icon('play', 17) ?></span><span><b>One-shot revision</b><small>Single-session revision · YouTube</small></span><?= icon('arrow', 15) ?></button>
             <?php endif; ?>
             <?php if (!empty($lectureResources['one_shot_2'])): ?>
-              <a class="chapter-video-link" href="<?= e($lectureResources['one_shot_2']) ?>" target="_blank" rel="noopener noreferrer"><span class="chapter-video-play"><?= icon('play', 17) ?></span><span><b>Additional one-shot revision</b><small>Single-session revision · YouTube</small></span><?= icon('arrow', 15) ?></a>
+              <button type="button" class="chapter-video-link" data-play-video data-video-url="<?= e($lectureResources['one_shot_2']) ?>"><span class="chapter-video-play"><?= icon('play', 17) ?></span><span><b>Additional one-shot revision</b><small>Single-session revision · YouTube</small></span><?= icon('arrow', 15) ?></button>
             <?php endif; ?>
-            <p class="tiny muted">External YouTube resources. Availability and syllabus alignment can change.</p>
+            <p class="tiny muted">Videos play here inside NEET Society. The lesson opens in the embedded player; YouTube availability may change.</p>
           </div>
         <?php else: ?>
           <div class="chapter-empty-state">No resources added yet — this is an intentionally empty content slot.</div>
