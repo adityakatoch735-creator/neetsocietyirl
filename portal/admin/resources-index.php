@@ -56,6 +56,11 @@ require __DIR__ . '/_top.php';
  </form>
 </div>
 <div class="panel">
+ <div class="panel-head"><h3>Repository PDF importer</h3><span class="pill pill-grey">ONE-CLICK</span></div>
+ <p class="muted">After PDF files are committed to the GitHub resource library, click below to let Render copy them into Backblaze and assign them to the matching chapters. No phone upload required.</p>
+ <a class="btn btn-primary" href="<?= e(url("portal/admin/resources-import.php")) ?>">Import PDFs from GitHub</a>
+</div>
+<div class="panel">
  <div class="panel-head"><h3>How link management works</h3></div>
  <div class="acc-row"><span class="nm"><b>Add a link</b><small class="muted">Choose its section, title, URL and display order.</small></span></div>
  <div class="acc-row"><span class="nm"><b>Replace a destination</b><small class="muted">Edit the existing resource and paste the final PDF or lecture URL.</small></span></div>
