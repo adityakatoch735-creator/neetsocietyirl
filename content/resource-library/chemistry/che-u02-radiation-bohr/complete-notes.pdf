@@ -1,0 +1,153 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Length 2776 >>
+stream
+BT
+/F1 10 Tf
+50 790 Td
+13 TL
+(NEET SOCIETY | CHEMISTRY | CHAPTER 03) Tj
+T*
+(Radiation, Photoelectric Effect and Bohr Model) Tj
+T*
+(Original study notes | Atomic Structure) Tj
+T*
+() Tj
+T*
+(ELECTROMAGNETIC RADIATION) Tj
+T*
+(Radiation has mutually perpendicular electric and magnetic fields. Wavelength lambda,) Tj
+T*
+(frequency nu, speed c: c=nu*lambda.) Tj
+T*
+(Photon energy E=h*nu=hc/lambda; h=6.626x10^-34 J s. Higher frequency means higher photon) Tj
+T*
+(energy.) Tj
+T*
+(Order of increasing frequency: radio, microwave, infrared, visible, ultraviolet, X-rays,) Tj
+T*
+(gamma rays.) Tj
+T*
+(PLANCK THEORY) Tj
+T*
+(Energy exchange occurs in discrete quanta. Each photon has energy h*nu; n photons carry) Tj
+T*
+(n*h*nu.) Tj
+T*
+(PHOTOELECTRIC EFFECT) Tj
+T*
+(Emission of electrons from a metal occurs only when incident frequency reaches threshold) Tj
+T*
+(nu0.) Tj
+T*
+(Below nu0, no emission occurs regardless of intensity. Above threshold, photocurrent) Tj
+T*
+(increases with intensity.) Tj
+T*
+(Maximum kinetic energy depends on frequency, not intensity. Einstein equation:) Tj
+T*
+(h*nu=phi+Kmax.) Tj
+T*
+(Work function phi=h*nu0. Kmax=h\(nu-nu0\)=1/2*m*vmax^2=e*Vstop. Threshold wavelength) Tj
+T*
+(lambda0=hc/phi.) Tj
+T*
+(At fixed frequency, higher intensity means more emitted electrons. At fixed intensity,) Tj
+T*
+(higher frequency raises Kmax and stopping potential.) Tj
+T*
+(HYDROGEN SPECTRUM) Tj
+T*
+(Rydberg equation: 1/lambda=RH\(1/n1^2-1/n2^2\), n2>n1; RH=1.097x10^7 m^-1.) Tj
+T*
+(Lyman ends n=1 \(UV\); Balmer ends n=2 \(visible/near UV\); Paschen ends n=3 \(IR\).) Tj
+T*
+(Brackett ends n=4 \(IR\); Pfund ends n=5 \(IR\). Within a series, next-level transition gives) Tj
+T*
+(longest wavelength.) Tj
+T*
+(BOHR MODEL) Tj
+T*
+(Stationary allowed orbits do not radiate. Angular momentum: mvr=nh/\(2*pi\).) Tj
+T*
+(For one-electron species with nuclear charge +Z: r_n=0.529*n^2/Z angstrom; E_n=-13.6*Z^2/n^2) Tj
+T*
+(eV.) Tj
+T*
+(Ground state n=1. As n rises, energy becomes less negative. Ionisation from level n requires) Tj
+T*
+(13.6*Z^2/n^2 eV.) Tj
+T*
+(Downward transition emits; upward transition absorbs. Photon energy is |Efinal-Einitial|.) Tj
+T*
+(LIMITATIONS) Tj
+T*
+(Bohr model works for H and one-electron ions such as He+ and Li2+.) Tj
+T*
+(It does not explain multi-electron spectra, fine structure, line intensities, Zeeman effect) Tj
+T*
+(or Stark effect.) Tj
+T*
+(WORKED EXAMPLES) Tj
+T*
+(400 nm photon: E=hc/lambda=4.97x10^-19 J, about 3.10 eV.) Tj
+T*
+(If nu0=5.0x10^14 Hz and nu=8.0x10^14 Hz, Kmax=h\(3.0x10^14\)=1.99x10^-19 J.) Tj
+T*
+(For He+ at n=2: E=-13.6*\(2^2\)/\(2^2\)=-13.6 eV. H transition 3 to 2 belongs to Balmer and) Tj
+T*
+(emits.) Tj
+T*
+(EXAM CHECKS) Tj
+T*
+(Intensity controls photon flux; frequency controls energy per photon. Threshold frequency is) Tj
+T*
+ET
+endstream
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 3 0 R >>
+endobj
+6 0 obj
+<< /Length 174 >>
+stream
+BT
+/F1 10 Tf
+50 790 Td
+13 TL
+(metal-specific.) Tj
+T*
+(Use Z^2 in energy and Z in radius denominator. Bound-state energies are negative. 1) Tj
+T*
+(eV=1.602x10^-19 J.) Tj
+T*
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000002949 00000 n 
+0000003019 00000 n 
+0000003145 00000 n 
+0000003370 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+3496
+%%EOF

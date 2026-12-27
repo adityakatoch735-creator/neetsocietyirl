@@ -1,0 +1,102 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Length 2331 >>
+stream
+BT
+/F1 10 Tf
+50 790 Td
+13 TL
+(NEET SOCIETY | CHAPTER 03 | ORIGINAL NEET-STYLE MCQs) Tj
+T*
+(Radiation, Photoelectric Effect and Bohr Model) Tj
+T*
+(Single-correct practice. Original questions, not official PYQs.) Tj
+T*
+() Tj
+T*
+(1. Photon energy is directly proportional to \(A\) wavelength \(B\) frequency \(C\) amplitude \(D\)) Tj
+T*
+(speed.) Tj
+T*
+(2. A 200 nm photon vs 400 nm has energy \(A\) half \(B\) same \(C\) twice \(D\) four times.) Tj
+T*
+(3. nu0=6x10^14 Hz. Photoemission occurs with \(A\) 4x10^14 \(B\) 5x10^14 \(C\) 6x10^14 \(D\) 8x10^14) Tj
+T*
+(Hz.) Tj
+T*
+(4. At fixed frequency above threshold, increased intensity raises \(A\) work function \(B\) Kmax) Tj
+T*
+(\(C\) photocurrent \(D\) nu0.) Tj
+T*
+(5. Stopping potential measures \(A\) Kmax \(B\) photon number \(C\) work function only \(D\)) Tj
+T*
+(wavelength only.) Tj
+T*
+(6. Work function is \(A\) h/nu0 \(B\) h*nu0 \(C\) hc*nu0 \(D\) nu0/h.) Tj
+T*
+(7. UV hydrogen series is \(A\) Balmer \(B\) Paschen \(C\) Lyman \(D\) Brackett.) Tj
+T*
+(8. Transition ending at n=3 belongs to \(A\) Lyman \(B\) Balmer \(C\) Paschen \(D\) Pfund.) Tj
+T*
+(9. Longest wavelength in Balmer is \(A\) 3->2 \(B\) 4->2 \(C\) 5->2 \(D\) infinity->2.) Tj
+T*
+(10. Ground energy of Li2+ is \(A\) -13.6 \(B\) -27.2 \(C\) -40.8 \(D\) -122.4 eV.) Tj
+T*
+(11. Hydrogen-like orbit radius varies as \(A\) n/Z \(B\) n^2/Z \(C\) Z/n^2 \(D\) Z^2/n.) Tj
+T*
+(12. Bohr angular momentum is \(A\) mvr=nh/2pi \(B\) mvr=h/n \(C\) mvr=2pinh \(D\) mvr=nh.) Tj
+T*
+(13. H electron 4->2 means atom \(A\) absorbs \(B\) emits \(C\) ionises \(D\) unchanged.) Tj
+T*
+(14. H energy at n=2 is \(A\) -13.6 \(B\) -6.8 \(C\) -3.4 \(D\) -1.51 eV.) Tj
+T*
+(15. Simple Bohr model cannot explain \(A\) H line spectrum \(B\) H-like levels \(C\) Zeeman effect) Tj
+T*
+(\(D\) quantised orbits.) Tj
+T*
+() Tj
+T*
+(KEY AND EXPLANATIONS) Tj
+T*
+(1-B: E=h*nu. 2-C: energy varies inversely with wavelength. 3-D: frequency must exceed) Tj
+T*
+(threshold.) Tj
+T*
+(4-C: intensity increases photon flux. 5-A: eVstop=Kmax. 6-B: phi=h*nu0.) Tj
+T*
+(7-C: Lyman ends n=1. 8-C: Paschen ends n=3. 9-A: smallest gap gives longest wavelength.) Tj
+T*
+(10-D: -13.6*3^2=-122.4 eV. 11-B: r=a0*n^2/Z. 12-A: angular momentum is quantised.) Tj
+T*
+(13-B: downward transition emits. 14-C: -13.6/4=-3.4 eV. 15-C: Zeeman splitting is not) Tj
+T*
+(explained.) Tj
+T*
+ET
+endstream
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 3 0 R >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000002498 00000 n 
+0000002568 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+2694
+%%EOF

@@ -1,0 +1,114 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Length 1590 >>
+stream
+BT
+/F1 10 Tf
+50 790 Td
+13 TL
+(NEET SOCIETY | CHAPTER 03 | QUICK REVISION) Tj
+T*
+(Radiation, Photoelectric Effect and Bohr Model) Tj
+T*
+() Tj
+T*
+(CORE FORMULAE) Tj
+T*
+(c=nu*lambda; wavenumber=1/lambda) Tj
+T*
+(Ephoton=h*nu=hc/lambda) Tj
+T*
+(Photoelectric: h*nu=phi+Kmax; phi=h*nu0) Tj
+T*
+(Kmax=e*Vstop=h\(nu-nu0\)) Tj
+T*
+(Rydberg: 1/lambda=RH\(1/n1^2-1/n2^2\)) Tj
+T*
+(Bohr radius: r_n=0.529*n^2/Z angstrom) Tj
+T*
+(Hydrogen-like energy: E_n=-13.6*Z^2/n^2 eV) Tj
+T*
+(Angular momentum: mvr=nh/\(2*pi\)) Tj
+T*
+() Tj
+T*
+(CONSTANTS) Tj
+T*
+(c=3.00x10^8 m s^-1; h=6.626x10^-34 J s) Tj
+T*
+(1 eV=1.602x10^-19 J; RH=1.097x10^7 m^-1) Tj
+T*
+() Tj
+T*
+(PHOTOELECTRIC EFFECT) Tj
+T*
+(Below threshold: no emission, regardless of intensity.) Tj
+T*
+(Intensity above threshold changes photocurrent, not Kmax. Frequency changes Kmax and) Tj
+T*
+(stopping potential.) Tj
+T*
+() Tj
+T*
+(SPECTRAL SERIES) Tj
+T*
+(Lyman n_final=1, ultraviolet) Tj
+T*
+(Balmer n_final=2, visible/near ultraviolet) Tj
+T*
+(Paschen n_final=3, infrared) Tj
+T*
+(Brackett n_final=4, infrared; Pfund n_final=5, infrared) Tj
+T*
+() Tj
+T*
+(BOHR MODEL) Tj
+T*
+(Downward transition=emission; upward transition=absorption.) Tj
+T*
+(More negative energy means more tightly bound electron. Best applies to H, He+ and Li2+.) Tj
+T*
+(Limitations: multi-electron spectra, fine structure, Zeeman and Stark effects.) Tj
+T*
+() Tj
+T*
+(QUICK SELF-TEST) Tj
+T*
+(1. E1 for He+? -54.4 eV.) Tj
+T*
+(2. Ionisation energy of H from n=2? 3.4 eV.) Tj
+T*
+(3. Longest Balmer wavelength? 3->2.) Tj
+T*
+(4. Does intensity change Kmax? No.) Tj
+T*
+(5. Radius scaling? n^2/Z.) Tj
+T*
+ET
+endstream
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 3 0 R >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000001757 00000 n 
+0000001827 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1953
+%%EOF
