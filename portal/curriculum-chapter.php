@@ -5,6 +5,7 @@ $U = require_login();
 $ACTIVE = 'roadmap';
 
 $key = trim((string) ($_GET['key'] ?? ''));
+$subjectSlug = trim((string) ($_GET['subject'] ?? ''));
 if (!preg_match('/^[a-z0-9-]{3,100}$/', $key)) {
     http_response_code(404);
     exit('Chapter not found.');
@@ -28,13 +29,13 @@ foreach ($manifest['official_units'] as $candidateUnit) {
         }
     }
 }
-if (!$chapter || !in_array((string) ($chapter['key'] ?? ''), $chapter['app_subjects'] ?? [], true) && empty($chapter['app_subjects'])) {
+if (!$chapter || !in_array($subjectSlug, ['physics', 'chemistry', 'botany', 'zoology'], true)
+    || !in_array($subjectSlug, $chapter['app_subjects'] ?? [], true)) {
     http_response_code(404);
     exit('Chapter not found.');
 }
 
-$subjectSlug = (string) (($chapter['app_subjects'][0] ?? '') ?: '');
-$subject = $subjectSlug ? get_subject_by_slug($subjectSlug) : null;
+$subject = get_subject_by_slug($subjectSlug);
 if (!$subject) {
     http_response_code(404);
     exit('Subject not found.');
