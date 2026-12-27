@@ -17,8 +17,9 @@ CREATE TABLE IF NOT EXISTS `chapter_resources` (
   `created_by` INT NOT NULL DEFAULT 0,
   `created_at` TEXT,
   `updated_at` TEXT,
-  KEY `ix_chapter_resources_chapter_key_subject_slug_is_active_sort_order`
-    (`chapter_key`, `subject_slug`, `is_active`, `sort_order`),
-  KEY `ix_chapter_resources_category` (`category`),
-  KEY `ix_chapter_resources_created_by` (`created_by`)
+  KEY `ix_chres_chapter_key` (`chapter_key`),
+  KEY `ix_chres_subject_slug` (`subject_slug`),
+  KEY `ix_chres_is_active` (`is_active`),
+  KEY `ix_chres_category` (`category`),
+  KEY `ix_chres_created_by` (`created_by`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
