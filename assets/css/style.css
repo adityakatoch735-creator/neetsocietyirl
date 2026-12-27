@@ -469,3 +469,24 @@ table.tbl tr:hover td{background:#fffdf6}
 .chapter-library-intro{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .chapter-library-intro>p{margin:0;flex:1;min-width:180px}
 @media(max-width:520px){.chapter-resource-item{padding:10px}.chapter-resource-open{font-size:0;gap:0}.chapter-resource-open svg{width:16px;height:16px}.chapter-resource-copy small{font-size:10.5px}}
+
+
+/* ---------- restrained branded page transitions (original visual theme) ---------- */
+@keyframes ns-page-enter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes ns-curtain-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ns-curtain-out { from { transform: translateY(0); } to { transform: translateY(-102%); } }
+@keyframes ns-sheet-enter { from { opacity: 0; transform: translateY(22px) scale(.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes ns-video-enter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+body.ns-transition-ready main.page { animation: ns-page-enter .42s cubic-bezier(.2,.7,.25,1) both; }
+.ns-transition-curtain { position:fixed; inset:0; z-index:9999; pointer-events:none; background:var(--wine,#7b2233); transform:translateY(0); animation:ns-curtain-out .42s cubic-bezier(.76,0,.24,1) .04s both; }
+body.ns-transition-leaving::after { content:""; position:fixed; inset:0; z-index:9998; pointer-events:none; background:var(--wine,#7b2233); animation:ns-curtain-in .16s ease both; }
+.sheet-veil { animation:ns-curtain-in .2s ease both; }
+.sheet-veil .sheet { animation:ns-sheet-enter .28s cubic-bezier(.2,.7,.25,1) both; }
+.site-video-player:not([hidden]) { animation:ns-video-enter .28s ease both; }
+button, .btn, .icon-btn, .physics-open-btn { transition:transform .16s ease, box-shadow .16s ease, background-color .16s ease; }
+button:active, .btn:active, .icon-btn:active, .physics-open-btn:active { transform:scale(.975); }
+@media (prefers-reduced-motion: reduce) {
+ body.ns-transition-ready main.page, .ns-transition-curtain, body.ns-transition-leaving::after,
+ .sheet-veil, .sheet-veil .sheet, .site-video-player:not([hidden]) { animation:none !important; }
+ button, .btn, .icon-btn, .physics-open-btn { transition:none !important; }
+}
