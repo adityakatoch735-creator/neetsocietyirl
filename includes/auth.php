@@ -18,7 +18,9 @@ function current_user(): ?array
             unset($_SESSION['uid']);
             return null;
         }
-        if ($user['status'] === 'blocked') {
+        if ($user['status'] === 'blocked'
+            || (cfg('kanika_only', false) && $user['role'] === 'student'
+                && mb_strtolower(trim((string) $user['name'])) !== 'kanika')) {
             unset($_SESSION['uid']);
             return null;
         }
@@ -244,6 +246,10 @@ function attempt_login(string $email, string $pass): array
     }
     if ($u['status'] === 'pending') {
         return [false, 'Confirm your email first — check your inbox for the link.'];
+    }
+    if (cfg('kanika_only', false) && $u['role'] === 'student'
+        && mb_strtolower(trim((string) $u['name'])) !== 'kanika') {
+        return [false, 'This private portal is reserved for Kanika.'];
     }
     unset($_SESSION['login_fails']);
     // transparent re-hash if PHP's default algorithm changed
