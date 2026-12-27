@@ -83,7 +83,7 @@ $sections = [
         </div>
         <div class="chapter-subsections">
           <?php foreach ($section['items'] as $item): ?>
-            <?php $itemAvailable = $sectionIndex === 1 && ((($item === 'Topic-wise Lectures' || $item === 'Full Chapter Course') && !empty($lectureResources['playlist'])) || ($item === 'One-Shot Lecture' && !empty($lectureResources['one_shot']))); ?>
+            <?php $itemAvailable = $sectionIndex === 1 && (($item === 'Topic-wise Lectures' && (!empty($lectureResources['playlist']) || !empty($lectureResources['lecture_1']) || !empty($lectureResources['lecture_2']))) || ($item === 'Full Chapter Course' && !empty($lectureResources['playlist'])) || ($item === 'One-Shot Lecture' && (!empty($lectureResources['one_shot']) || !empty($lectureResources['one_shot_2'])))); ?>
             <div class="chapter-subsection"><span class="chapter-subsection-dot" aria-hidden="true"></span><span><?= e($item) ?></span><span class="chapter-subsection-empty"><?= $itemAvailable ? 'Available' : 'Empty' ?></span></div>
           <?php endforeach; ?>
         </div>
@@ -96,8 +96,16 @@ $sections = [
             <?php if (!empty($lectureResources['playlist_2'])): ?>
               <a class="chapter-video-link" href="<?= e($lectureResources['playlist_2']) ?>" target="_blank" rel="noopener noreferrer"><span class="chapter-video-play"><?= icon('play', 17) ?></span><span><b>Additional lecture playlist</b><small>Topic-wise classes · YouTube</small></span><?= icon('arrow', 15) ?></a>
             <?php endif; ?>
+            <?php foreach (['lecture_1' => 'Topic lecture 1', 'lecture_2' => 'Topic lecture 2'] as $lectureKey => $lectureLabel): ?>
+              <?php if (!empty($lectureResources[$lectureKey])): ?>
+                <a class="chapter-video-link" href="<?= e($lectureResources[$lectureKey]) ?>" target="_blank" rel="noopener noreferrer"><span class="chapter-video-play"><?= icon('play', 17) ?></span><span><b><?= e($lectureLabel) ?></b><small>Topic-wise class · YouTube</small></span><?= icon('arrow', 15) ?></a>
+              <?php endif; ?>
+            <?php endforeach; ?>
             <?php if (!empty($lectureResources['one_shot'])): ?>
               <a class="chapter-video-link" href="<?= e($lectureResources['one_shot']) ?>" target="_blank" rel="noopener noreferrer"><span class="chapter-video-play"><?= icon('play', 17) ?></span><span><b>One-shot revision</b><small>Single-session revision · YouTube</small></span><?= icon('arrow', 15) ?></a>
+            <?php endif; ?>
+            <?php if (!empty($lectureResources['one_shot_2'])): ?>
+              <a class="chapter-video-link" href="<?= e($lectureResources['one_shot_2']) ?>" target="_blank" rel="noopener noreferrer"><span class="chapter-video-play"><?= icon('play', 17) ?></span><span><b>Additional one-shot revision</b><small>Single-session revision · YouTube</small></span><?= icon('arrow', 15) ?></a>
             <?php endif; ?>
             <p class="tiny muted">External YouTube resources. Availability and syllabus alignment can change.</p>
           </div>
