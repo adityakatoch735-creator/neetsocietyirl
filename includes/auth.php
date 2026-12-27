@@ -91,7 +91,8 @@ function logout_user(): void
  */
 function registration_open(): bool
 {
-    if (!cfg('public_registration', true)) {
+    // Kanika-only deployment is private regardless of an accidental open-signup env var.
+    if (cfg('kanika_only', false) || !cfg('public_registration', true)) {
         return false;
     }
     return !student_cap_reached();
@@ -175,6 +176,9 @@ function create_account(array $in, string $role = 'student'): array
     }
     if (q_one('SELECT id FROM users WHERE email = ?', [$email])) {
         return [false, 'An account already exists with this email. Try signing in instead.'];
+    }
+    if ($role === 'student' && cfg('kanika_only', false) && mb_strtolower($name) !== 'kanika') {
+        return [false, 'This private portal is reserved for the student account named Kanika.'];
     }
     if ($role === 'student' && student_cap_reached()) {
         $cap = (int) cfg('max_students', 0);
