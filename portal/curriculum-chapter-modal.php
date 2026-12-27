@@ -125,54 +125,47 @@ if ($subjectSlug === 'chemistry') {
         ? 'https://www.youtube.com/playlist?list=PLVLoWQFkZbhV5bQjRcjQxDh_ekf6xB3'
         : 'https://www.youtube.com/playlist?list=PLJz-qWiTZc9aG4kDkbXDg23SKPC7zGBpx';
     $lectureResources = ['playlist' => $chemistryPlaylist];
+    $chemistryNotesIndex = 'https://www.esaral.com/neet/neet-Chemistry-notes/';
+    $chemistryNotesHub = 'https://neetnoteshub.site/chemistry/';
+    $chemistryPyqIndex = 'https://nta.ac.in/Downloads';
+    $ncertPage = $chemistryClass === 12
+        ? 'https://ncert.nic.in/textbook.php?lech1=0-8'
+        : 'https://ncert.nic.in/textbook.php?kech1=0-8';
+
     if (($chapterResource['special'] ?? '') === 'practical') {
         $chemistryExternalResources = [
             'study_material' => [
-                ['title' => 'Principles Related to Practical Chemistry — NEET notes', 'description' => 'Prepzy · Unit 20 topic notes covering tests, preparations, titrations and salt analysis', 'url' => 'https://prepzy.ai/study-materials/neet/neet-ug/neet-chemistry/study-notes/principles-related-to-practical-chemistry'],
-                ['title' => 'Official NEET practical chemistry syllabus', 'description' => 'NTA · prescribed experiments, functional-group tests and salt-analysis scope', 'url' => 'https://nta.gov.in/cms/uploads/neet_Information_Bulletin_2026_6aee60b758.pdf#page=76'],
-                ['title' => 'Practical Chemistry topic notes', 'description' => 'ClearIITMedical · practical chemistry notes, part 1', 'url' => 'https://www.cleariitmedical.com/2019/04/chemistry-notes-principles-related-to-practical-chemistry-part-1.html'],
+                ['title' => 'Practical Chemistry — free NCERT-mapped notes', 'description' => 'NEET Notes Hub · read online without login or signup', 'url' => $chemistryNotesHub],
+                ['title' => 'Practical Chemistry — official syllabus PDF', 'description' => 'NTA · official scope for practical chemistry', 'url' => 'https://nta.gov.in/cms/uploads/neet_Information_Bulletin_2026_6aee60b758.pdf#page=76'],
             ],
-            'lectures' => [],
             'practice' => [
-                ['title' => 'Practical Chemistry topic-wise practice', 'description' => 'NEETIndia · free practice sets for functional-group tests, preparations, titrations and salt analysis', 'url' => 'https://neetindia.org/chemistry/principles-related-to-practical-chemistry/'],
-                ['title' => 'Official NTA previous papers and answer keys', 'description' => 'NTA Downloads · select NEET (UG), year and paper', 'url' => 'https://nta.ac.in/Downloads'],
+                ['title' => 'Official NEET previous papers and answer keys', 'description' => 'NTA Downloads · choose NEET (UG) and the required year', 'url' => $chemistryPyqIndex],
             ],
             'revision' => [
-                ['title' => 'Practical Chemistry one-page cheat sheet', 'description' => 'ScoreChem · quick revision of tests, observations and titration facts', 'url' => 'https://scorechem.in/cheatsheets/neet-practical-chemistry.html'],
-                ['title' => 'Official NEET practical chemistry syllabus', 'description' => 'NTA · use as the final checklist for Unit 20', 'url' => 'https://nta.gov.in/cms/uploads/neet_Information_Bulletin_2026_6aee60b758.pdf#page=76'],
+                ['title' => 'Practical Chemistry — quick notes', 'description' => 'NEET Notes Hub · open access, no signup', 'url' => $chemistryNotesHub],
+                ['title' => 'Practical Chemistry — syllabus checklist', 'description' => 'Official NTA syllabus PDF', 'url' => 'https://nta.gov.in/cms/uploads/neet_Information_Bulletin_2026_6aee60b758.pdf#page=76'],
             ],
         ];
-    } elseif (is_array($chapterResource) && !empty($chapterResource['slug'])) {
-        $slug = $chapterResource['slug'];
-        $classNumber = (int) ($chapterResource['class'] ?? 11);
-        $courseUrl = $classNumber === 12
-            ? 'https://www.magnetbrains.com/course/neet-chemistry-class-12-full-course/'
-            : 'https://www.magnetbrains.com/course/neet-chemistry-class-11-full-course/';
-        $chapterPage = 'https://prepwiser.in/neet/revision-notes/' . rawurlencode($slug) . '/';
-        $formulaPage = 'https://prepwiser.in/neet/formula-sheets/' . rawurlencode($slug) . '/';
-        $pyqPage = 'https://prepwiser.in/neet/pyq-pdfs/' . rawurlencode($slug) . '/';
-        $ncertPage = $classNumber === 12
-            ? 'https://ncert.nic.in/textbook.php?lech1=0-8'
-            : 'https://ncert.nic.in/textbook.php?kech1=0-8';
+    } else {
+        $chapterName = (string) ($chapter['name'] ?? 'Chemistry chapter');
+        $classAnchor = $chemistryClass === 12 ? '#neet-chemistry-notes-class-12-chapterwise-pdf' : '#neet-chemistry-notes-class-11-chapterwise-pdf';
         $chemistryExternalResources = [
             'study_material' => [
-                ['title' => $chapter['name'] . ' — chapter notes', 'description' => 'PrepWiser · direct chapter page; free to read online', 'url' => $chapterPage],
-                ['title' => $chapter['name'] . ' — official NCERT textbook', 'description' => 'NCERT Class ' . $classNumber . ' Chemistry · official textbook chapter list', 'url' => $ncertPage],
+                ['title' => $chapterName . ' — free chapter notes', 'description' => 'NEET Notes Hub · NCERT-mapped notes, PYQs and flashcards; no login or signup', 'url' => $chemistryNotesHub],
+                ['title' => $chapterName . ' — notes PDF downloads', 'description' => 'eSaral · free chapter-wise PDF list; open the matching chapter under Class ' . $chemistryClass . ', no account required', 'url' => $chemistryNotesIndex . $classAnchor],
+                ['title' => $chapterName . ' — official NCERT textbook', 'description' => 'NCERT Class ' . $chemistryClass . ' Chemistry · free official chapter PDFs', 'url' => $ncertPage],
             ],
-            'lectures' => [],
             'practice' => [
-                ['title' => $chapter['name'] . ' — NEET PYQs with answers', 'description' => 'PrepWiser · direct chapter-wise past-paper questions and answer key', 'url' => $pyqPage],
-                ['title' => 'Chapter DPPs and solutions', 'description' => 'Magnet Brains · course index; use the matching chapter lesson where a DPP is provided', 'url' => $courseUrl],
-                ['title' => 'Official NTA previous papers and answer keys', 'description' => 'NTA Downloads · select NEET (UG), year and paper', 'url' => 'https://nta.ac.in/Downloads'],
+                ['title' => $chapterName . ' — official NEET PYQs', 'description' => 'NTA · official question papers and final answer keys; no signup', 'url' => $chemistryPyqIndex],
             ],
             'revision' => [
-                ['title' => $chapter['name'] . ' — formula sheet', 'description' => 'PrepWiser · direct chapter formula sheet and application notes', 'url' => $formulaPage],
-                ['title' => $chapter['name'] . ' — quick revision notes', 'description' => 'PrepWiser · chapter concepts and common mistakes', 'url' => $chapterPage],
+                ['title' => $chapterName . ' — quick revision notes', 'description' => 'NEET Notes Hub · read free online without signup', 'url' => $chemistryNotesHub],
+                ['title' => $chapterName . ' — formula and revision PDFs', 'description' => 'eSaral · chapter-wise revision PDF list; free access without account', 'url' => $chemistryNotesIndex . $classAnchor],
             ],
         ];
-
     }
 }
+
 $resourceGroups = [];
 foreach ($chapterResourceRows as $resourceRow) {
     $resourceGroups[$resourceRow['category']][] = $resourceRow;
