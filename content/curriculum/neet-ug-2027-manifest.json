@@ -1,0 +1,487 @@
+{
+  "schema_version": 1,
+  "syllabus_version": "neet-ug-2026-provisional-for-2027",
+  "status": "provisional_not_official_for_2027",
+  "researched_on": "2026-12-27",
+  "authority": "National Medical Commission — Under Graduate Medical Education Board",
+  "official_notice_date": "2025-12-22",
+  "sources": [
+    "https://nmc.org.in/whats-new/download/920#page=2",
+    "https://nta.gov.in/cms/uploads/neet_Information_Bulletin_2026_6aee60b758.pdf"
+  ],
+  "app_subjects": [
+    "physics",
+    "chemistry",
+    "botany",
+    "zoology"
+  ],
+  "official_units": [
+    {
+      "key": "physics-u01",
+      "official_subject": "Physics",
+      "official_unit_number": 1,
+      "official_unit_name": "Physics and Measurement",
+      "app_subjects": [
+        "physics"
+      ]
+    },
+    {
+      "key": "physics-u02",
+      "official_subject": "Physics",
+      "official_unit_number": 2,
+      "official_unit_name": "Kinematics",
+      "app_subjects": [
+        "physics"
+      ]
+    },
+    {
+      "key": "physics-u03",
+      "official_subject": "Physics",
+      "official_unit_number": 3,
+      "official_unit_name": "Laws of Motion",
+      "app_subjects": [
+        "physics"
+      ]
+    },
+    {
+      "key": "physics-u04",
+      "official_subject": "Physics",
+      "official_unit_number": 4,
+      "official_unit_name": "Work, Energy, and Power",
+      "app_subjects": [
+        "physics"
+      ]
+    },
+    {
+      "key": "physics-u05",
+      "official_subject": "Physics",
+      "official_unit_number": 5,
+      "official_unit_name": "Rotational Motion",
+      "app_subjects": [
+        "physics"
+      ]
+    },
+    {
+      "key": "physics-u06",
+      "official_subject": "Physics",
+      "official_unit_number": 6,
+      "official_unit_name": "Gravitation",
+      "app_subjects": [
+        "physics"
+      ]
+    },
+    {
+      "key": "physics-u07",
+      "official_subject": "Physics",
+      "official_unit_number": 7,
+      "official_unit_name": "Properties of Solids and Liquids",
+      "app_subjects": [
+        "physics"
+      ]
+    },
+    {
+      "key": "physics-u08",
+      "official_subject": "Physics",
+      "official_unit_number": 8,
+      "official_unit_name": "Thermodynamics",
+      "app_subjects": [
+        "physics"
+      ]
+    },
+    {
+      "key": "physics-u09",
+      "official_subject": "Physics",
+      "official_unit_number": 9,
+      "official_unit_name": "Kinetic Theory of Gases",
+      "app_subjects": [
+        "physics"
+      ]
+    },
+    {
+      "key": "physics-u10",
+      "official_subject": "Physics",
+      "official_unit_number": 10,
+      "official_unit_name": "Oscillations and Waves",
+      "app_subjects": [
+        "physics"
+      ]
+    },
+    {
+      "key": "physics-u11",
+      "official_subject": "Physics",
+      "official_unit_number": 11,
+      "official_unit_name": "Electrostatics",
+      "app_subjects": [
+        "physics"
+      ]
+    },
+    {
+      "key": "physics-u12",
+      "official_subject": "Physics",
+      "official_unit_number": 12,
+      "official_unit_name": "Current Electricity",
+      "app_subjects": [
+        "physics"
+      ]
+    },
+    {
+      "key": "physics-u13",
+      "official_subject": "Physics",
+      "official_unit_number": 13,
+      "official_unit_name": "Magnetic Effects of Current and Magnetism",
+      "app_subjects": [
+        "physics"
+      ]
+    },
+    {
+      "key": "physics-u14",
+      "official_subject": "Physics",
+      "official_unit_number": 14,
+      "official_unit_name": "Electromagnetic Induction and Alternating Currents",
+      "app_subjects": [
+        "physics"
+      ]
+    },
+    {
+      "key": "physics-u15",
+      "official_subject": "Physics",
+      "official_unit_number": 15,
+      "official_unit_name": "Electromagnetic Waves",
+      "app_subjects": [
+        "physics"
+      ]
+    },
+    {
+      "key": "physics-u16",
+      "official_subject": "Physics",
+      "official_unit_number": 16,
+      "official_unit_name": "Optics",
+      "app_subjects": [
+        "physics"
+      ]
+    },
+    {
+      "key": "physics-u17",
+      "official_subject": "Physics",
+      "official_unit_number": 17,
+      "official_unit_name": "Dual Nature of Matter and Radiation",
+      "app_subjects": [
+        "physics"
+      ]
+    },
+    {
+      "key": "physics-u18",
+      "official_subject": "Physics",
+      "official_unit_number": 18,
+      "official_unit_name": "Atoms and Nuclei",
+      "app_subjects": [
+        "physics"
+      ]
+    },
+    {
+      "key": "physics-u19",
+      "official_subject": "Physics",
+      "official_unit_number": 19,
+      "official_unit_name": "Electronic Devices",
+      "app_subjects": [
+        "physics"
+      ]
+    },
+    {
+      "key": "physics-u20",
+      "official_subject": "Physics",
+      "official_unit_number": 20,
+      "official_unit_name": "Experimental Skills",
+      "app_subjects": [
+        "physics"
+      ]
+    },
+    {
+      "key": "chemistry-u01",
+      "official_subject": "Chemistry",
+      "official_unit_number": 1,
+      "official_unit_name": "Some Basic Concepts in Chemistry",
+      "app_subjects": [
+        "chemistry"
+      ]
+    },
+    {
+      "key": "chemistry-u02",
+      "official_subject": "Chemistry",
+      "official_unit_number": 2,
+      "official_unit_name": "Atomic Structure",
+      "app_subjects": [
+        "chemistry"
+      ]
+    },
+    {
+      "key": "chemistry-u03",
+      "official_subject": "Chemistry",
+      "official_unit_number": 3,
+      "official_unit_name": "Chemical Bonding and Molecular Structure",
+      "app_subjects": [
+        "chemistry"
+      ]
+    },
+    {
+      "key": "chemistry-u04",
+      "official_subject": "Chemistry",
+      "official_unit_number": 4,
+      "official_unit_name": "Chemical Thermodynamics",
+      "app_subjects": [
+        "chemistry"
+      ]
+    },
+    {
+      "key": "chemistry-u05",
+      "official_subject": "Chemistry",
+      "official_unit_number": 5,
+      "official_unit_name": "Solutions",
+      "app_subjects": [
+        "chemistry"
+      ]
+    },
+    {
+      "key": "chemistry-u06",
+      "official_subject": "Chemistry",
+      "official_unit_number": 6,
+      "official_unit_name": "Equilibrium",
+      "app_subjects": [
+        "chemistry"
+      ]
+    },
+    {
+      "key": "chemistry-u07",
+      "official_subject": "Chemistry",
+      "official_unit_number": 7,
+      "official_unit_name": "Redox Reactions and Electrochemistry",
+      "app_subjects": [
+        "chemistry"
+      ]
+    },
+    {
+      "key": "chemistry-u08",
+      "official_subject": "Chemistry",
+      "official_unit_number": 8,
+      "official_unit_name": "Chemical Kinetics",
+      "app_subjects": [
+        "chemistry"
+      ]
+    },
+    {
+      "key": "chemistry-u09",
+      "official_subject": "Chemistry",
+      "official_unit_number": 9,
+      "official_unit_name": "Classification of Elements and Periodicity in Properties",
+      "app_subjects": [
+        "chemistry"
+      ]
+    },
+    {
+      "key": "chemistry-u10",
+      "official_subject": "Chemistry",
+      "official_unit_number": 10,
+      "official_unit_name": "P-Block Elements",
+      "app_subjects": [
+        "chemistry"
+      ]
+    },
+    {
+      "key": "chemistry-u11",
+      "official_subject": "Chemistry",
+      "official_unit_number": 11,
+      "official_unit_name": "d- and f-Block Elements",
+      "app_subjects": [
+        "chemistry"
+      ]
+    },
+    {
+      "key": "chemistry-u12",
+      "official_subject": "Chemistry",
+      "official_unit_number": 12,
+      "official_unit_name": "Coordination Compounds",
+      "app_subjects": [
+        "chemistry"
+      ]
+    },
+    {
+      "key": "chemistry-u13",
+      "official_subject": "Chemistry",
+      "official_unit_number": 13,
+      "official_unit_name": "Purification and Characterisation of Organic Compounds",
+      "app_subjects": [
+        "chemistry"
+      ]
+    },
+    {
+      "key": "chemistry-u14",
+      "official_subject": "Chemistry",
+      "official_unit_number": 14,
+      "official_unit_name": "Some Basic Principles of Organic Chemistry",
+      "app_subjects": [
+        "chemistry"
+      ]
+    },
+    {
+      "key": "chemistry-u15",
+      "official_subject": "Chemistry",
+      "official_unit_number": 15,
+      "official_unit_name": "Hydrocarbons",
+      "app_subjects": [
+        "chemistry"
+      ]
+    },
+    {
+      "key": "chemistry-u16",
+      "official_subject": "Chemistry",
+      "official_unit_number": 16,
+      "official_unit_name": "Organic Compounds Containing Halogens",
+      "app_subjects": [
+        "chemistry"
+      ]
+    },
+    {
+      "key": "chemistry-u17",
+      "official_subject": "Chemistry",
+      "official_unit_number": 17,
+      "official_unit_name": "Organic Compounds Containing Oxygen",
+      "app_subjects": [
+        "chemistry"
+      ]
+    },
+    {
+      "key": "chemistry-u18",
+      "official_subject": "Chemistry",
+      "official_unit_number": 18,
+      "official_unit_name": "Organic Compounds Containing Nitrogen",
+      "app_subjects": [
+        "chemistry"
+      ]
+    },
+    {
+      "key": "chemistry-u19",
+      "official_subject": "Chemistry",
+      "official_unit_number": 19,
+      "official_unit_name": "Biomolecules",
+      "app_subjects": [
+        "chemistry"
+      ]
+    },
+    {
+      "key": "chemistry-u20",
+      "official_subject": "Chemistry",
+      "official_unit_number": 20,
+      "official_unit_name": "Principles Related to Practical Chemistry",
+      "app_subjects": [
+        "chemistry"
+      ]
+    },
+    {
+      "key": "biology-u01",
+      "official_subject": "Biology",
+      "official_unit_number": 1,
+      "official_unit_name": "Diversity in Living World",
+      "app_subjects": [
+        "botany",
+        "zoology"
+      ]
+    },
+    {
+      "key": "biology-u02",
+      "official_subject": "Biology",
+      "official_unit_number": 2,
+      "official_unit_name": "Structural Organisation in Animals and Plants",
+      "app_subjects": [
+        "botany",
+        "zoology"
+      ]
+    },
+    {
+      "key": "biology-u03",
+      "official_subject": "Biology",
+      "official_unit_number": 3,
+      "official_unit_name": "Cell Structure and Function",
+      "app_subjects": [
+        "botany",
+        "zoology"
+      ]
+    },
+    {
+      "key": "biology-u04",
+      "official_subject": "Biology",
+      "official_unit_number": 4,
+      "official_unit_name": "Plant Physiology",
+      "app_subjects": [
+        "botany",
+        "zoology"
+      ]
+    },
+    {
+      "key": "biology-u05",
+      "official_subject": "Biology",
+      "official_unit_number": 5,
+      "official_unit_name": "Human Physiology",
+      "app_subjects": [
+        "botany",
+        "zoology"
+      ]
+    },
+    {
+      "key": "biology-u06",
+      "official_subject": "Biology",
+      "official_unit_number": 6,
+      "official_unit_name": "Reproduction",
+      "app_subjects": [
+        "botany",
+        "zoology"
+      ]
+    },
+    {
+      "key": "biology-u07",
+      "official_subject": "Biology",
+      "official_unit_number": 7,
+      "official_unit_name": "Genetics and Evolution",
+      "app_subjects": [
+        "botany",
+        "zoology"
+      ]
+    },
+    {
+      "key": "biology-u08",
+      "official_subject": "Biology",
+      "official_unit_number": 8,
+      "official_unit_name": "Biology and Human Welfare",
+      "app_subjects": [
+        "botany",
+        "zoology"
+      ]
+    },
+    {
+      "key": "biology-u09",
+      "official_subject": "Biology",
+      "official_unit_number": 9,
+      "official_unit_name": "Biotechnology and Its Applications",
+      "app_subjects": [
+        "botany",
+        "zoology"
+      ]
+    },
+    {
+      "key": "biology-u10",
+      "official_subject": "Biology",
+      "official_unit_number": 10,
+      "official_unit_name": "Ecology and Environment",
+      "app_subjects": [
+        "botany",
+        "zoology"
+      ]
+    }
+  ],
+  "notes": [
+    "This manifest records official unit headings only; it is not a complete topic-level transcript.",
+    "Biology is one official subject in the NMC syllabus. Botany and Zoology are application-level partitions only.",
+    "app_subjects on Biology entries indicate allowed chapter ownership, not an instruction to duplicate every unit.",
+    "No chapter IDs, production records, progress rows, or practice history are defined or modified by this manifest.",
+    "No official NEET UG 2027 syllabus was found in the research pass dated 2026-12-27."
+  ]
+}
