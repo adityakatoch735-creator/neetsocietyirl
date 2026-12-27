@@ -89,7 +89,10 @@ require __DIR__ . '/../partials/header.php';
                       <?php endforeach; ?>
                     </ul>
                   <?php endif; ?>
-                  <div class="tiny muted" style="margin-top:8px">Curriculum key: <?= e($chapter['key'] ?? '') ?></div>
+                  <div class="row gap-s mt-s" style="align-items:center;justify-content:space-between">
+                    <span class="tiny muted">Curriculum key: <?= e($chapter['key'] ?? '') ?></span>
+                    <a class="btn btn-ghost" href="<?= e(url('portal/curriculum-chapter.php?key=' . rawurlencode((string) ($chapter['key'] ?? '')))) ?>">Open chapter <?= icon('arrow', 16) ?></a>
+                  </div>
                 </article>
               <?php endforeach; ?>
             </div>
