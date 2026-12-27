@@ -86,3 +86,7 @@ at publicly listed YouTube videos — swap in your own from **Admin → Lectures
 
 Check any deployment with `BASE=https://yourdomain bash tools/smoke.sh` (87 assertions) and
 `curl -s https://yourdomain/health.php`.
+
+## Private single-student mode (Kanika)
+
+For a private deployment, set `NEET_KANIKA_ONLY=1` in the host environment (for example Render). This mode forcibly closes public registration, disables Google auto-provisioning, limits the portal to one student account, and requires student account creation to use the display name `Kanika`. Admin accounts remain separate. Existing student rows are not renamed or deleted automatically; verify the intended account in the database/admin before enabling this mode. Do not use a hard-coded auto-login or remove authentication.
