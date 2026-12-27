@@ -36,6 +36,24 @@ if (!$units) {
     exit('No syllabus units are configured for this subject yet.');
 }
 
+// Preserve legacy chapters only when this student has progress or practice history.
+$olderChapters = q_all(
+    'SELECT c.id, c.code, c.name, c.summary,
+            COALESCE(p.status, "") AS progress_status,
+            COALESCE(p.minutes_spent, 0) AS minutes_spent,
+            COALESCE(a.attempt_count, 0) AS practice_attempts
+     FROM chapters c
+     LEFT JOIN chapter_progress p
+       ON p.chapter_id = c.id AND p.user_id = ?
+     LEFT JOIN (
+       SELECT chapter_id, user_id, COUNT(*) AS attempt_count
+       FROM practice_attempts WHERE user_id = ? GROUP BY chapter_id, user_id
+     ) a ON a.chapter_id = c.id AND a.user_id = ?
+     WHERE c.subject_id = ? AND (p.id IS NOT NULL OR COALESCE(a.attempt_count, 0) > 0)
+     ORDER BY c.sort_order, c.id',
+    [(int) $U['id'], (int) $U['id'], (int) $U['id'], (int) $S['id']]
+);
+
 $subjectColor = (string) ($S['color'] ?? '#8b2635');
 $PAGE_TITLE = $S['name'] . ' · NEET syllabus';
 require __DIR__ . '/../partials/head.php';
@@ -66,7 +84,29 @@ require __DIR__ . '/../partials/header.php';
     <?php endif; ?>
 
     <div class="mt-m">
-      <?php foreach ($units as $unit): ?>
+      <?php if ($olderChapters): ?>
+      <section class="panel mt-m" aria-labelledby="older-chapters-title">
+        <div class="panel-head"><div><div class="eyebrow">Archived syllabus history</div><h3 id="older-chapters-title">Older chapters</h3><p class="tiny muted">Not in the current syllabus list. Retained because you have saved progress or practice attempts. Your history is unchanged.</p></div><span class="pill pill-grey"><?= count($olderChapters) ?> retained</span></div>
+        <div class="chapter-list">
+          <?php foreach ($olderChapters as $older): ?>
+            <article class="panel" style="margin-top:10px">
+              <div class="between" style="align-items:flex-start;gap:12px">
+                <div style="min-width:0"><div class="eyebrow"><?= e($older['code'] ?: 'Legacy chapter') ?></div><h4><?= e($older['name'] ?: 'Untitled older chapter') ?></h4>
+                  <?php if (!empty($older['summary'])): ?><p class="tiny muted"><?= e($older['summary']) ?></p><?php endif; ?>
+                  <div class="row gap-s mt-s">
+                    <?php if ($older['progress_status'] !== ''): ?><span class="chip">Progress: <?= e($older['progress_status']) ?></span><?php endif; ?>
+                    <?php if ((int) $older['minutes_spent'] > 0): ?><span class="chip"><?= (int) $older['minutes_spent'] ?> min studied</span><?php endif; ?>
+                    <?php if ((int) $older['practice_attempts'] > 0): ?><span class="chip"><?= (int) $older['practice_attempts'] ?> practice attempts</span><?php endif; ?>
+                  </div>
+                </div><span class="pill pill-grey">Older</span>
+              </div>
+            </article>
+          <?php endforeach; ?>
+        </div>
+      </section>
+    <?php endif; ?>
+
+    <?php foreach ($units as $unit): ?>
         <section class="unit-block" id="<?= e($unit['key'] ?? '') ?>">
           <div class="unit-head">
             <div style="flex:1;min-width:0">
