@@ -91,13 +91,13 @@ $sections = [
           <div class="chapter-video-links">
             <div class="eyebrow">YouTube lectures · Physics</div>
             <?php if (!empty($lectureResources['playlist'])): ?>
-              <a class="chapter-video-link" href="<?= e($lectureResources['playlist']) ?>" target="_blank" rel="noopener noreferrer"><span class="chapter-video-play"><?= icon('play', 17) ?></span><span><b>Full chapter playlist</b><small>Topic-wise classes · YouTube</small></span><?= icon('external-link', 15) ?></a>
+              <a class="chapter-video-link" href="<?= e($lectureResources['playlist']) ?>" target="_blank" rel="noopener noreferrer"><span class="chapter-video-play"><?= icon('play', 17) ?></span><span><b>Full chapter playlist</b><small>Topic-wise classes · YouTube</small></span><?= icon('arrow', 15) ?></a>
             <?php endif; ?>
             <?php if (!empty($lectureResources['playlist_2'])): ?>
-              <a class="chapter-video-link" href="<?= e($lectureResources['playlist_2']) ?>" target="_blank" rel="noopener noreferrer"><span class="chapter-video-play"><?= icon('play', 17) ?></span><span><b>Additional lecture playlist</b><small>Topic-wise classes · YouTube</small></span><?= icon('external-link', 15) ?></a>
+              <a class="chapter-video-link" href="<?= e($lectureResources['playlist_2']) ?>" target="_blank" rel="noopener noreferrer"><span class="chapter-video-play"><?= icon('play', 17) ?></span><span><b>Additional lecture playlist</b><small>Topic-wise classes · YouTube</small></span><?= icon('arrow', 15) ?></a>
             <?php endif; ?>
             <?php if (!empty($lectureResources['one_shot'])): ?>
-              <a class="chapter-video-link" href="<?= e($lectureResources['one_shot']) ?>" target="_blank" rel="noopener noreferrer"><span class="chapter-video-play"><?= icon('play', 17) ?></span><span><b>One-shot revision</b><small>Single-session revision · YouTube</small></span><?= icon('external-link', 15) ?></a>
+              <a class="chapter-video-link" href="<?= e($lectureResources['one_shot']) ?>" target="_blank" rel="noopener noreferrer"><span class="chapter-video-play"><?= icon('play', 17) ?></span><span><b>One-shot revision</b><small>Single-session revision · YouTube</small></span><?= icon('arrow', 15) ?></a>
             <?php endif; ?>
             <p class="tiny muted">External YouTube resources. Availability and syllabus alignment can change.</p>
           </div>
