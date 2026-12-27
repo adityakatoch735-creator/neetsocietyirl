@@ -170,7 +170,7 @@ require __DIR__ . '/../partials/header.php';
     <section class="mt-l" aria-labelledby="chapter-library-title">
       <div class="chapter-library-intro">
         <div><div class="eyebrow">Chapter learning library</div><h2 id="chapter-library-title">Everything for this chapter</h2></div>
-        <p class="muted tiny">The sections are ready. Materials will appear here when added and reviewed.</p>
+        <p class="muted tiny">Available study resources are linked here. Draft lessons remain clearly marked for review.</p>
       </div>
       <?php
       $chapterResources = [
