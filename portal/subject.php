@@ -93,6 +93,41 @@ require __DIR__ . '/../partials/header.php';
         <?php endif; ?>
       </div>
     </section>
+    <?php if ($slug === 'chemistry'): ?>
+    <section class="chemistry-story" aria-label="Explore the three branches of chemistry">
+      <div class="chemistry-story-heading">
+        <div><span class="eyebrow">THREE WAYS TO THINK</span><h2>See the science <em>behind everything.</em></h2></div>
+        <p>From the numbers that describe matter to the structures that make life possible — explore Chemistry as a connected visual story.</p>
+      </div>
+      <div class="chemistry-visual-grid">
+        <article class="chemistry-visual-card chemistry-physical">
+          <div class="chemistry-card-top"><span>01 / QUANTIFY</span><span class="chemistry-card-symbol">∑</span></div>
+          <div class="chemistry-illustration chemistry-graph-art" aria-hidden="true">
+            <svg viewBox="0 0 420 190" role="img"><defs><linearGradient id="chemGraph" x1="0" x2="1"><stop stop-color="#8b2635"/><stop offset="1" stop-color="#d5a85b"/></linearGradient></defs><path d="M34 154H390M34 154V18" fill="none" stroke="#8b2635" stroke-opacity=".35" stroke-width="2"/><path d="M44 142C92 137 110 119 151 105S225 73 259 55 332 30 380 22" fill="none" stroke="url(#chemGraph)" stroke-width="5" stroke-linecap="round"/><path d="M44 142C92 137 110 119 151 105S225 73 259 55 332 30 380 22V154H44Z" fill="url(#chemGraph)" opacity=".09"/><circle cx="259" cy="55" r="7" fill="#d5a85b"/><text x="275" y="47" fill="#8b2635" font-size="13" font-weight="700">PV = nRT</text><text x="44" y="178" fill="#8b2635" opacity=".65" font-size="11">VARIABLES → RELATIONSHIPS</text></svg>
+          </div>
+          <h3>Physical Chemistry</h3><p>Read the patterns in matter: energy, equilibrium, rates and the mathematics behind reactions.</p>
+          <span class="chemistry-card-foot">GRAPHS · MODELS · EQUATIONS</span>
+        </article>
+        <article class="chemistry-visual-card chemistry-organic">
+          <div class="chemistry-card-top"><span>02 / CONNECT</span><span class="chemistry-card-symbol">⌬</span></div>
+          <div class="chemistry-illustration chemistry-molecule-art" aria-hidden="true">
+            <svg viewBox="0 0 420 190"><g stroke="#8b2635" stroke-width="4" stroke-linecap="round" fill="none"><path d="M210 32L282 73L282 132L210 171L138 132L138 73Z"/><path d="M220 43L269 72M269 123L220 151M150 78L150 124"/></g><g fill="#f7f0e5" stroke="#8b2635" stroke-width="3"><circle cx="210" cy="32" r="16"/><circle cx="282" cy="73" r="16"/><circle cx="282" cy="132" r="16"/><circle cx="210" cy="171" r="16"/><circle cx="138" cy="132" r="16"/><circle cx="138" cy="73" r="16"/></g><g fill="#8b2635" font-size="12" font-weight="800" text-anchor="middle"><text x="210" y="36">C</text><text x="282" y="77">C</text><text x="282" y="136">C</text><text x="210" y="175">C</text><text x="138" y="136">C</text><text x="138" y="77">C</text></g><circle cx="210" cy="101" r="5" fill="#d5a85b"/></svg>
+          </div>
+          <h3>Organic Chemistry</h3><p>Follow the language of carbon: structures, functional groups, mechanisms and transformations.</p>
+          <span class="chemistry-card-foot">STRUCTURES · MECHANISMS · REACTIONS</span>
+        </article>
+        <article class="chemistry-visual-card chemistry-inorganic">
+          <div class="chemistry-card-top"><span>03 / CLASSIFY</span><span class="chemistry-card-symbol">▦</span></div>
+          <div class="chemistry-illustration chemistry-periodic-art" aria-hidden="true">
+            <svg viewBox="0 0 420 190"><g transform="translate(45 18)" stroke="#8b2635" stroke-opacity=".55" stroke-width="1.5"><rect x="0" y="0" width="72" height="66" rx="8" fill="#8b2635" fill-opacity=".12"/><rect x="80" y="0" width="72" height="66" rx="8" fill="#d5a85b" fill-opacity=".23"/><rect x="160" y="0" width="72" height="66" rx="8" fill="#8b2635" fill-opacity=".08"/><rect x="240" y="0" width="72" height="66" rx="8" fill="#d5a85b" fill-opacity=".18"/><rect x="0" y="74" width="72" height="66" rx="8" fill="#d5a85b" fill-opacity=".18"/><rect x="80" y="74" width="72" height="66" rx="8" fill="#8b2635" fill-opacity=".13"/><rect x="160" y="74" width="72" height="66" rx="8" fill="#d5a85b" fill-opacity=".26"/><rect x="240" y="74" width="72" height="66" rx="8" fill="#8b2635" fill-opacity=".1"/></g><g fill="#8b2635" text-anchor="middle" font-weight="800"><text x="81" y="61" font-size="26">H</text><text x="161" y="61" font-size="26">C</text><text x="241" y="61" font-size="26">N</text><text x="321" y="61" font-size="26">O</text><text x="81" y="135" font-size="26">Na</text><text x="161" y="135" font-size="26">Mg</text><text x="241" y="135" font-size="26">Cl</text><text x="321" y="135" font-size="26">Fe</text></g></svg>
+          </div>
+          <h3>Inorganic Chemistry</h3><p>Discover periodic patterns, bonding, coordination and the properties of elements.</p>
+          <span class="chemistry-card-foot">ELEMENTS · PERIODICITY · BONDING</span>
+        </article>
+      </div>
+      <div class="chemistry-story-note"><span class="chemistry-note-mark">✳</span><span><b>One subject. Three perspectives.</b> Every branch connects back to the same idea: understanding how matter behaves.</span></div>
+    </section>
+    <?php endif; ?>
     <div class="physics-stats">
       <div class="physics-stat glass-panel"><span class="eyebrow">Syllabus units</span><b><?= count($units) ?></b><small>Official unit order</small></div>
       <div class="physics-stat glass-panel"><span class="eyebrow">Study chapters</span><b><?= $subjectChapterCount ?></b><small>Manifest-based chapters</small></div>
