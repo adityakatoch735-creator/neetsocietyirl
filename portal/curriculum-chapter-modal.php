@@ -189,9 +189,9 @@ $sections = [
         <?php endif; ?>
         <?php if ($sectionIndex === 1 && $lectureResources): ?>
           <div class="chapter-video-links">
-            <div class="eyebrow">NEET Society player · Physics</div>
+            <div class="eyebrow">NEET Society chapter player</div>
             <div class="site-video-player" data-site-player hidden>
-              <div class="site-video-player-frame"><iframe title="Physics lecture" data-site-video allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></div>
+              <div class="site-video-player-frame"><iframe title="Chapter lecture" data-site-video allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></div>
               <div class="site-video-player-caption"><span data-site-video-title>Now playing</span><button type="button" class="site-video-close" data-stop-video>Close player</button></div>
             </div>
             <?php if (!empty($lectureResources['playlist'])): ?>
@@ -213,8 +213,8 @@ $sections = [
             <?php endif; ?>
             <p class="tiny muted">Videos play here inside NEET Society. The lesson opens in the embedded player; YouTube availability may change.</p>
           </div>
-        <?php else: ?>
-          <div class="chapter-empty-state">No resources added yet — this is an intentionally empty content slot.</div>
+        <?php elseif ($sectionIndex === 1): ?>
+          <div class="chapter-empty-state">No lecture links have been added yet. The admin can publish verified chapter lectures here.</div>
         <?php endif; ?>
       </section>
     <?php endforeach; ?>
