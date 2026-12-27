@@ -1,7 +1,8 @@
 <?php
-/** Admin-only chapter resource manager. Resources are metadata + external/Drive URLs. */
+/** Admin-only chapter resource manager. Supports external links and private B2 PDF uploads. */
 require_once dirname(__DIR__, 2) . '/includes/bootstrap.php';
 require_once dirname(__DIR__, 2) . '/includes/views.php';
+require_once dirname(__DIR__, 2) . '/includes/b2-storage.php';
 $ADMIN_USER = require_admin();
 
 $groups = [
@@ -73,13 +74,45 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $description = trim((string) ($_POST['description'] ?? ''));
     $url = trim((string) ($_POST['resource_url'] ?? ''));
     $kind = (string) ($_POST['resource_kind'] ?? 'link');
+    $pdfUpload = $_FILES['resource_pdf'] ?? null;
+    $hasPdfUpload = is_array($pdfUpload) && (int) ($pdfUpload['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE;
     $sort = max(0, (int) ($_POST['sort_order'] ?? 0));
     if (!isset($groups[$category]) || !isset($groups[$category]['types'][$type])) $errors[] = 'Choose a valid category and resource type.';
     if ($title === '' || mb_strlen($title) > 180) $errors[] = 'Enter a title (up to 180 characters).';
     if (mb_strlen($description) > 1000) $errors[] = 'Description must be 1,000 characters or fewer.';
-    if (!filter_var($url, FILTER_VALIDATE_URL) || !in_array(strtolower((string) parse_url($url, PHP_URL_SCHEME)), ['https', 'http'], true)) $errors[] = 'Enter a valid HTTPS or HTTP resource URL.';
+    if ($hasPdfUpload) {
+        if ((int) ($pdfUpload['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) $errors[] = 'The PDF upload did not complete. Please try again.';
+        elseif ((int) ($pdfUpload['size'] ?? 0) < 1 || (int) $pdfUpload['size'] > 20 * 1024 * 1024) $errors[] = 'PDF files must be 20 MB or smaller.';
+        elseif (!is_uploaded_file((string) ($pdfUpload['tmp_name'] ?? ''))) $errors[] = 'The uploaded file could not be verified.';
+        else {
+            $finfo = finfo_open(FILEINFO_MIME_TYPE);
+            $detectedMime = $finfo ? finfo_file($finfo, (string) $pdfUpload['tmp_name']) : '';
+            if ($finfo) finfo_close($finfo);
+            if ($detectedMime !== 'application/pdf') $errors[] = 'Only genuine PDF files are accepted.';
+        }
+        if ($url !== '') $errors[] = 'Choose either a PDF upload or an external URL, not both.';
+    } elseif ($url === '' && !$existing) {
+        $errors[] = 'Upload a PDF or enter an external resource URL.';
+    } elseif ($url !== '' && (!filter_var($url, FILTER_VALIDATE_URL) || !in_array(strtolower((string) parse_url($url, PHP_URL_SCHEME)), ['https', 'http'], true))) {
+        $errors[] = 'Enter a valid HTTPS or HTTP resource URL.';
+    } elseif ($url === '' && $existing) {
+        $url = (string) ($existing['resource_url'] ?? '');
+    }
     if (!in_array($kind, ['link', 'file'], true)) $errors[] = 'Choose Link or File.';
     if ($id && !$existing) $errors[] = 'The resource could not be found for this chapter.';
+    if (!$errors && $hasPdfUpload) {
+        try {
+            $originalName = basename((string) ($pdfUpload['name'] ?? 'notes.pdf'));
+            $safeName = preg_replace('/[^A-Za-z0-9._-]+/', '-', $originalName);
+            $objectKey = 'resources/' . $subjectSlug . '/' . $chapterKey . '/' . bin2hex(random_bytes(12)) . '-' . trim((string) $safeName, '-');
+            b2_upload_pdf((string) $pdfUpload['tmp_name'], $objectKey);
+            $url = 'b2://' . $objectKey;
+            $kind = 'file';
+        } catch (Throwable $e) {
+            error_log('Chapter PDF upload failed: ' . $e->getMessage());
+            $errors[] = $e instanceof RuntimeException ? $e->getMessage() : 'The PDF could not be uploaded. Please try again.';
+        }
+    }
     if (!$errors) {
         $values = [
             'chapter_key' => $chapterKey, 'subject_slug' => $subjectSlug, 'category' => $category,
@@ -113,7 +146,7 @@ require __DIR__ . '/_top.php';
 <?php if ($editId || isset($_GET['new']) || $editor !== null): ?>
 <div class="card-form" style="margin-bottom:22px">
  <h3><?= $editId ? 'Edit resource' : 'Add chapter resource' ?></h3>
- <form method="post" class="form">
+ <form method="post" enctype="multipart/form-data" class="form">
   <?= csrf_field() ?>
   <input type="hidden" name="action" value="save"><input type="hidden" name="id" value="<?= (int) $editId ?>">
   <input type="hidden" name="chapter_key" value="<?= e($chapterKey) ?>"><input type="hidden" name="subject_slug" value="<?= e($subjectSlug) ?>">
@@ -121,10 +154,11 @@ require __DIR__ . '/_top.php';
   <label>Resource type<select class="field" name="resource_type" required><?php foreach ($groups as $gk => $g): ?><optgroup label="<?= e($g['label']) ?>"><?php foreach ($g['types'] as $tk => $tl): ?><option value="<?= e($tk) ?>" <?= ($editor['resource_type'] ?? '') === $tk ? 'selected' : '' ?>><?= e($tl) ?></option><?php endforeach; ?></optgroup><?php endforeach; ?></select></label>
   <label>Title<input class="field" name="title" maxlength="180" required value="<?= e($editor['title'] ?? '') ?>" placeholder="e.g. Complete chapter notes"></label>
   <label>Description (optional)<textarea class="field" name="description" rows="2" maxlength="1000"><?= e($editor['description'] ?? '') ?></textarea></label>
-  <label>Resource URL<input class="field" name="resource_url" type="url" required value="<?= e($editor['resource_url'] ?? '') ?>" placeholder="https://drive.google.com/..."></label>
+  <label>Upload your own PDF (max 20 MB)<input class="field" name="resource_pdf" type="file" accept="application/pdf,.pdf"></label>
+  <label>OR external resource URL<input class="field" name="resource_url" type="url" value="<?= e(str_starts_with((string) ($editor['resource_url'] ?? ''), 'b2://') ? '' : ($editor['resource_url'] ?? '')) ?>" placeholder="https://..."></label>
   <label>Resource kind<select class="field" name="resource_kind"><option value="link" <?= ($editor['resource_kind'] ?? 'link') === 'link' ? 'selected' : '' ?>>External link</option><option value="file" <?= ($editor['resource_kind'] ?? '') === 'file' ? 'selected' : '' ?>>File (opens directly)</option></select></label>
   <label>Display order<input class="field" name="sort_order" type="number" min="0" value="<?= (int) ($editor['sort_order'] ?? 0) ?>"></label>
-  <p class="tiny muted">For Google Drive, set the file's sharing permission so the intended students can view it. This form stores links; it does not upload files to Drive.</p>
+  <p class="tiny muted">Upload a PDF directly to your private Backblaze bucket, or paste an external link. Uploaded PDFs are shown to signed-in students through temporary secure links. When editing, leave both fields empty to keep the current resource file.</p>
   <div class="row"><button class="btn btn-primary" type="submit">Save resource</button><a class="btn btn-ghost" href="<?= e(url('portal/admin/resources.php?resource_chapter_key=' . rawurlencode($chapterKey) . '&resource_subject=' . rawurlencode($subjectSlug))) ?>">Cancel</a></div>
  </form>
 </div>
