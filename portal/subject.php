@@ -81,7 +81,7 @@ require __DIR__ . '/../partials/header.php';
           <?php if ($firstPhysicsChapter): ?><button class="btn btn-gold btn-lg" type="button" data-open-curriculum="<?= e($firstPhysicsChapter['key']) ?>" data-subject="physics">Start Physics <?= icon('arrow', 18) ?></button><?php endif; ?>
           <a class="btn btn-ghost btn-lg" href="#physics-units">Explore syllabus</a>
         </div>
-        <div class="physics-hero-note"><?= icon('shield-check', 15) ?> Reviewed syllabus structure · no progress reset</div>
+        <div class="physics-hero-note"><?= icon('check', 15) ?> Reviewed syllabus structure · no progress reset</div>
       </div>
       <div class="physics-hero-art" aria-hidden="true">
         <div class="physics-orbit orbit-one"></div><div class="physics-orbit orbit-two"></div>
