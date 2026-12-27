@@ -91,7 +91,7 @@ require __DIR__ . '/../partials/header.php';
                   <?php endif; ?>
                   <div class="row gap-s mt-s" style="align-items:center;justify-content:space-between">
                     <span class="tiny muted">Curriculum key: <?= e($chapter['key'] ?? '') ?></span>
-                    <a class="btn btn-ghost" href="<?= e(url('portal/curriculum-chapter.php?key=' . rawurlencode((string) ($chapter['key'] ?? '')))) ?>">Open chapter <?= icon('arrow', 16) ?></a>
+                    <a class="btn btn-ghost" href="<?= e(url('portal/curriculum-chapter.php?key=' . rawurlencode((string) ($chapter['key'] ?? '')) . '&subject=' . rawurlencode($slug))) ?>">Open chapter <?= icon('arrow', 16) ?></a>
                   </div>
                 </article>
               <?php endforeach; ?>
