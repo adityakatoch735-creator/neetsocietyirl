@@ -57,6 +57,8 @@ require __DIR__ . '/../partials/header.php';
       <div class="ring" style="--p:<?= $pct ?>;--c:var(--wine);width:112px;height:112px"><div style="width:88px;height:88px;font-size:24px"><?= $pct ?>%</div></div>
     </div>
 
+    <div class="panel mt-m"><div class="eyebrow">Curriculum update</div><p class="muted">The 2027 syllabus map is available separately. This progress report still reflects chapter records currently stored in the legacy progress database; no student history has been remapped or reset.</p><a class="mini-link" href="<?= e(url('portal/curriculum.php')) ?>">Open updated curriculum <?= icon('arrow', 15) ?></a></div>
+
     <div class="dash-grid">
       <div class="kpi">
         <div class="k-top"><span class="eyebrow">Chapters cleared</span><?= icon('checkc', 20) ?></div>
