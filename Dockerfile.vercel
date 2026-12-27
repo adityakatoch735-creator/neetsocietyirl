@@ -76,6 +76,13 @@ RUN docker-php-ext-install -j"$(nproc)" pdo_mysql opcache \
 
 WORKDIR /var/www/html
 
+# Install the official AWS SDK for S3-compatible Backblaze B2 storage.
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+RUN mkdir -p /opt/neet-deps \
+ && cd /opt/neet-deps \
+ && composer init --no-interaction --name=neet-society/runtime \
+ && composer require aws/aws-sdk-php --no-interaction --no-dev --prefer-dist --optimize-autoloader
+
 # .dockerignore keeps the local config, the sqlite database, screenshots and dev tooling
 # out of the image — that is what leaked the last time this was uploaded to Vercel.
 COPY . /var/www/html
