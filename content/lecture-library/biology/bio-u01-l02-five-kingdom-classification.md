@@ -1,6 +1,7 @@
 # Diversity in Living World — Lesson 2: Five-kingdom classification
 
 **Content key:** bio-u01-l02-five-kingdom-classification  
+**Chapter key:** bio-u01-botany-classification
 **Official unit:** Biology Unit 1 — Diversity in Living World  
 **Application subjects:** Botany and Zoology (app-level organisation only)  
 **Syllabus baseline:** NEET UG 2026, provisional for NEET UG 2027  
