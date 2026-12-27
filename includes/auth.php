@@ -18,7 +18,9 @@ function current_user(): ?array
             unset($_SESSION['uid']);
             return null;
         }
-        if ($user['status'] === 'blocked') {
+        if ($user['status'] === 'blocked'
+            || (cfg('kanika_only', false) && $user['role'] === 'student'
+                && mb_strtolower(trim((string) $user['name'])) !== 'kanika')) {
             unset($_SESSION['uid']);
             return null;
         }
@@ -91,7 +93,8 @@ function logout_user(): void
  */
 function registration_open(): bool
 {
-    if (!cfg('public_registration', true)) {
+    // Kanika-only deployment is private regardless of an accidental open-signup env var.
+    if (cfg('kanika_only', false) || !cfg('public_registration', true)) {
         return false;
     }
     return !student_cap_reached();
@@ -176,6 +179,9 @@ function create_account(array $in, string $role = 'student'): array
     if (q_one('SELECT id FROM users WHERE email = ?', [$email])) {
         return [false, 'An account already exists with this email. Try signing in instead.'];
     }
+    if ($role === 'student' && cfg('kanika_only', false) && mb_strtolower($name) !== 'kanika') {
+        return [false, 'This private portal is reserved for the student account named Kanika.'];
+    }
     if ($role === 'student' && student_cap_reached()) {
         $cap = (int) cfg('max_students', 0);
         return [false, 'This portal is limited to ' . $cap . ' student account' . ($cap === 1 ? '' : 's')
@@ -240,6 +246,10 @@ function attempt_login(string $email, string $pass): array
     }
     if ($u['status'] === 'pending') {
         return [false, 'Confirm your email first — check your inbox for the link.'];
+    }
+    if (cfg('kanika_only', false) && $u['role'] === 'student'
+        && mb_strtolower(trim((string) $u['name'])) !== 'kanika') {
+        return [false, 'This private portal is reserved for Kanika.'];
     }
     unset($_SESSION['login_fails']);
     // transparent re-hash if PHP's default algorithm changed

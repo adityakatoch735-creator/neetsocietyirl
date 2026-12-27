@@ -68,11 +68,18 @@ function env_overrides(array $c): array
     foreach (['debug' => 'NEET_DEBUG', 'free_access' => 'NEET_FREE_ACCESS',
               'public_registration' => 'NEET_OPEN_SIGNUP',
               'google_auto_signup'  => 'NEET_GOOGLE_SIGNUP',
-              'require_verify' => 'NEET_REQUIRE_VERIFY'] as $key => $env) {
+              'require_verify' => 'NEET_REQUIRE_VERIFY',
+              'kanika_only' => 'NEET_KANIKA_ONLY'] as $key => $env) {
         $v = $flag($env);
         if ($v !== null) {
             $c[$key] = $v;
         }
+    }
+    // Kanika-only mode forcibly closes account creation paths and fixes student capacity.
+    if (!empty($c['kanika_only'])) {
+        $c['public_registration'] = false;
+        $c['google_auto_signup'] = false;
+        $c['max_students'] = 1;
     }
     // NEET_MAX_STUDENTS=1 is how you lock a private portal to a fixed number of accounts
     foreach (['max_students' => 'NEET_MAX_STUDENTS'] as $key => $env) {

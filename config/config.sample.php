@@ -53,6 +53,10 @@ return [
     // accounts — Admin -> Students -> 'Add a student'. signup.php, the landing CTAs and
     // Google sign-in all follow this one switch.
     'public_registration' => true,
+    // Kanika-only deployment: set NEET_KANIKA_ONLY=1 in Render. It forces private
+    // registration, disables Google auto-provisioning, caps student accounts at one,
+    // and only allows the student display name Kanika to be created.
+    'kanika_only'    => false,
     // 0 = no limit. 1 = exactly one student account can exist - enforced on admin-created
     // accounts too, not just public signup.
     'max_students'   => 0,
