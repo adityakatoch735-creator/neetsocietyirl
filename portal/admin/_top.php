@@ -13,6 +13,7 @@ $NAV = [
     'subjects' => ['manage.php?type=subjects', 'Subjects', 'layers'],
     'units' => ['manage.php?type=units', 'Units', 'target'],
     'chapters' => ['manage.php?type=chapters', 'Chapters', 'book'],
+    'resource-links' => ['resources-index.php', 'Resource Links', 'link'],
     'lectures' => ['manage.php?type=lectures', 'Lectures', 'play'],
     'notes' => ['manage.php?type=notes', 'Notes', 'doc'],
     'questions' => ['manage.php?type=questions', 'Questions', 'spark'],
