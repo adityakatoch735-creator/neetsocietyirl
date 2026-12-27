@@ -75,6 +75,7 @@ $chemistryExternalResources = [
         ['title' => 'NEET Chemistry chapter-wise revision notes', 'description' => 'PrepWiser · 20 NCERT chapters · free to read; PDF download may require free sign-in', 'url' => 'https://prepwiser.in/neet/revision-notes/chemistry/'],
         ['title' => 'NEET Chemistry unit-wise notes', 'description' => 'Vedantu · 2027 revision notes for Physical, Organic and Inorganic Chemistry', 'url' => 'https://www.vedantu.com/neet/chemistry-revision-notes'],
         ['title' => 'Official NCERT Chemistry textbooks', 'description' => 'NCERT · Class 11 and 12 textbook chapters', 'url' => 'https://ncert.nic.in/textbook.php?kech1=0-8'],
+        ['title' => 'Official NCERT Chemistry Class 12 textbook', 'description' => 'NCERT · Class 12 textbook chapters', 'url' => 'https://ncert.nic.in/textbook.php?lech1=0-8'],
     ],
     'lectures' => [
         ['title' => 'NEET Chemistry Class 11 full course', 'description' => 'Magnet Brains · chapter lectures, DPP sheets and solutions where available', 'url' => 'https://www.magnetbrains.com/course/neet-chemistry-class-11-full-course/'],
@@ -91,6 +92,7 @@ $chemistryExternalResources = [
     ],
 ];
 if ($subjectSlug === 'chemistry' && in_array($key, ['che-u01-matter-atomic-theory', 'che-u01-mole-stoichiometry'], true)) {
+    $chemistryExternalResources['practice'][] = ['title' => 'DPP — Importance of Chemistry and Scientific Notation', 'description' => 'Magnet Brains · direct practice PDF for the opening Chemistry unit', 'url' => 'https://drive.google.com/file/d/1qXzXdaur1QRWkLobJ4TkS9JtHApkXpCO/view?usp=sharing'];
     $chemistryExternalResources['study_material'][] = ['title' => 'Some Basic Concepts of Chemistry — chapter notes', 'description' => 'PrepWiser · free online notes and formula sheet', 'url' => 'https://prepwiser.in/neet/revision-notes/some-basic-concepts-of-chemistry/'];
     $chemistryExternalResources['practice'][] = ['title' => 'Some Basic Concepts of Chemistry — NEET PYQs (2016–2026)', 'description' => 'PrepWiser · questions with answer key and PDF', 'url' => 'https://prepwiser.in/neet/pyq-pdfs/some-basic-concepts-of-chemistry/'];
 }
