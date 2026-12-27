@@ -1,0 +1,64 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 2550 >>
+stream
+BT
+/F1 10 Tf
+48 790 Td
+14 TL
+(CHEMISTRY CHAPTER 4 | QUANTUM MECHANICAL MODEL) Tj
+T*
+(1. Need for the modern model: Bohr's model explains hydrogen but not all multi-electron spectra, orbital shapes or electron probability. Quantum mechanics describes electrons using wavefunctions.) Tj
+T*
+(2. de Broglie matter waves: lambda = h/\(mv\) = h/p. A moving particle has wave character. For an electron accelerated through V volts \(non-relativistic\), lambda \(angstrom\) = 12.27/sqrt\(V\).) Tj
+T*
+(3. Heisenberg uncertainty: Delta x Delta p >= h/\(4 pi\). Position and momentum cannot simultaneously have arbitrarily exact values. This is a fundamental property, not merely an instrument limitation.) Tj
+T*
+(4. Wavefunction psi: |psi|^2 is probability density. An orbital is a one-electron wavefunction/state, not a fixed circular path. Nodes are regions where psi is zero.) Tj
+T*
+(5. Quantum numbers: n=1,2,... is principal shell; l=0...\(n-1\) defines subshell; m_l=-l...+l defines orientation; m_s=+1/2 or -1/2 defines spin.) Tj
+T*
+(Subshell mapping: s l=0, p l=1, d l=2, f l=3. Orbitals per subshell=2l+1; electron capacity=2\(2l+1\). Shell orbitals=n^2; shell capacity=2n^2.) Tj
+T*
+(6. Nodes: total nodes=n-1; angular nodes=l; radial nodes=n-l-1. Example 4p: total 3, angular 1, radial 2.) Tj
+T*
+(7. Shapes: s orbitals are spherical; p orbitals are dumbbell-shaped with three orientations; d has five orbitals. Hydrogen-like energy depends only on n; multi-electron energies also depend on l due to shielding and penetration.) Tj
+T*
+(8. Filling order: use \(n+l\) rule; lower n+l fills first, and if tied lower n fills first. Common sequence: 1s 2s 2p 3s 3p 4s 3d 4p 5s 4d 5p 6s 4f 5d 6p 7s.) Tj
+T*
+(9. Aufbau: fill lower-energy orbitals first. Pauli: no two electrons share all four quantum numbers; one orbital holds at most two with opposite spins. Hund: degenerate orbitals are singly occupied with parallel spins before pairing.) Tj
+T*
+(10. Stability exceptions: Cr=[Ar] 3d5 4s1; Cu=[Ar] 3d10 4s1. Transition-metal cations lose ns electrons before \(n-1\)d: Fe=[Ar]3d6 4s2; Fe2+=[Ar]3d6.) Tj
+T*
+(Worked check: n=3 has l=0,1,2; 9 orbitals and capacity 18. 3d has five orbitals, capacity 10, radial nodes 0. For 4p, m_l=-1,0,+1 and m_s=+/-1/2.) Tj
+T*
+(Exam checklist: quantum-number ranges, capacities, nodes, shapes, filling rules, Cr/Cu exceptions and ion configurations. Distinguish probability orbital from classical orbit.) Tj
+T*
+(Original NEET Society learning material. Use NCERT and the current official syllabus as final authority.) Tj
+ETendstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000185 00000 n 
+0000000311 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+2912
+%%EOF

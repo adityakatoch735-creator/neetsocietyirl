@@ -1,0 +1,56 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 1026 >>
+stream
+BT
+/F1 10 Tf
+48 790 Td
+14 TL
+(CHEMISTRY CHAPTER 4 | DAILY PRACTICE) Tj
+T*
+(1. List allowed l values for n=4. 2. How many orbitals are in n=3 shell? 3. Maximum electrons in n=4 shell?) Tj
+T*
+(4. List m_l values for d. 5. Radial nodes in 4p? 6. Angular nodes in 3d?) Tj
+T*
+(7. Write de Broglie relation. 8. State uncertainty relation. 9. Why must two electrons in one orbital have opposite spins?) Tj
+T*
+(10. Write Cr ground-state configuration. 11. Write Fe2+ configuration. 12. Which fills first, 4s or 3d, by n+l?) Tj
+T*
+(13. Orbitals and capacity of 3p? 14. Differentiate orbit and orbital. 15. Is n=3,l=3 allowed?) Tj
+T*
+(ANSWER KEY) Tj
+T*
+(1. 0,1,2,3. 2. 9. 3. 32. 4. -2,-1,0,+1,+2. 5. n-l-1=2. 6. l=2.) Tj
+T*
+(7. lambda=h/p. 8. Delta x Delta p>=h/\(4pi\). 9. Pauli exclusion principle.) Tj
+T*
+(10. [Ar]3d5 4s1. 11. [Ar]3d6; remove 4s first. 12. 4s: n+l=4; 3d: n+l=5.) Tj
+T*
+(13. 3 orbitals, 6 electrons. 14. Orbit is a classical path; orbital is a quantum state/probability description. 15. No; l must be 0 to n-1.) Tj
+ETendstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000185 00000 n 
+0000000311 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1388
+%%EOF

@@ -1,0 +1,62 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 1483 >>
+stream
+BT
+/F1 10 Tf
+48 790 Td
+14 TL
+(CHAPTER 5 | QUICK REVISION: IONIC BONDING) Tj
+T*
+(Ionic bond = electrostatic attraction between oppositely charged ions.) Tj
+T*
+(Properties: hard, brittle, often high melting point; solid ions fixed \(poor conduction\); molten/aqueous ions mobile \(conduct\).) Tj
+T*
+(Lattice enthalpy convention A: gaseous ions -> solid releases energy \(negative\). Convention B: solid -> gaseous ions requires energy \(positive\). State convention.) Tj
+T*
+(Born-Haber cycle applies Hess's law: atomisation + bond dissociation + ionisation + electron gain + lattice step.) Tj
+T*
+(Lattice enthalpy magnitude rises with |z+z-| and falls as interionic distance increases.) Tj
+T*
+(Born-Lande model includes Madelung constant, ionic charges, distance and Born exponent.) Tj
+T*
+(Fajans: small/high-charge cation = high polarising power; large anion = high polarisability; both increase covalent character.) Tj
+T*
+(Examples: LiI more covalent than LiF; AlCl3 has appreciable covalent character.) Tj
+T*
+(Hydration enthalpy is generally more negative for small, highly charged ions.) Tj
+T*
+(Solubility depends on lattice enthalpy, hydration enthalpy and entropy; lattice alone is insufficient.) Tj
+T*
+(Isoelectronic series: greater nuclear charge -> smaller radius. O2- > F- > Na+ > Mg2+.) Tj
+T*
+(Brittleness: layer shift can bring like charges together. Solid ions fixed; molten ions mobile.) Tj
+T*
+(Common trap: always specify the sign convention for lattice enthalpy.) Tj
+ETendstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000185 00000 n 
+0000000311 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1845
+%%EOF
