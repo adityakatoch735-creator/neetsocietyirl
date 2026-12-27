@@ -3,7 +3,7 @@
   'use strict';
   const $ = (s, r) => (r || document).querySelector(s);
   const CSRF = window.CSRF || '';
-  const $ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
 
   /* ---------- branded page transitions; preserve the existing site styling ---------- */
   const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
