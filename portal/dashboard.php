@@ -83,7 +83,7 @@ require __DIR__ . '/../partials/header.php';
     </div>
 
     <div class="panel dashboard-glass">
-      <div class="panel dashboard-glass-head"><h3>Syllabus coverage by subject</h3><span class="tiny muted">bar = chapters done</span></div>
+      <div class="panel-head"><h3>Syllabus coverage by subject</h3><span class="tiny muted">bar = chapters done</span></div>
       <div class="split-bar">
         <?php foreach ($rows as $slug => $r): $w = $tt ? $r['total'] / $tt * 100 : 0; ?>
           <i style="width:<?= round($w, 2) ?>%;background:<?= e($r['s']['color']) ?>" title="<?= e($r['s']['name']) ?>: <?= $r['done'] ?>/<?= $r['total'] ?>"><?= $r['total'] >= 14 ? e(mb_substr($r['s']['name'], 0, 3)) : '' ?></i>
@@ -103,7 +103,7 @@ require __DIR__ . '/../partials/header.php';
     </div>
 
     <div class="panel dashboard-glass">
-      <div class="panel dashboard-glass-head"><h3>Accuracy per subject</h3><span class="tiny muted">from your attempts</span></div>
+      <div class="panel-head"><h3>Accuracy per subject</h3><span class="tiny muted">from your attempts</span></div>
       <?php if (!$acc): ?>
         <div class="empty">No attempts yet. Open any chapter and clear its practice set — this is where you will see what is actually weak.</div>
       <?php else: foreach ($acc as $a): ?>
@@ -117,7 +117,7 @@ require __DIR__ . '/../partials/header.php';
     </div>
 
     <div class="panel dashboard-glass">
-      <div class="panel dashboard-glass-head">
+      <div class="panel-head">
         <h3>Revise these first</h3>
         <a class="mini-link" href="<?= e(url('portal/practice.php?status=weak')) ?>">All weak chapters <?= icon('arrow', 15) ?></a>
       </div>
@@ -133,7 +133,7 @@ require __DIR__ . '/../partials/header.php';
     </div>
 
     <div class="panel dashboard-glass">
-      <div class="panel dashboard-glass-head"><h3>Last two weeks</h3><span class="tiny muted"><?= array_sum($perDay) ?> minutes logged</span></div>
+      <div class="panel-head"><h3>Last two weeks</h3><span class="tiny muted"><?= array_sum($perDay) ?> minutes logged</span></div>
       <div class="week">
         <?php foreach ($days as $d): ?>
           <div class="<?= isset($active[$d]) ? 'on' : '' ?> <?= $d === today() ? 'today' : '' ?>" title="<?= e($d) ?>: <?= $perDay[$d] ?? 0 ?> min"><?= (int) date('j', strtotime($d)) ?></div>
@@ -147,7 +147,7 @@ require __DIR__ . '/../partials/header.php';
 
     <?php if ($recent): ?>
     <div class="panel dashboard-glass">
-      <div class="panel dashboard-glass-head"><h3>Recently completed</h3></div>
+      <div class="panel-head"><h3>Recently completed</h3></div>
       <div class="row gap-s">
         <?php foreach ($recent as $r): ?>
           <button class="chip" data-open-chapter="<?= (int) $r['id'] ?>">
