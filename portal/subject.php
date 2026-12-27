@@ -61,7 +61,7 @@ require __DIR__ . '/../partials/header.php';
 
     <?php if (in_array($slug, ['botany', 'zoology'], true)): ?>
       <div class="panel mt-m">
-        <p class="muted" style="margin:0">The NMC syllabus publishes Biology as one subject. This portal separates Botany and Zoology for study organisation, so the official Biology unit headings are shared across these two views. Topic-level ownership will be separated within each unit as the chapter map is completed.</p>
+        <p class="muted" style="margin:0">The NMC publishes Biology as one subject. Botany and Zoology are app-level study views, not separate official syllabi. The chapter lists below assign plant-focused topics to Botany, animal/human topics to Zoology, and show genuinely shared topics in both views under the same stable curriculum key.</p>
       </div>
     <?php endif; ?>
 
@@ -75,6 +75,25 @@ require __DIR__ . '/../partials/header.php';
             </div>
             <span class="pill pill-grey"><?= e(strtoupper($unit['key'] ?? 'UNIT')) ?></span>
           </div>
+          <?php if (!empty($unit['app_chapters']) && is_array($unit['app_chapters'])): ?>
+            <div class="chapter-list mt-s">
+              <?php foreach ($unit['app_chapters'] as $chapter): ?>
+                <?php if (!is_array($chapter) || !in_array($slug, $chapter['app_subjects'] ?? [], true)) { continue; } ?>
+                <article class="panel" style="margin-top:10px">
+                  <div class="eyebrow">App chapter</div>
+                  <h4><?= e($chapter['name'] ?? 'Untitled chapter') ?></h4>
+                  <?php if (!empty($chapter['topics']) && is_array($chapter['topics'])): ?>
+                    <ul class="muted" style="margin:8px 0 0;padding-left:20px">
+                      <?php foreach ($chapter['topics'] as $topic): ?>
+                        <li><?= e((string) $topic) ?></li>
+                      <?php endforeach; ?>
+                    </ul>
+                  <?php endif; ?>
+                  <div class="tiny muted" style="margin-top:8px">Curriculum key: <?= e($chapter['key'] ?? '') ?></div>
+                </article>
+              <?php endforeach; ?>
+            </div>
+          <?php endif; ?>
         </section>
       <?php endforeach; ?>
     </div>
