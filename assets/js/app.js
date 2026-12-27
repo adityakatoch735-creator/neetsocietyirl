@@ -19,7 +19,7 @@
     sheetHost.remove();
     sheetHost = null;
     document.body.style.overflow = '';
-    if (location.hash.startsWith('#ch=')) history.replaceState(null, '', location.pathname + location.search);
+    if (location.hash.startsWith('#ch=') || location.hash.startsWith('#curriculum=')) history.replaceState(null, '', location.pathname + location.search);
   }
   async function openSheet(chapterId) {
     closeSheet();
@@ -40,6 +40,28 @@
         '<div class="sheet-head"><h2>Could not load</h2></div><div class="sheet-body"><p class="muted">Refresh the page and try again.</p></div>';
     }
   }
+  async function openCurriculumSheet(chapterKey, subjectSlug) {
+    closeSheet();
+    sheetHost = document.createElement('div');
+    sheetHost.className = 'sheet-veil';
+    sheetHost.innerHTML =
+      '<div class="sheet" role="dialog" aria-modal="true"><div class="sheet-head"><h2>Loading chapter…</h2></div></div>';
+    document.body.appendChild(sheetHost);
+    document.body.style.overflow = 'hidden';
+    try {
+      const params = new URLSearchParams({ key: chapterKey, subject: subjectSlug });
+      const r = await fetch('curriculum-chapter-modal.php?' + params.toString(), { credentials: 'same-origin' });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      sheetHost.innerHTML = await r.text();
+      history.replaceState(null, '', '#curriculum=' + encodeURIComponent(chapterKey) + '&subject=' + encodeURIComponent(subjectSlug));
+      wireSheet();
+    } catch (err) {
+      $('.sheet', sheetHost).innerHTML =
+        '<div class="sheet-head"><h2>Could not load chapter</h2><button class="icon-btn" data-close-sheet aria-label="Close">×</button></div><div class="sheet-body"><p class="muted">Refresh the page and try again.</p></div>';
+      wireSheet();
+    }
+  }
+
   function wireSheet() {
     if (!sheetHost) return;
     $$('[data-close-sheet]', sheetHost).forEach((b) => b.addEventListener('click', closeSheet));
@@ -101,6 +123,12 @@
     );
   }
   document.addEventListener('click', function (e) {
+    const curriculum = e.target.closest('[data-open-curriculum]');
+    if (curriculum) {
+      e.preventDefault();
+      openCurriculumSheet(curriculum.dataset.openCurriculum, curriculum.dataset.subject);
+      return;
+    }
     const t = e.target.closest('[data-open-chapter]');
     if (t) {
       e.preventDefault();
