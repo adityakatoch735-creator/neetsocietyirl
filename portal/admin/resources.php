@@ -94,7 +94,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             db_insert('chapter_resources', $values);
         }
         flash('ok', $existing ? 'Resource updated.' : 'Resource added to this chapter.');
-        redirect('portal/admin/resources.php?key=' . rawurlencode($key) . '&subject=' . rawurlencode($subjectSlug));
+        redirect('portal/admin/resources.php?resource_chapter_key=' . rawurlencode($key) . '&resource_subject=' . rawurlencode($subjectSlug));
     }
     $editor = $_POST;
     $editId = $id;
@@ -106,7 +106,7 @@ require __DIR__ . '/_top.php';
 <div class="panel">
   <div class="panel-head"><h3><?= e($chapter['name']) ?></h3><span class="pill pill-grey"><?= e(strtoupper($subjectSlug)) ?></span></div>
   <p class="muted">Manage resources shown inside this chapter's existing opening window. Changes affect only this chapter's resource list.</p>
-  <a class="mini-link" href="<?= e(url('portal/admin/resources.php?key=' . rawurlencode($key) . '&subject=' . rawurlencode($subjectSlug) . '&new=1')) ?>">+ Add resource</a>
+  <a class="mini-link" href="<?= e(url('portal/admin/resources.php?resource_chapter_key=' . rawurlencode($key) . '&resource_subject=' . rawurlencode($subjectSlug) . '&new=1')) ?>">+ Add resource</a>
 </div>
 <?= flash_out('ok') ?>
 <?php if ($errors): ?><div class="alert err"><?php foreach ($errors as $error): ?><div><?= e($error) ?></div><?php endforeach; ?></div><?php endif; ?>
@@ -125,7 +125,7 @@ require __DIR__ . '/_top.php';
   <label>Resource kind<select class="field" name="resource_kind"><option value="link" <?= ($editor['resource_kind'] ?? 'link') === 'link' ? 'selected' : '' ?>>External link</option><option value="file" <?= ($editor['resource_kind'] ?? '') === 'file' ? 'selected' : '' ?>>File (opens directly)</option></select></label>
   <label>Display order<input class="field" name="sort_order" type="number" min="0" value="<?= (int) ($editor['sort_order'] ?? 0) ?>"></label>
   <p class="tiny muted">For Google Drive, set the file's sharing permission so the intended students can view it. This form stores links; it does not upload files to Drive.</p>
-  <div class="row"><button class="btn btn-primary" type="submit">Save resource</button><a class="btn btn-ghost" href="<?= e(url('portal/admin/resources.php?key=' . rawurlencode($key) . '&subject=' . rawurlencode($subjectSlug))) ?>">Cancel</a></div>
+  <div class="row"><button class="btn btn-primary" type="submit">Save resource</button><a class="btn btn-ghost" href="<?= e(url('portal/admin/resources.php?resource_chapter_key=' . rawurlencode($key) . '&resource_subject=' . rawurlencode($subjectSlug))) ?>">Cancel</a></div>
  </form>
 </div>
 <?php endif; ?>
@@ -136,7 +136,7 @@ require __DIR__ . '/_top.php';
  <div class="acc-row" style="align-items:center;gap:12px">
   <span class="nm"><?= e($row['title']) ?><small class="muted" style="display:block"><?= e($groups[$row['category']]['label'] ?? $row['category']) ?> · <?= e($groups[$row['category']]['types'][$row['resource_type']] ?? $row['resource_type']) ?> · <?= e($row['resource_kind']) ?></small></span>
   <span class="pill <?= (int) $row['is_active'] ? 'pill-green' : 'pill-grey' ?>"><?= (int) $row['is_active'] ? 'LIVE' : 'HIDDEN' ?></span>
-  <a class="mini-link" href="<?= e(url('portal/admin/resources.php?key=' . rawurlencode($key) . '&subject=' . rawurlencode($subjectSlug) . '&edit=' . (int) $row['id'])) ?>">Edit</a>
+  <a class="mini-link" href="<?= e(url('portal/admin/resources.php?resource_chapter_key=' . rawurlencode($key) . '&resource_subject=' . rawurlencode($subjectSlug) . '&edit=' . (int) $row['id'])) ?>">Edit</a>
   <?php if ((int) $row['is_active']): ?><form method="post" onsubmit="return confirm('Hide this resource from students?')"><?= csrf_field() ?><input type="hidden" name="action" value="deactivate"><input type="hidden" name="id" value="<?= (int) $row['id'] ?>"><input type="hidden" name="chapter_key" value="<?= e($key) ?>"><input type="hidden" name="subject_slug" value="<?= e($subjectSlug) ?>"><button class="mini-link danger" type="submit">Hide</button></form><?php endif; ?>
  </div>
  <?php endforeach; ?>
