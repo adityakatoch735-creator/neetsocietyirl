@@ -133,9 +133,11 @@ foreach ($lessonDirs as $dir) {
         if (!is_string($lessonText) || !preg_match('/^\*\*Chapter key:\*\*\s*' . preg_quote($key, '/') . '\s*$/m', $lessonText)) continue;
         preg_match('/^#\s+(.+)$/m', $lessonText, $titleMatch);
         preg_match('/^\*\*Content key:\*\*\s*(.+)$/m', $lessonText, $contentMatch);
+        preg_match('/^\\*\\*Content type:\\*\\*\\s*(.+)$/m', $lessonText, $typeMatch);
         $lessonFiles[] = [
             'title' => trim($titleMatch[1] ?? basename($file, '.md')),
             'content_key' => trim($contentMatch[1] ?? ''),
+            'content_type' => trim($typeMatch[1] ?? 'Original written lesson'),
             'body' => $lessonText,
         ];
     }
@@ -217,7 +219,7 @@ require __DIR__ . '/../partials/header.php';
       <?php else: ?>
         <?php foreach ($lessonFiles as $index => $lesson): ?>
           <details id="curriculum-lesson-<?= (int) $index ?>" class="curriculum-lesson" <?= $index === 0 ? 'open' : '' ?>>
-            <summary><span><b><?= e($lesson['title']) ?></b><small><?= e($lesson['content_key']) ?></small></span><span class="pill pill-green">Draft lesson</span></summary>
+            <summary><span><b><?= e($lesson['title']) ?></b><small><?= e($lesson['content_key']) ?></small></span><span class="pill pill-green"><?= stripos($lesson['content_type'], 'dpp') !== false ? 'DPP · Draft' : 'Draft lesson' ?></span></summary>
             <article class="curriculum-lesson-body"><?= curriculum_markdown($lesson['body']) ?></article>
           </details>
         <?php endforeach; ?>
