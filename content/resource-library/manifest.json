@@ -1,5 +1,46 @@
 {
   "version": 1,
-  "description": "Repository-hosted Chemistry PDF library. Add original or openly licensed PDFs and one metadata entry per file. Paths are relative to this folder.",
-  "items": []
+  "description": "Original NEET Society Chemistry learning PDFs. Questions are original practice material, not reproduced PYQs or official NTA content.",
+  "items": [
+    {
+      "subject_slug": "chemistry",
+      "chapter_key": "che-u01-matter-atomic-theory",
+      "category": "study_material",
+      "resource_type": "complete_notes",
+      "title": "Matter, Atoms and Laws of Chemical Combination — Complete Notes",
+      "description": "Original topic-wise notes and worked examples.",
+      "file": "chemistry/che-u01-matter-atomic-theory/complete-notes.pdf",
+      "sort_order": 10
+    },
+    {
+      "subject_slug": "chemistry",
+      "chapter_key": "che-u01-matter-atomic-theory",
+      "category": "practice",
+      "resource_type": "dpp",
+      "title": "Matter, Atoms and Laws of Chemical Combination — DPP",
+      "description": "Original chapter practice worksheet.",
+      "file": "chemistry/che-u01-matter-atomic-theory/dpp.pdf",
+      "sort_order": 20
+    },
+    {
+      "subject_slug": "chemistry",
+      "chapter_key": "che-u01-matter-atomic-theory",
+      "category": "practice",
+      "resource_type": "neet_mcqs",
+      "title": "Matter, Atoms and Laws of Chemical Combination — Original NEET-style MCQs",
+      "description": "Original MCQs with answer explanations; not official PYQs.",
+      "file": "chemistry/che-u01-matter-atomic-theory/neet-mcqs.pdf",
+      "sort_order": 30
+    },
+    {
+      "subject_slug": "chemistry",
+      "chapter_key": "che-u01-matter-atomic-theory",
+      "category": "revision",
+      "resource_type": "quick_revision",
+      "title": "Matter, Atoms and Laws of Chemical Combination — Quick Revision",
+      "description": "Topic recap and revision checklist.",
+      "file": "chemistry/che-u01-matter-atomic-theory/revision.pdf",
+      "sort_order": 10
+    }
+  ]
 }
