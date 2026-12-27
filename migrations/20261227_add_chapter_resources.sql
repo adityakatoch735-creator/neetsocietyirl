@@ -40,7 +40,9 @@ FROM (
   UNION ALL SELECT 'phy-u01-measurements', 'physics', 'practice', 'dpp', 'Class 11 Physics DPP 1 – Units and Measurements (M.R. Samarth Educare)', 'Additional practice problems on units, dimensions and measurement errors.', 'https://samarthneetjee.com/wp-content/uploads/2023/downloads-pdf/class%2011/DPP-1%20phy.pdf', 'file', 20
 ) AS seed
 LEFT JOIN `chapter_resources` existing
-  ON existing.`chapter_key` = seed.`chapter_key`
- AND existing.`subject_slug` = seed.`subject_slug`
- AND existing.`title` = seed.`title`
-WHERE existing.`id` IS NULL;
+ ON existing.`chapter_key` COLLATE utf8mb4_unicode_ci
+   = seed.`chapter_key` COLLATE utf8mb4_unicode_ci
+AND existing.`subject_slug` COLLATE utf8mb4_unicode_ci
+   = seed.`subject_slug` COLLATE utf8mb4_unicode_ci
+AND existing.`title` COLLATE utf8mb4_unicode_ci
+   = seed.`title` COLLATE utf8mb4_unicode_ci
