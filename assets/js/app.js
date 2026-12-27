@@ -82,6 +82,41 @@
       })
     );
 
+    /* embedded lesson player: keep the student inside NEET Society */
+    $('[data-play-video]', sheetHost).forEach((button) => {
+      button.addEventListener('click', function () {
+        const raw = this.dataset.videoUrl || '';
+        let parsed;
+        try { parsed = new URL(raw); } catch (_) { return; }
+        if (!['www.youtube.com', 'youtube.com', 'm.youtube.com', 'youtu.be'].includes(parsed.hostname)) return;
+        const videoId = parsed.hostname === 'youtu.be'
+          ? parsed.pathname.split('/').filter(Boolean)[0]
+          : parsed.searchParams.get('v');
+        const listId = parsed.searchParams.get('list');
+        if ((!videoId || !/^[A-Za-z0-9_-]{6,20}$/.test(videoId)) && (!listId || !/^PL[A-Za-z0-9_-]{8,}$/.test(listId))) return;
+        const embed = videoId
+          ? 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(videoId) + (listId ? '?list=' + encodeURIComponent(listId) : '?rel=0')
+          : 'https://www.youtube-nocookie.com/embed/videoseries?list=' + encodeURIComponent(listId);
+        const player = $('[data-site-player]', sheetHost);
+        const frame = $('[data-site-video]', sheetHost);
+        const title = $('[data-site-video-title]', sheetHost);
+        if (!player || !frame) return;
+        frame.src = embed + (embed.includes('?') ? '&' : '?') + 'autoplay=1&rel=0&modestbranding=1';
+        if (title) title.textContent = this.querySelector('b')?.textContent || 'Physics lecture';
+        player.hidden = false;
+        $('[data-play-video]', sheetHost).forEach((item) => item.classList.toggle('active', item === this));
+        player.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+    });
+    const stopVideo = $('[data-stop-video]', sheetHost);
+    if (stopVideo) stopVideo.addEventListener('click', function () {
+      const frame = $('[data-site-video]', sheetHost);
+      const player = $('[data-site-player]', sheetHost);
+      if (frame) frame.src = '';
+      if (player) player.hidden = true;
+      $('[data-play-video]', sheetHost).forEach((item) => item.classList.remove('active'));
+    });
+
     /* mark as done */
     const done = $('[data-done]', sheetHost);
     done &&
