@@ -50,24 +50,6 @@ if ($subjectSlug === 'physics') {
     }
 }
 
-// Load original chapter lessons and DPPs from the subject content library.
-$chapterContentFiles = [];
-$contentDir = dirname(__DIR__) . '/content/lecture-library/' . ($subjectSlug === 'botany' || $subjectSlug === 'zoology' ? 'biology' : $subjectSlug);
-foreach ((glob($contentDir . '/*.md') ?: []) as $contentFile) {
-    $contentBody = file_get_contents($contentFile);
-    if (!is_string($contentBody) || !preg_match('/^\*\*Chapter key:\*\*\s*' . preg_quote($key, '/') . '\s*$/m', $contentBody)) continue;
-    preg_match('/^#\s+(.+)$/m', $contentBody, $contentTitle);
-    preg_match('/^\*\*Content key:\*\*\s*(.+)$/m', $contentBody, $contentKey);
-    preg_match('/^\*\*Content type:\*\*\s*(.+)$/m', $contentBody, $contentType);
-    $chapterContentFiles[] = [
-        'title' => trim($contentTitle[1] ?? basename($contentFile, '.md')),
-        'content_key' => trim($contentKey[1] ?? ''),
-        'content_type' => strtolower(trim($contentType[1] ?? 'lesson')),
-    ];
-}
-usort($chapterContentFiles, static fn($a, $b) => strcmp($a['content_key'], $b['content_key']));
-foreach ($chapterContentFiles as $contentIndex => &$contentItem) { $contentItem['content_index'] = $contentIndex; }
-unset($contentItem);
 $chapterResourceRows = [];
 try {
     $chapterResourceRows = q_all(
@@ -87,8 +69,31 @@ $resourceLabels = [
     'practice' => 'Practice',
     'revision' => 'Revision',
 ];
-$contentLessons = array_values(array_filter($chapterContentFiles, static fn($item) => str_contains($item['content_type'], 'lesson') || str_contains($item['content_type'], 'notes')));
-$contentDpps = array_values(array_filter($chapterContentFiles, static fn($item) => str_contains($item['content_type'], 'dpp')));
+// Verified external Chemistry learning resources. These links open the original publisher pages.
+$chemistryExternalResources = [
+    'study_material' => [
+        ['title' => 'NEET Chemistry chapter-wise revision notes', 'description' => 'PrepWiser · 20 NCERT chapters · free to read; PDF download may require free sign-in', 'url' => 'https://prepwiser.in/neet/revision-notes/chemistry/'],
+        ['title' => 'NEET Chemistry unit-wise notes', 'description' => 'Vedantu · 2027 revision notes for Physical, Organic and Inorganic Chemistry', 'url' => 'https://www.vedantu.com/neet/chemistry-revision-notes'],
+        ['title' => 'Official NCERT Chemistry textbooks', 'description' => 'NCERT · Class 11 and 12 textbook chapters', 'url' => 'https://ncert.nic.in/textbook.php?kech1=0-8'],
+    ],
+    'lectures' => [
+        ['title' => 'NEET Chemistry Class 11 full course', 'description' => 'Magnet Brains · chapter lectures, DPP sheets and solutions where available', 'url' => 'https://www.magnetbrains.com/course/neet-chemistry-class-11-full-course/'],
+        ['title' => 'NEET Chemistry Class 12 full course', 'description' => 'Magnet Brains · chapter-wise course resources', 'url' => 'https://www.magnetbrains.com/course/neet-chemistry-class-12-full-course/'],
+    ],
+    'practice' => [
+        ['title' => 'Chapter-wise NEET Chemistry PYQs', 'description' => 'NEETCoaching · chapter-tagged questions with answers; independent archive, not NTA', 'url' => 'https://neetcoaching.com/neet/pyq/'],
+        ['title' => 'Official NTA previous papers and answer keys', 'description' => 'NTA Downloads · select NEET (UG), year and paper', 'url' => 'https://nta.ac.in/Downloads'],
+        ['title' => 'Chemistry DPP sheets and solutions', 'description' => 'Magnet Brains · available alongside selected chapter lessons', 'url' => 'https://www.magnetbrains.com/course/neet-chemistry-class-11-full-course/'],
+    ],
+    'revision' => [
+        ['title' => 'Chemistry formula sheets and quick revision', 'description' => 'PrepWiser · chapter-wise revision and formula sheets', 'url' => 'https://prepwiser.in/neet/revision-notes/chemistry/'],
+        ['title' => 'NEET Chemistry short notes', 'description' => 'Vedantu · unit-wise revision notes', 'url' => 'https://www.vedantu.com/neet/chemistry-revision-notes'],
+    ],
+];
+if ($subjectSlug === 'chemistry' && in_array($key, ['che-u01-matter-atomic-theory', 'che-u01-mole-stoichiometry'], true)) {
+    $chemistryExternalResources['study_material'][] = ['title' => 'Some Basic Concepts of Chemistry — chapter notes', 'description' => 'PrepWiser · free online notes and formula sheet', 'url' => 'https://prepwiser.in/neet/revision-notes/some-basic-concepts-of-chemistry/'];
+    $chemistryExternalResources['practice'][] = ['title' => 'Some Basic Concepts of Chemistry — NEET PYQs (2016–2026)', 'description' => 'PrepWiser · questions with answer key and PDF', 'url' => 'https://prepwiser.in/neet/pyq-pdfs/some-basic-concepts-of-chemistry/'];
+}
 $resourceGroups = [];
 foreach ($chapterResourceRows as $resourceRow) {
     $resourceGroups[$resourceRow['category']][] = $resourceRow;
@@ -136,24 +141,17 @@ $sections = [
           <span class="chapter-section-count"><?= count($sectionResources) ?></span>
         </div>
         <div class="chapter-subsections">
-          <?php if ($sectionIndex === 0 && $contentLessons): ?>
+          <?php
+          $sectionKey = $sectionIndex === 0 ? 'study_material' : ($sectionIndex === 1 ? 'lectures' : ($sectionIndex === 2 ? 'practice' : 'revision'));
+          $externalItems = $subjectSlug === 'chemistry' ? ($chemistryExternalResources[$sectionKey] ?? []) : [];
+        ?>
+        <?php if ($externalItems): ?>
           <div class="chapter-resource-list">
-            <?php foreach ($contentLessons as $contentIndex => $contentItem): ?>
-              <a class="chapter-resource-item" href="<?= e(url('portal/curriculum-chapter.php?key=' . rawurlencode($key) . '&subject=' . rawurlencode($subjectSlug) . '#curriculum-lesson-' . $contentItem['content_index'])) ?>">
-                <span class="chapter-resource-file"><?= icon('book', 17) ?></span>
-                <span class="chapter-resource-copy"><b><?= e($contentItem['title']) ?></b><small>NEET Society original lesson · editorial review pending</small></span>
-                <span class="chapter-resource-open">Read lesson <?= icon('arrow', 14) ?></span>
-              </a>
-            <?php endforeach; ?>
-          </div>
-        <?php endif; ?>
-        <?php if ($sectionIndex === 2 && $contentDpps): ?>
-          <div class="chapter-resource-list">
-            <?php foreach ($contentDpps as $dppIndex => $contentItem): ?>
-              <a class="chapter-resource-item" href="<?= e(url('portal/curriculum-chapter.php?key=' . rawurlencode($key) . '&subject=' . rawurlencode($subjectSlug) . '#curriculum-lesson-' . $contentItem['content_index'])) ?>">
-                <span class="chapter-resource-file"><?= icon('target', 17) ?></span>
-                <span class="chapter-resource-copy"><b><?= e($contentItem['title']) ?></b><small>Original NEET-style DPP · draft for academic review</small></span>
-                <span class="chapter-resource-open">Start practice <?= icon('arrow', 14) ?></span>
+            <?php foreach ($externalItems as $externalItem): ?>
+              <a class="chapter-resource-item" href="<?= e($externalItem['url']) ?>" target="_blank" rel="noopener noreferrer">
+                <span class="chapter-resource-file"><?= icon('external', 17) ?></span>
+                <span class="chapter-resource-copy"><b><?= e($externalItem['title']) ?></b><small><?= e($externalItem['description']) ?></small></span>
+                <span class="chapter-resource-open">Open resource <?= icon('arrow', 14) ?></span>
               </a>
             <?php endforeach; ?>
           </div>
@@ -171,7 +169,7 @@ $sections = [
               foreach ($sectionResources as $sectionResource) {
                   if (($sectionResource['resource_type'] ?? '') === ($typeForItem[$item] ?? '')) $itemCount++;
               }
-              $itemAvailable = ($sectionIndex === 0 && !empty($contentLessons)) || ($sectionIndex === 2 && !empty($contentDpps)) || $itemCount > 0 || ($sectionIndex === 1 && (($item === 'Topic-wise Lectures' && (!empty($lectureResources['playlist']) || !empty($lectureResources['lecture_1']) || !empty($lectureResources['lecture_2']))) || ($item === 'Full Chapter Course' && !empty($lectureResources['playlist'])) || ($item === 'One-Shot Lecture' && (!empty($lectureResources['one_shot']) || !empty($lectureResources['one_shot_2'])))));
+              $itemAvailable = (!empty($externalItems)) || $itemCount > 0 || ($sectionIndex === 1 && (($item === 'Topic-wise Lectures' && (!empty($lectureResources['playlist']) || !empty($lectureResources['lecture_1']) || !empty($lectureResources['lecture_2']))) || ($item === 'Full Chapter Course' && !empty($lectureResources['playlist'])) || ($item === 'One-Shot Lecture' && (!empty($lectureResources['one_shot']) || !empty($lectureResources['one_shot_2'])))));
             ?>
             <div class="chapter-subsection"><span class="chapter-subsection-dot" aria-hidden="true"></span><span><?= e($item) ?></span><span class="chapter-subsection-empty"><?= $itemAvailable ? 'Available' . ($itemCount ? ' · ' . $itemCount : '') : 'Empty' ?></span></div>
           <?php endforeach; ?>
