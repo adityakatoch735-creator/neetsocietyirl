@@ -47,11 +47,11 @@ require __DIR__ . '/_top.php';
    </select>
   </label>
   <label>Chapter
-   <select class="field" id="resource-chapter" name="chapter_key" required disabled>
+   <select class="field" id="resource-chapter" name="resource_chapter_key" required disabled>
     <option value="">Choose a subject first</option>
    </select>
   </label>
-  <input type="hidden" name="subject" id="resource-subject-hidden" value="">
+  <input type="hidden" name="resource_subject" id="resource-subject-hidden" value="">
   <button class="btn btn-primary" type="submit"><?= icon('link', 17) ?> Open link manager</button>
  </form>
 </div>
