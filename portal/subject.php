@@ -131,7 +131,7 @@ require __DIR__ . '/../partials/header.php';
                   <?php endif; ?>
                   <div class="row gap-s mt-s" style="align-items:center;justify-content:space-between">
                     <span class="tiny muted">Curriculum key: <?= e($chapter['key'] ?? '') ?></span>
-                    <a class="btn btn-ghost" href="<?= e(url('portal/curriculum-chapter.php?key=' . rawurlencode((string) ($chapter['key'] ?? '')) . '&subject=' . rawurlencode($slug))) ?>">Open chapter <?= icon('arrow', 16) ?></a>
+                    <button class="btn btn-ghost" type="button" data-open-curriculum="<?= e($chapter['key'] ?? '') ?>" data-subject="<?= e($slug) ?>">Open chapter <?= icon('arrow', 16) ?></button>
                   </div>
                 </article>
               <?php endforeach; ?>
