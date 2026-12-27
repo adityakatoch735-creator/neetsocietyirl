@@ -3,7 +3,8 @@
 $ACTIVE = $ACTIVE ?? '';
 $U = $U ?? current_user();
 $NAV = [
-    'roadmap'   => ['portal/roadmap.php',  'Roadmap',   'layers'],
+    'roadmap'   => ['portal/roadmap.php',  'Progress Roadmap',   'layers'],
+    'curriculum' => ['portal/curriculum.php', '2027 Curriculum', 'book-open'],
     'dashboard' => ['portal/dashboard.php','My Progress','chart'],
     'practice'  => ['portal/practice.php', 'Practice',   'target'],
     'notes'     => ['portal/notes.php',    'Notes',      'book'],

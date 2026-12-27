@@ -52,6 +52,8 @@ require __DIR__ . '/../partials/header.php';
       here every set is open from day one.
     </p>
 
+    <div class="panel mt-m"><div class="eyebrow">Updated syllabus</div><p class="muted">The chapter list below reflects question sets currently stored in the database. Browse the new NEET curriculum map for the updated chapter structure; new syllabus chapters will appear in practice after a separately tested content migration.</p><a class="mini-link" href="<?= e(url('portal/curriculum.php')) ?>">Browse updated chapter map <?= icon('arrow', 15) ?></a></div>
+
     <div class="dash-grid">
       <div class="kpi"><div class="k-top"><span class="eyebrow">Sets available</span><?= icon('target', 20) ?></div>
         <div class="k-val"><?= $totals['sets'] ?></div><div class="k-sub">across <?= count($subjects) ?> subjects</div></div>

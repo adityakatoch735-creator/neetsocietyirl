@@ -43,6 +43,8 @@ require __DIR__ . '/../partials/header.php';
       </div>
     </div>
 
+    <div class="panel mt-m"><div class="between"><div><div class="eyebrow">Official syllabus map</div><h3>NEET 2027 curriculum</h3><p class="muted">Browse the updated Physics, Chemistry, Botany and Zoology chapter structure.</p></div><a class="btn btn-gold" href="<?= e(url('portal/curriculum.php')) ?>">Browse curriculum <?= icon('arrow', 16) ?></a></div></div>
+
     <?= announcement_block($anns) ?>
 
     <div class="road-grid">

@@ -6,16 +6,56 @@ $ACTIVE = 'roadmap';
 
 $slug = (string) ($_GET['slug'] ?? '');
 $S = $slug ? get_subject_by_slug($slug) : null;
-if (!$S) { redirect('portal/roadmap.php'); }
+if (!$S || !in_array($slug, ['physics', 'chemistry', 'botany', 'zoology'], true)) {
+    redirect('portal/roadmap.php');
+}
 
-$units = subject_tree((int) $S['id']);
-$map = progress_map((int) $U['id']);
-$sp = subject_progress((int) $S['id'], $map, null);
-$unitDone = unit_done_counts((int) $S['id'], $map);
-$notesCount = (int) q_val('SELECT COUNT(*) FROM notes n JOIN chapters c ON c.id = n.chapter_id WHERE c.subject_id = ?', [$S['id']], 0);
-$qCount = (int) q_val('SELECT COUNT(*) FROM questions WHERE subject_id = ? AND is_active = 1', [$S['id']], 0);
+/*
+ * The subject roadmap is intentionally driven by the reviewed curriculum
+ * manifest, not the legacy units/chapters tables. This prevents old syllabus
+ * rows from reappearing and avoids changing chapter IDs used by progress data.
+ */
+$manifestPath = dirname(__DIR__) . '/content/curriculum/neet-ug-2027-manifest.json';
+$manifestRaw = is_file($manifestPath) ? file_get_contents($manifestPath) : false;
+$manifest = is_string($manifestRaw) ? json_decode($manifestRaw, true) : null;
+if (!is_array($manifest) || !isset($manifest['official_units']) || !is_array($manifest['official_units'])) {
+    http_response_code(503);
+    exit('The current syllabus list is temporarily unavailable.');
+}
 
-$PAGE_TITLE = $S['name'] . ' Roadmap';
+$units = array_values(array_filter(
+    $manifest['official_units'],
+    static fn($unit) => is_array($unit)
+        && in_array($slug, $unit['app_subjects'] ?? [], true)
+));
+usort($units, static fn($a, $b) =>
+    strcmp((string) ($a['key'] ?? ''), (string) ($b['key'] ?? ''))
+);
+if (!$units) {
+    http_response_code(503);
+    exit('No syllabus units are configured for this subject yet.');
+}
+
+// Preserve legacy chapters only when this student has progress or practice history.
+$olderChapters = q_all(
+    'SELECT c.id, c.code, c.name, c.summary,
+            COALESCE(p.status, "") AS progress_status,
+            COALESCE(p.minutes_spent, 0) AS minutes_spent,
+            COALESCE(a.attempt_count, 0) AS practice_attempts
+     FROM chapters c
+     LEFT JOIN chapter_progress p
+       ON p.chapter_id = c.id AND p.user_id = ?
+     LEFT JOIN (
+       SELECT chapter_id, user_id, COUNT(*) AS attempt_count
+       FROM practice_attempts WHERE user_id = ? GROUP BY chapter_id, user_id
+     ) a ON a.chapter_id = c.id AND a.user_id = ?
+     WHERE c.subject_id = ? AND (p.id IS NOT NULL OR COALESCE(a.attempt_count, 0) > 0)
+     ORDER BY c.sort_order, c.id',
+    [(int) $U['id'], (int) $U['id'], (int) $U['id'], (int) $S['id']]
+);
+
+$subjectColor = (string) ($S['color'] ?? '#8b2635');
+$PAGE_TITLE = $S['name'] . ' · NEET syllabus';
 require __DIR__ . '/../partials/head.php';
 require __DIR__ . '/../partials/header.php';
 ?>
@@ -24,56 +64,87 @@ require __DIR__ . '/../partials/header.php';
     <a class="back-link" href="<?= e(url('portal/roadmap.php')) ?>"><?= icon('back', 18) ?> All subject roadmaps</a>
 
     <div class="subject-top mt-m">
-      <div class="icon-tile" style="background:<?= e($S['tint']) ?>;color:<?= e($S['color']) ?>;margin:0"><?= icon($S['icon'], 30) ?></div>
+      <div class="icon-tile" style="background:<?= e($S['tint'] ?? '#f5eeee') ?>;color:<?= e($subjectColor) ?>;margin:0"><?= icon($S['icon'] ?? 'book', 30) ?></div>
       <div style="flex:1;min-width:200px">
-        <h1 style="font-size:clamp(30px,6vw,46px)"><?= e($S['name']) ?> Roadmap</h1>
-        <p class="muted" style="margin:6px 0 0"><?= e($S['blurb']) ?></p>
+        <h1 style="font-size:clamp(30px,6vw,46px)"><?= e($S['name']) ?> syllabus</h1>
+        <p class="muted" style="margin:6px 0 0">Only the reviewed NEET syllabus units are listed here. Legacy chapter rows are not shown.</p>
       </div>
-      <div class="ring" style="--p:<?= $sp['pct'] ?>;--c:<?= e($S['color']) ?>"><div><?= $sp['pct'] ?>%</div></div>
     </div>
 
     <div class="row gap-s mt-m">
-      <span class="chip"><?= icon('layers', 16) ?> <?= count($units) ?> units</span>
-      <span class="chip"><?= icon('book', 16) ?> <?= $sp['total'] ?> chapters</span>
-      <span class="chip"><?= icon('checkc', 16) ?> <?= $sp['done'] ?> completed</span>
-      <span class="chip"><?= icon('target', 16) ?> <?= $qCount ?> practice MCQs</span>
-      <span class="chip"><?= icon('flask', 16) ?> <?= $notesCount ?> note sets</span>
+      <span class="chip"><?= icon('layers', 16) ?> <?= count($units) ?> syllabus units</span>
+      <span class="chip"><?= icon('book', 16) ?> <?= e($manifest['syllabus_version'] ?? 'NEET syllabus') ?></span>
+      <span class="chip"><?= icon('info', 16) ?> <?= e($manifest['status'] === 'provisional_not_official_for_2027' ? '2026 official baseline · 2027 provisional' : 'Syllabus') ?></span>
     </div>
-    <div class="bar mt-m" style="--c:<?= e($S['color']) ?>"><i style="width:<?= $sp['pct'] ?>%"></i></div>
 
-    <?php foreach ($units as $i => $u): ?>
-      <?php
-        $st = $unitDone[(int) $u['id']] ?? ['total' => 0, 'done' => 0];
-        $pct = $st['total'] ? round($st['done'] / $st['total'] * 100) : 0;
-        $uW = array_sum(array_map(fn($c) => (float) $c['weightage'], $u['chapters']));
-      ?>
-      <section class="unit-block" id="unit-<?= (int) $u['id'] ?>">
-        <div class="unit-head">
-          <div style="flex:1">
-            <div class="eyebrow">Unit <?= $i + 1 ?> · <?= e($u['code'] ?: 'U' . ($i + 1)) ?></div>
-            <h3><?= e($u['name']) ?></h3>
-          </div>
-          <div style="text-align:right">
-            <b style="font-family:var(--f-display);font-size:19px"><?= $pct ?>%</b>
-            <div class="tiny muted"><?= (int) $st['done'] ?>/<?= (int) $st['total'] ?> done · ~<?= round($uW) ?>% of paper</div>
-          </div>
-        </div>
-        <?php foreach ($u['chapters'] as $c): ?>
-          <?= chapter_row($c, $map[(int) $c['id']] ?? null) ?>
-        <?php endforeach; ?>
-      </section>
-    <?php endforeach; ?>
-
-    <div class="panel">
-      <div class="panel-head"><h3>Finish this subject</h3></div>
-      <p class="muted" style="margin-top:-6px">
-        A chapter only counts as done when you have watched the lecture, read the notes <em>and</em> scored 70%+ in its practice set.
-        That rule is what keeps "done" honest.
-      </p>
-      <div class="row">
-        <a class="btn btn-ghost" href="<?= e(url('portal/practice.php?subject=' . $S['slug'])) ?>"><?= icon('target', 18) ?> Practice <?= e($S['name']) ?></a>
-        <a class="btn btn-ghost" href="<?= e(url('portal/notes.php?subject=' . $S['slug'])) ?>"><?= icon('book', 18) ?> <?= e($S['name']) ?> notes</a>
+    <?php if (in_array($slug, ['botany', 'zoology'], true)): ?>
+      <div class="panel mt-m">
+        <p class="muted" style="margin:0">The NMC publishes Biology as one subject. Botany and Zoology are app-level study views, not separate official syllabi. The chapter lists below assign plant-focused topics to Botany, animal/human topics to Zoology, and show genuinely shared topics in both views under the same stable curriculum key.</p>
       </div>
+    <?php endif; ?>
+
+    <div class="mt-m">
+      <?php if ($olderChapters): ?>
+      <section class="panel mt-m" aria-labelledby="older-chapters-title">
+        <div class="panel-head"><div><div class="eyebrow">Archived syllabus history</div><h3 id="older-chapters-title">Older chapters</h3><p class="tiny muted">Not in the current syllabus list. Retained because you have saved progress or practice attempts. Your history is unchanged.</p></div><span class="pill pill-grey"><?= count($olderChapters) ?> retained</span></div>
+        <div class="chapter-list">
+          <?php foreach ($olderChapters as $older): ?>
+            <article class="panel" style="margin-top:10px">
+              <div class="between" style="align-items:flex-start;gap:12px">
+                <div style="min-width:0"><div class="eyebrow"><?= e($older['code'] ?: 'Legacy chapter') ?></div><h4><?= e($older['name'] ?: 'Untitled older chapter') ?></h4>
+                  <?php if (!empty($older['summary'])): ?><p class="tiny muted"><?= e($older['summary']) ?></p><?php endif; ?>
+                  <div class="row gap-s mt-s">
+                    <?php if ($older['progress_status'] !== ''): ?><span class="chip">Progress: <?= e($older['progress_status']) ?></span><?php endif; ?>
+                    <?php if ((int) $older['minutes_spent'] > 0): ?><span class="chip"><?= (int) $older['minutes_spent'] ?> min studied</span><?php endif; ?>
+                    <?php if ((int) $older['practice_attempts'] > 0): ?><span class="chip"><?= (int) $older['practice_attempts'] ?> practice attempts</span><?php endif; ?>
+                  </div>
+                </div><span class="pill pill-grey">Older</span>
+              </div>
+            </article>
+          <?php endforeach; ?>
+        </div>
+      </section>
+    <?php endif; ?>
+
+    <?php foreach ($units as $unit): ?>
+        <section class="unit-block" id="<?= e($unit['key'] ?? '') ?>">
+          <div class="unit-head">
+            <div style="flex:1;min-width:0">
+              <div class="eyebrow">Official <?= e($unit['official_subject'] ?? $S['name']) ?> unit <?= (int) ($unit['official_unit_number'] ?? 0) ?></div>
+              <h3><?= e($unit['official_unit_name'] ?? 'Untitled unit') ?></h3>
+            </div>
+            <span class="pill pill-grey"><?= e(strtoupper($unit['key'] ?? 'UNIT')) ?></span>
+          </div>
+          <?php if (!empty($unit['app_chapters']) && is_array($unit['app_chapters'])): ?>
+            <div class="chapter-list mt-s">
+              <?php foreach ($unit['app_chapters'] as $chapter): ?>
+                <?php if (!is_array($chapter) || !in_array($slug, $chapter['app_subjects'] ?? [], true)) { continue; } ?>
+                <article class="panel" style="margin-top:10px">
+                  <div class="eyebrow">App chapter</div>
+                  <h4><?= e($chapter['name'] ?? 'Untitled chapter') ?></h4>
+                  <?php if (!empty($chapter['topics']) && is_array($chapter['topics'])): ?>
+                    <ul class="muted" style="margin:8px 0 0;padding-left:20px">
+                      <?php foreach ($chapter['topics'] as $topic): ?>
+                        <li><?= e((string) $topic) ?></li>
+                      <?php endforeach; ?>
+                    </ul>
+                  <?php endif; ?>
+                  <div class="row gap-s mt-s" style="align-items:center;justify-content:space-between">
+                    <span class="tiny muted">Curriculum key: <?= e($chapter['key'] ?? '') ?></span>
+                    <a class="btn btn-ghost" href="<?= e(url('portal/curriculum-chapter.php?key=' . rawurlencode((string) ($chapter['key'] ?? '')) . '&subject=' . rawurlencode($slug))) ?>">Open chapter <?= icon('arrow', 16) ?></a>
+                  </div>
+                </article>
+              <?php endforeach; ?>
+            </div>
+          <?php endif; ?>
+        </section>
+      <?php endforeach; ?>
+    </div>
+
+    <div class="panel mt-m">
+      <div class="panel-head"><h3>Syllabus source and status</h3></div>
+      <p class="muted" style="margin-top:-6px">This list uses the official NEET UG 2026 syllabus as a provisional preparation baseline for NEET 2027. It is not being presented as an officially released 2027 syllabus.</p>
+      <a class="btn btn-ghost" href="https://neet.nta.nic.in/document/syllabus-for-neet-ug-2026-examination/" target="_blank" rel="noopener noreferrer">View official NTA syllabus</a>
     </div>
   </div>
 </main>

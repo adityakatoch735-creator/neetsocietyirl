@@ -33,6 +33,8 @@ require __DIR__ . '/../partials/header.php';
       One note per chapter, written for the last week before the exam. Read the note, then the NCERT line you got wrong — not the whole chapter again.
     </p>
 
+    <div class="panel mt-m"><div class="eyebrow">Updated syllabus</div><p class="muted">This library shows notes currently stored against existing database chapters. Browse the new NEET curriculum map for the updated syllabus structure; notes will be connected chapter-by-chapter after content review.</p><a class="mini-link" href="<?= e(url('portal/curriculum.php')) ?>">Browse updated chapter map <?= icon('arrow', 15) ?></a></div>
+
     <form method="get" class="row mt-l" style="gap:10px">
       <input class="field" name="q" value="<?= e($q) ?>" placeholder="Search: photosynthesis, buffer, SN1…" style="max-width:340px">
       <select class="field" name="subject" style="max-width:190px" data-autosubmit>
