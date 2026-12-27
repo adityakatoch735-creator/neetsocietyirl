@@ -3,7 +3,7 @@
 require_once dirname(__DIR__, 2) . '/includes/bootstrap.php';
 require_once dirname(__DIR__, 2) . '/includes/views.php';
 require_once dirname(__DIR__, 2) . '/includes/b2-storage.php';
-require_admin();
+$ADMIN_USER = require_admin();
 
 $root = dirname(__DIR__, 2);
 $manifestFile = $root . '/content/resource-library/manifest.json';
