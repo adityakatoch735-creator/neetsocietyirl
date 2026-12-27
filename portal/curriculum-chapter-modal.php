@@ -66,6 +66,8 @@ foreach ((glob($contentDir . '/*.md') ?: []) as $contentFile) {
     ];
 }
 usort($chapterContentFiles, static fn($a, $b) => strcmp($a['content_key'], $b['content_key']));
+foreach ($chapterContentFiles as $contentIndex => &$contentItem) { $contentItem['content_index'] = $contentIndex; }
+unset($contentItem);
 $chapterResourceRows = [];
 try {
     $chapterResourceRows = q_all(
@@ -137,7 +139,7 @@ $sections = [
           <?php if ($sectionIndex === 0 && $contentLessons): ?>
           <div class="chapter-resource-list">
             <?php foreach ($contentLessons as $contentIndex => $contentItem): ?>
-              <a class="chapter-resource-item" href="<?= e(url('portal/curriculum-chapter.php?key=' . rawurlencode($key) . '&subject=' . rawurlencode($subjectSlug) . '#curriculum-lesson-' . $contentIndex)) ?>">
+              <a class="chapter-resource-item" href="<?= e(url('portal/curriculum-chapter.php?key=' . rawurlencode($key) . '&subject=' . rawurlencode($subjectSlug) . '#curriculum-lesson-' . $contentItem['content_index'])) ?>">
                 <span class="chapter-resource-file"><?= icon('book', 17) ?></span>
                 <span class="chapter-resource-copy"><b><?= e($contentItem['title']) ?></b><small>NEET Society original lesson · editorial review pending</small></span>
                 <span class="chapter-resource-open">Read lesson <?= icon('arrow', 14) ?></span>
@@ -148,7 +150,7 @@ $sections = [
         <?php if ($sectionIndex === 2 && $contentDpps): ?>
           <div class="chapter-resource-list">
             <?php foreach ($contentDpps as $dppIndex => $contentItem): ?>
-              <a class="chapter-resource-item" href="<?= e(url('portal/curriculum-chapter.php?key=' . rawurlencode($key) . '&subject=' . rawurlencode($subjectSlug) . '#curriculum-lesson-' . (count($contentLessons) + $dppIndex))) ?>">
+              <a class="chapter-resource-item" href="<?= e(url('portal/curriculum-chapter.php?key=' . rawurlencode($key) . '&subject=' . rawurlencode($subjectSlug) . '#curriculum-lesson-' . $contentItem['content_index'])) ?>">
                 <span class="chapter-resource-file"><?= icon('target', 17) ?></span>
                 <span class="chapter-resource-copy"><b><?= e($contentItem['title']) ?></b><small>Original NEET-style DPP · draft for academic review</small></span>
                 <span class="chapter-resource-open">Start practice <?= icon('arrow', 14) ?></span>
