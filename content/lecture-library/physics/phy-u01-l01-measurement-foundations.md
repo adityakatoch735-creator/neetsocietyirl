@@ -1,6 +1,7 @@
 # Physics and Measurement — Lesson 1: Measurement foundations
 
 **Content key:** phy-u01-l01-measurement-foundations  
+**Chapter key:** phy-u01-measurements
 **Syllabus baseline:** NEET UG 2026 official syllabus, provisional for NEET UG 2027  
 **Official unit:** Physics Unit 1 — Physics and Measurement  
 **Content type:** Original written lesson  
