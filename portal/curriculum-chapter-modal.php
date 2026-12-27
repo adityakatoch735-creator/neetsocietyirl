@@ -120,6 +120,11 @@ $chemistryChapterMap = [
 $chemistryExternalResources = [];
 if ($subjectSlug === 'chemistry') {
     $chapterResource = $chemistryChapterMap[$key] ?? null;
+    $chemistryClass = (int) ($chapterResource['class'] ?? 11);
+    $chemistryPlaylist = $chemistryClass === 12
+        ? 'https://www.youtube.com/playlist?list=PLVLoWQFkZbhV5bQjRcjQxDh_ekf6xB3'
+        : 'https://www.youtube.com/playlist?list=PLJz-qWiTZc9aG4kDkbXDg23SKPC7zGBpx';
+    $lectureResources = ['playlist' => $chemistryPlaylist];
     if (($chapterResource['special'] ?? '') === 'practical') {
         $chemistryExternalResources = [
             'study_material' => [
@@ -127,9 +132,7 @@ if ($subjectSlug === 'chemistry') {
                 ['title' => 'Official NEET practical chemistry syllabus', 'description' => 'NTA · prescribed experiments, functional-group tests and salt-analysis scope', 'url' => 'https://nta.gov.in/cms/uploads/neet_Information_Bulletin_2026_6aee60b758.pdf#page=76'],
                 ['title' => 'Practical Chemistry topic notes', 'description' => 'ClearIITMedical · practical chemistry notes, part 1', 'url' => 'https://www.cleariitmedical.com/2019/04/chemistry-notes-principles-related-to-practical-chemistry-part-1.html'],
             ],
-            'lectures' => [
-                ['title' => 'Complete Practical Chemistry — NEET/JEE one-shot', 'description' => 'Govind NEET · video lesson covering practical chemistry and salt analysis', 'url' => 'https://www.youtube.com/watch?v=XsnM8pPmpKQ'],
-            ],
+            'lectures' => [],
             'practice' => [
                 ['title' => 'Practical Chemistry topic-wise practice', 'description' => 'NEETIndia · free practice sets for functional-group tests, preparations, titrations and salt analysis', 'url' => 'https://neetindia.org/chemistry/principles-related-to-practical-chemistry/'],
                 ['title' => 'Official NTA previous papers and answer keys', 'description' => 'NTA Downloads · select NEET (UG), year and paper', 'url' => 'https://nta.ac.in/Downloads'],
@@ -156,9 +159,7 @@ if ($subjectSlug === 'chemistry') {
                 ['title' => $chapter['name'] . ' — chapter notes', 'description' => 'PrepWiser · direct chapter page; free to read online', 'url' => $chapterPage],
                 ['title' => $chapter['name'] . ' — official NCERT textbook', 'description' => 'NCERT Class ' . $classNumber . ' Chemistry · official textbook chapter list', 'url' => $ncertPage],
             ],
-            'lectures' => [
-                ['title' => 'NEET Chemistry Class ' . $classNumber . ' — chapter lessons', 'description' => 'Magnet Brains · open the course and select this chapter; lesson and DPP availability varies by chapter', 'url' => $courseUrl],
-            ],
+            'lectures' => [],
             'practice' => [
                 ['title' => $chapter['name'] . ' — NEET PYQs with answers', 'description' => 'PrepWiser · direct chapter-wise past-paper questions and answer key', 'url' => $pyqPage],
                 ['title' => 'Chapter DPPs and solutions', 'description' => 'Magnet Brains · course index; use the matching chapter lesson where a DPP is provided', 'url' => $courseUrl],
@@ -169,9 +170,7 @@ if ($subjectSlug === 'chemistry') {
                 ['title' => $chapter['name'] . ' — quick revision notes', 'description' => 'PrepWiser · chapter concepts and common mistakes', 'url' => $chapterPage],
             ],
         ];
-        if (!empty($chapterResource['both_classes'])) {
-            $chemistryExternalResources['lectures'][] = ['title' => 'NEET Chemistry Class 11 — chapter lessons', 'description' => 'Magnet Brains · use for the Class 11 portion of this unit', 'url' => 'https://www.magnetbrains.com/course/neet-chemistry-class-11-full-course/'];
-        }
+
     }
 }
 $resourceGroups = [];
@@ -229,9 +228,9 @@ $sections = [
           <div class="chapter-resource-list">
             <?php foreach ($externalItems as $externalItem): ?>
               <a class="chapter-resource-item" href="<?= e($externalItem['url']) ?>" target="_blank" rel="noopener noreferrer">
-                <span class="chapter-resource-file"><?= icon('external', 17) ?></span>
+                <span class="chapter-resource-file"><?= icon(in_array($sectionKey, ['study_material', 'revision'], true) ? 'doc' : 'external', 17) ?></span>
                 <span class="chapter-resource-copy"><b><?= e($externalItem['title']) ?></b><small><?= e($externalItem['description']) ?></small></span>
-                <span class="chapter-resource-open">Open resource <?= icon('arrow', 14) ?></span>
+                <span class="chapter-resource-open"><?= in_array($sectionKey, ['study_material', 'revision'], true) ? 'View notes / PDF' : 'Open resource' ?> <?= icon('arrow', 14) ?></span>
               </a>
             <?php endforeach; ?>
           </div>
