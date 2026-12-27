@@ -34,7 +34,12 @@ $manifest = is_string($manifestRaw) ? json_decode($manifestRaw, true) : null;
 $chapter = null;
 foreach (($manifest['official_units'] ?? []) as $unit) {
     foreach (($unit['app_chapters'] ?? []) as $candidate) {
-        if (($candidate['key'] ?? '') === $key && in_array($subjectSlug, $candidate['app_subjects'] ?? [], true)) {
+        // A chapter may inherit its subject from the parent official unit.
+        $candidateSubjects = array_unique(array_merge(
+            is_array($candidate['app_subjects'] ?? null) ? $candidate['app_subjects'] : [],
+            is_array($unit['app_subjects'] ?? null) ? $unit['app_subjects'] : []
+        ));
+        if (($candidate['key'] ?? '') === $key && in_array($subjectSlug, $candidateSubjects, true)) {
             $chapter = $candidate; break 2;
         }
     }
