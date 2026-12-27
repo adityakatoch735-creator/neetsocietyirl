@@ -50,6 +50,22 @@ if ($subjectSlug === 'physics') {
     }
 }
 
+// Load original chapter lessons and DPPs from the subject content library.
+$chapterContentFiles = [];
+$contentDir = dirname(__DIR__) . '/content/lecture-library/' . ($subjectSlug === 'botany' || $subjectSlug === 'zoology' ? 'biology' : $subjectSlug);
+foreach ((glob($contentDir . '/*.md') ?: []) as $contentFile) {
+    $contentBody = file_get_contents($contentFile);
+    if (!is_string($contentBody) || !preg_match('/^\\*\\*Chapter key:\\*\\*\\s*' . preg_quote($key, '/') . '\\s*$/m', $contentBody)) continue;
+    preg_match('/^#\\s+(.+)$/m', $contentBody, $contentTitle);
+    preg_match('/^\\*\\*Content key:\\*\\*\\s*(.+)$/m', $contentBody, $contentKey);
+    preg_match('/^\\*\\*Content type:\\*\\*\\s*(.+)$/m', $contentBody, $contentType);
+    $chapterContentFiles[] = [
+        'title' => trim($contentTitle[1] ?? basename($contentFile, '.md')),
+        'content_key' => trim($contentKey[1] ?? ''),
+        'content_type' => strtolower(trim($contentType[1] ?? 'lesson')),
+    ];
+}
+usort($chapterContentFiles, static fn($a, $b) => strcmp($a['content_key'], $b['content_key']));
 $chapterResourceRows = [];
 try {
     $chapterResourceRows = q_all(
@@ -69,6 +85,8 @@ $resourceLabels = [
     'practice' => 'Practice',
     'revision' => 'Revision',
 ];
+$contentLessons = array_values(array_filter($chapterContentFiles, static fn($item) => str_contains($item['content_type'], 'lesson') || str_contains($item['content_type'], 'notes')));
+$contentDpps = array_values(array_filter($chapterContentFiles, static fn($item) => str_contains($item['content_type'], 'dpp')));
 $resourceGroups = [];
 foreach ($chapterResourceRows as $resourceRow) {
     $resourceGroups[$resourceRow['category']][] = $resourceRow;
@@ -116,7 +134,29 @@ $sections = [
           <span class="chapter-section-count"><?= count($sectionResources) ?></span>
         </div>
         <div class="chapter-subsections">
-          <?php foreach ($section['items'] as $item): ?>
+          <?php if ($sectionIndex === 0 && $contentLessons): ?>
+          <div class="chapter-resource-list">
+            <?php foreach ($contentLessons as $contentIndex => $contentItem): ?>
+              <a class="chapter-resource-item" href="<?= e(url('portal/curriculum-chapter.php?key=' . rawurlencode($key) . '&subject=' . rawurlencode($subjectSlug) . '#curriculum-lesson-' . $contentIndex)) ?>">
+                <span class="chapter-resource-file"><?= icon('book', 17) ?></span>
+                <span class="chapter-resource-copy"><b><?= e($contentItem['title']) ?></b><small>NEET Society original lesson · editorial review pending</small></span>
+                <span class="chapter-resource-open">Read lesson <?= icon('arrow', 14) ?></span>
+              </a>
+            <?php endforeach; ?>
+          </div>
+        <?php endif; ?>
+        <?php if ($sectionIndex === 2 && $contentDpps): ?>
+          <div class="chapter-resource-list">
+            <?php foreach ($contentDpps as $dppIndex => $contentItem): ?>
+              <a class="chapter-resource-item" href="<?= e(url('portal/curriculum-chapter.php?key=' . rawurlencode($key) . '&subject=' . rawurlencode($subjectSlug) . '#curriculum-lesson-' . (count($contentLessons) + $dppIndex))) ?>">
+                <span class="chapter-resource-file"><?= icon('target', 17) ?></span>
+                <span class="chapter-resource-copy"><b><?= e($contentItem['title']) ?></b><small>Original NEET-style DPP · draft for academic review</small></span>
+                <span class="chapter-resource-open">Start practice <?= icon('arrow', 14) ?></span>
+              </a>
+            <?php endforeach; ?>
+          </div>
+        <?php endif; ?>
+        <?php foreach ($section['items'] as $item): ?>
             <?php
               $typeForItem = [
                 'Complete Notes' => 'complete_notes', 'Short Notes' => 'short_notes', 'NCERT Guide' => 'ncert_guide',
@@ -129,7 +169,7 @@ $sections = [
               foreach ($sectionResources as $sectionResource) {
                   if (($sectionResource['resource_type'] ?? '') === ($typeForItem[$item] ?? '')) $itemCount++;
               }
-              $itemAvailable = $itemCount > 0 || ($sectionIndex === 1 && (($item === 'Topic-wise Lectures' && (!empty($lectureResources['playlist']) || !empty($lectureResources['lecture_1']) || !empty($lectureResources['lecture_2']))) || ($item === 'Full Chapter Course' && !empty($lectureResources['playlist'])) || ($item === 'One-Shot Lecture' && (!empty($lectureResources['one_shot']) || !empty($lectureResources['one_shot_2'])))));
+              $itemAvailable = ($sectionIndex === 0 && !empty($contentLessons)) || ($sectionIndex === 2 && !empty($contentDpps)) || $itemCount > 0 || ($sectionIndex === 1 && (($item === 'Topic-wise Lectures' && (!empty($lectureResources['playlist']) || !empty($lectureResources['lecture_1']) || !empty($lectureResources['lecture_2']))) || ($item === 'Full Chapter Course' && !empty($lectureResources['playlist'])) || ($item === 'One-Shot Lecture' && (!empty($lectureResources['one_shot']) || !empty($lectureResources['one_shot_2'])))));
             ?>
             <div class="chapter-subsection"><span class="chapter-subsection-dot" aria-hidden="true"></span><span><?= e($item) ?></span><span class="chapter-subsection-empty"><?= $itemAvailable ? 'Available' . ($itemCount ? ' · ' . $itemCount : '') : 'Empty' ?></span></div>
           <?php endforeach; ?>
