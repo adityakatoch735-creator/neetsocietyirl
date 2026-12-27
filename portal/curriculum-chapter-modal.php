@@ -68,6 +68,8 @@ foreach ((glob($contentDir . '/*.md') ?: []) as $contentFile) {
 usort($chapterContentFiles, static fn($a, $b) => strcmp($a['content_key'], $b['content_key']));
 foreach ($chapterContentFiles as $contentIndex => &$contentItem) { $contentItem['content_index'] = $contentIndex; }
 unset($contentItem);
+foreach ($chapterContentFiles as $contentIndex => &$contentItem) { $contentItem['content_index'] = $contentIndex; }
+unset($contentItem);
 $chapterResourceRows = [];
 try {
     $chapterResourceRows = q_all(
