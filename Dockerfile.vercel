@@ -33,8 +33,8 @@ ENV APACHE_DOCUMENT_ROOT=/var/www/html \
 # because PHP itself was configured --with-openssl and links -lssl -lcrypto already (mysqlnd
 # reports core + extended SSL support), which is what TiDB Cloud's mandatory TLS relies on.
 RUN docker-php-ext-install -j"$(nproc)" pdo_mysql opcache \
- && php -r 'if (!extension_loaded("pdo_mysql")) { fwrite(STDERR, "BUILD FAIL: pdo_mysql not loaded\n"); exit(1); }' \
- && php -r 'if (!in_array("mysql", PDO::getAvailableDrivers(), true)) { fwrite(STDERR, "BUILD FAIL: PDO has no mysql driver\n"); exit(1); }' \
+ && php -r 'if (!extension_loaded("pdo_mysql")) { fwrite(STDERR, "BUILD FAIL: pdo_mysql not loaded\\n"); exit(1); }' \
+ && php -r 'if (!in_array("mysql", PDO::getAvailableDrivers(), true)) { fwrite(STDERR, "BUILD FAIL: PDO has no mysql driver\\n"); exit(1); }' \
  && a2enmod rewrite headers \
  && { \
       echo 'ServerName localhost'; \
@@ -44,19 +44,19 @@ RUN docker-php-ext-install -j"$(nproc)" pdo_mysql opcache \
       echo '  AllowOverride All'; \
       echo '  Require all granted'; \
       echo '</Directory>'; \
-      echo '<FilesMatch "\.(sqlite|sqlite-wal|sqlite-shm|lock|sql|log|md|json)$">'; \
+      echo '<FilesMatch "\\.(sqlite|sqlite-wal|sqlite-shm|lock|sql|log|md|json)$">'; \
       echo '  Require all denied'; \
       echo '</FilesMatch>'; \
-      echo '<FilesMatch "^\.">'; \
+      echo '<FilesMatch "^\\.">'; \
       echo '  Require all denied'; \
       echo '</FilesMatch>'; \
       echo '<FilesMatch "^(Dockerfile|docker-compose)[^/]*$">'; \
       echo '  Require all denied'; \
       echo '</FilesMatch>'; \
-      echo 'RedirectMatch 404 ^/(storage|config|includes|partials|node_modules|tools|shots|\.git)(/|$)'; \
+      echo 'RedirectMatch 404 ^/(storage|config|includes|partials|node_modules|tools|shots|\\.git)(/|$)'; \
     } > /etc/apache2/conf-available/neet.conf \
  && a2enconf neet \
- && printf '%s\n' \
+ && printf '%s\\n' \
       'expose_php = Off' \
       'display_errors = Off' \
       'log_errors = On' \
@@ -81,7 +81,7 @@ COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 RUN mkdir -p /opt/neet-deps \
  && cd /opt/neet-deps \
  && composer init --no-interaction --name=neet-society/runtime \
- && composer require aws/aws-sdk-php --no-interaction --no-dev --prefer-dist --optimize-autoloader
+ && composer require aws/aws-sdk-php --no-interaction --prefer-dist --optimize-autoloader
 
 # .dockerignore keeps the local config, the sqlite database, screenshots and dev tooling
 # out of the image — that is what leaked the last time this was uploaded to Vercel.
