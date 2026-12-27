@@ -101,6 +101,29 @@ CREATE TABLE IF NOT EXISTS `notes` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 CREATE INDEX `ix_notes_chapter_id` ON `notes` (`chapter_id`);
 
+-- chapter_resources
+CREATE TABLE IF NOT EXISTS `chapter_resources` (
+  `id` INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  `chapter_key` VARCHAR(100),
+  `subject_slug` VARCHAR(20),
+  `category` VARCHAR(30),
+  `resource_type` VARCHAR(60),
+  `title` VARCHAR(180),
+  `description` TEXT,
+  `resource_url` TEXT,
+  `resource_kind` VARCHAR(16),
+  `sort_order` INT DEFAULT 0,
+  `is_active` INT DEFAULT 0,
+  `created_by` INT DEFAULT 0,
+  `created_at` TEXT,
+  `updated_at` TEXT
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE INDEX `ix_chres_chapter_key` ON `chapter_resources` (`chapter_key`);
+CREATE INDEX `ix_chres_subject_slug` ON `chapter_resources` (`subject_slug`);
+CREATE INDEX `ix_chres_is_active` ON `chapter_resources` (`is_active`);
+CREATE INDEX `ix_chres_category` ON `chapter_resources` (`category`);
+CREATE INDEX `ix_chres_created_by` ON `chapter_resources` (`created_by`);
+
 -- questions
 CREATE TABLE IF NOT EXISTS `questions` (
   `id` INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
