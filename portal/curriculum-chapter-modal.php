@@ -125,13 +125,9 @@ if ($subjectSlug === 'chemistry') {
         ? 'https://www.youtube.com/playlist?list=PLVLoWQFkZbhV5bQjRcjQxDh_ekf6xB3'
         : 'https://www.youtube.com/playlist?list=PLJz-qWiTZc9aG4kDkbXDg23SKPC7zGBpx';
     $lectureResources = ['playlist' => $chemistryPlaylist];
-    $chemistryNotesIndex = 'https://www.esaral.com/neet/neet-Chemistry-notes/';
     $chemistryChapterUrl = !empty($chapterResource['slug'])
         ? 'https://neetnoteshub.site/chemistry/' . rawurlencode((string) $chapterResource['slug']) . '/'
         : 'https://neetnoteshub.site/chemistry/';
-    $ncertPage = $chemistryClass === 12
-        ? 'https://ncert.nic.in/textbook.php?lech1=0-8'
-        : 'https://ncert.nic.in/textbook.php?kech1=0-8';
 
     if (($chapterResource['special'] ?? '') === 'practical') {
         $chemistryExternalResources = [
@@ -140,7 +136,7 @@ if ($subjectSlug === 'chemistry') {
                 ['title' => 'Practical Chemistry — official syllabus PDF', 'description' => 'NTA · official scope for practical chemistry', 'url' => 'https://nta.gov.in/cms/uploads/neet_Information_Bulletin_2026_6aee60b758.pdf#page=76'],
             ],
             'practice' => [
-                ['title' => 'NEET Chemistry PYQs and practice', 'description' => 'Open the Chemistry practice bank directly', 'url' => 'https://neetnoteshub.site/chemistry/'],
+                ['title' => 'NEET Chemistry PYQs and practice', 'description' => 'Open the Chemistry practice bank directly', 'url' => 'https://neetnoteshub.site/pyq/'],
             ],
             'revision' => [
                 ['title' => 'Practical Chemistry — syllabus checklist', 'description' => 'Official NEET information bulletin · practical chemistry section', 'url' => 'https://nta.gov.in/cms/uploads/neet_Information_Bulletin_2026_6aee60b758.pdf#page=76'],
@@ -149,7 +145,6 @@ if ($subjectSlug === 'chemistry') {
         ];
     } else {
         $chapterName = (string) ($chapter['name'] ?? 'Chemistry chapter');
-        $classAnchor = $chemistryClass === 12 ? '#neet-chemistry-notes-class-12-chapterwise-pdf' : '#neet-chemistry-notes-class-11-chapterwise-pdf';
         $chemistryExternalResources = [
             'study_material' => [
                 ['title' => $chapterName . ' — chapter notes', 'description' => 'NEET Notes Hub · opens this chapter directly with NCERT-mapped notes; no login or signup', 'url' => $chemistryChapterUrl],
