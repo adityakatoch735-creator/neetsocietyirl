@@ -455,3 +455,17 @@ table.tbl tr:hover td{background:#fffdf6}
 .site-video-player-caption{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 2px 0;font-size:13px;font-weight:700;color:var(--ink)}
 .site-video-close{padding:7px 12px;border-radius:999px;background:#f5e9e6;color:var(--wine);font-size:12px;font-weight:800}
 @media(max-width:520px){.site-video-player{padding:8px}.site-video-player-caption{font-size:12px}}
+
+
+/* ---------- chapter resource manager ---------- */
+.chapter-resource-list{display:grid;gap:8px;margin:12px 0 4px}
+.chapter-resource-item{display:flex;align-items:center;gap:11px;min-width:0;padding:12px 13px;border:1px solid rgba(123,34,51,.12);border-radius:14px;background:rgba(255,255,255,.82);color:var(--ink);text-decoration:none;transition:border-color .18s ease,transform .18s ease,box-shadow .18s ease}
+.chapter-resource-item:hover{border-color:rgba(123,34,51,.34);transform:translateY(-1px);box-shadow:0 8px 20px rgba(42,18,22,.07)}
+.chapter-resource-file{width:34px;height:34px;display:grid;place-items:center;flex:none;border-radius:11px;background:#f5e9e6;color:var(--wine)}
+.chapter-resource-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
+.chapter-resource-copy b{font-size:13px;overflow-wrap:anywhere}
+.chapter-resource-copy small{font-size:11px;line-height:1.45;color:var(--muted);overflow-wrap:anywhere}
+.chapter-resource-open{display:flex;align-items:center;gap:4px;flex:none;color:var(--wine);font-size:11px;font-weight:800}
+.chapter-library-intro{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.chapter-library-intro>p{margin:0;flex:1;min-width:180px}
+@media(max-width:520px){.chapter-resource-item{padding:10px}.chapter-resource-open{font-size:0;gap:0}.chapter-resource-open svg{width:16px;height:16px}.chapter-resource-copy small{font-size:10.5px}}
