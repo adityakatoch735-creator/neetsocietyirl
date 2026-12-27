@@ -50,6 +50,38 @@ if ($subjectSlug === 'physics') {
     }
 }
 
+$chapterResourceRows = [];
+try {
+    $chapterResourceRows = q_all(
+        'SELECT id, category, resource_type, title, description, resource_url, resource_kind
+         FROM chapter_resources
+         WHERE chapter_key = ? AND subject_slug = ? AND is_active = 1
+         ORDER BY category, sort_order, id',
+        [$key, $subjectSlug]
+    );
+} catch (Throwable $e) {
+    // The additive migration has not been applied yet; keep the chapter sheet usable.
+    error_log('Chapter resource table is not ready: ' . $e->getMessage());
+}
+$resourceLabels = [
+    'study_material' => 'Study Material',
+    'lectures' => 'Lectures',
+    'practice' => 'Practice',
+    'revision' => 'Revision',
+];
+$resourceGroups = [];
+foreach ($chapterResourceRows as $resourceRow) {
+    $resourceGroups[$resourceRow['category']][] = $resourceRow;
+}
+$resourceTypeLabels = [
+    'complete_notes' => 'Complete Notes', 'short_notes' => 'Short Notes',
+    'ncert_guide' => 'NCERT Guide', 'diagrams' => 'Diagrams', 'formula_sheet' => 'Formula Sheet',
+    'topic_lecture' => 'Topic-wise Lectures', 'one_shot' => 'One-Shot', 'full_course' => 'Full Chapter Course',
+    'dpp' => 'DPP', 'neet_mcqs' => 'NEET MCQs', 'chapter_test' => 'Chapter Tests',
+    'quick_revision' => 'Quick Revision', 'flashcards' => 'Flashcards',
+    'important_questions' => 'Important Questions', 'mistake_book' => 'Mistake Book',
+];
+
 $sections = [
     ['title' => 'Study Material', 'icon' => 'book', 'items' => ['Complete Notes', 'Short Notes', 'NCERT Guide', 'Diagrams', 'Formula Sheet']],
     ['title' => 'Lectures', 'icon' => 'play', 'items' => ['Topic-wise Lectures', 'One-Shot Lecture', 'Full Chapter Course', 'PYQ Discussion']],
@@ -69,7 +101,7 @@ $sections = [
   <div class="sheet-body">
     <div class="chapter-library-intro">
       <span class="pill pill-grey">Chapter learning library</span>
-      <p class="tiny muted">Choose a section. Resources will appear here when added and reviewed.</p>
+      <p class="tiny muted">Choose a section to explore its study resources. New materials are published by the NEET Society admin.</p>
     </div>
     <?php foreach ($sections as $sectionIndex => $section): ?>
       <section class="chapter-section" aria-labelledby="curriculum-section-<?= $sectionIndex ?>">
@@ -87,6 +119,17 @@ $sections = [
             <div class="chapter-subsection"><span class="chapter-subsection-dot" aria-hidden="true"></span><span><?= e($item) ?></span><span class="chapter-subsection-empty"><?= $itemAvailable ? 'Available' : 'Empty' ?></span></div>
           <?php endforeach; ?>
         </div>
+        <?php if (!empty($resourceGroups[$sectionIndex === 0 ? 'study_material' : ($sectionIndex === 1 ? 'lectures' : ($sectionIndex === 2 ? 'practice' : 'revision'))])): ?>
+          <div class="chapter-resource-list">
+            <?php foreach ($resourceGroups[$sectionIndex === 0 ? 'study_material' : ($sectionIndex === 1 ? 'lectures' : ($sectionIndex === 2 ? 'practice' : 'revision'))] as $resource): ?>
+              <a class="chapter-resource-item" href="<?= e($resource['resource_url']) ?>" target="_blank" rel="noopener noreferrer">
+                <span class="chapter-resource-file"><?= icon($resource['resource_kind'] === 'file' ? 'doc' : 'external', 17) ?></span>
+                <span class="chapter-resource-copy"><b><?= e($resource['title']) ?></b><small><?= e($resourceTypeLabels[$resource['resource_type']] ?? 'Learning resource') ?><?= !empty($resource['description']) ? ' · ' . e($resource['description']) : '' ?></small></span>
+                <span class="chapter-resource-open"><?= $resource['resource_kind'] === 'file' ? 'Open file' : 'Open link' ?> <?= icon('arrow', 14) ?></span>
+              </a>
+            <?php endforeach; ?>
+          </div>
+        <?php endif; ?>
         <?php if ($sectionIndex === 1 && $lectureResources): ?>
           <div class="chapter-video-links">
             <div class="eyebrow">NEET Society player · Physics</div>
