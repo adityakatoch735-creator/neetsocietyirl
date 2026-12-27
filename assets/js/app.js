@@ -3,7 +3,35 @@
   'use strict';
   const $ = (s, r) => (r || document).querySelector(s);
   const CSRF = window.CSRF || '';
-  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const $ = (s, r) => Array.from((r || document).querySelectorAll(s));
+
+  /* ---------- branded page transitions; preserve the existing site styling ---------- */
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reducedMotion) {
+    document.body.classList.add('ns-transition-ready');
+    const curtain = document.createElement('div');
+    curtain.className = 'ns-transition-curtain';
+    curtain.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(curtain);
+    curtain.addEventListener('animationend', () => curtain.remove(), { once: true });
+
+    let navigating = false;
+    document.addEventListener('click', function (event) {
+      const link = event.target.closest('a[href]');
+      if (!link || navigating || event.defaultPrevented || event.button !== 0 ||
+          event.metaKey || event.ctrlKey || event.shiftKey || event.altKey ||
+          link.target || link.hasAttribute('download')) return;
+      let destination;
+      try { destination = new URL(link.href, location.href); } catch (_) { return; }
+      if (destination.origin !== location.origin ||
+          (destination.pathname === location.pathname && destination.search === location.search) ||
+          !/^https?:$/.test(destination.protocol)) return;
+      event.preventDefault();
+      navigating = true;
+      document.body.classList.add('ns-transition-leaving');
+      window.setTimeout(() => { location.href = destination.href; }, 170);
+    }, true);
+  }
 
   /* ---------- side drawer ---------- */
   const drawer = $('#drawer');
