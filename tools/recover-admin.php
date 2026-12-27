@@ -27,18 +27,31 @@ try {
     fwrite(STDERR, "Could not verify recovery lock in the database. No changes made.\n");
     exit(1);
 }
-fwrite(STDOUT, 'Recovery secret: ');
-$provided = trim((string) fgets(STDIN));
-if (!is_string($provided) || !hash_equals($expected, $provided)) {
-    fwrite(STDERR, "Authorization failed.\n");
+// GitHub Actions supplies these values as encrypted secrets. Never prompt or echo
+// credentials in non-interactive mode. Local CLI use retains the interactive prompts.
+if (getenv('CI') === 'true') {
+    $provided = (string) (getenv('NEET_ADMIN_RECOVERY_CONFIRM') ?: '');
+    $name = trim((string) (getenv('NEET_ADMIN_RECOVERY_NAME') ?: ''));
+    $email = strtolower(trim((string) (getenv('NEET_ADMIN_RECOVERY_EMAIL') ?: '')));
+    $password = (string) (getenv('NEET_ADMIN_RECOVERY_PASSWORD') ?: '');
+} else {
+    fwrite(STDOUT, 'Recovery secret: ');
+    $provided = trim((string) fgets(STDIN));
+    fwrite(STDOUT, 'Administrator display name: ');
+    $name = trim((string) fgets(STDIN));
+    fwrite(STDOUT, 'Administrator email: ');
+    $email = strtolower(trim((string) fgets(STDIN)));
+    fwrite(STDOUT, 'New password (12+ characters): ');
+    $password = rtrim((string) fgets(STDIN), "\\r\\n");
+}
+if (!hash_equals($expected, $provided)) {
+    fwrite(STDERR, "Authorization failed.\\n");
     exit(1);
 }
-fwrite(STDOUT, 'Administrator display name: ');
-$name = trim((string) fgets(STDIN));
-fwrite(STDOUT, 'Administrator email: ');
-$email = strtolower(trim((string) fgets(STDIN)));
-fwrite(STDOUT, 'New password (12+ characters): ');
-$password = rtrim((string) fgets(STDIN), "\r\n");
+if ($name === '' || $email === '' || $password === '') {
+    fwrite(STDERR, "Required recovery values are missing. No changes made.\\n");
+    exit(1);
+}
 if (mb_strlen($name) < 2 || !valid_email($email) || strlen($password) < 12) {
     fwrite(STDERR, "Invalid name/email or password shorter than 12 characters. No changes made.\n");
     exit(1);
