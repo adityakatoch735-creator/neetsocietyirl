@@ -22,7 +22,7 @@ $groups = [
     ]],
 ];
 
-$key = trim((string) ($_GET['key'] ?? $_POST['chapter_key'] ?? ''));
+$key = trim((string) ($_GET['chapter_key'] ?? $_POST['chapter_key'] ?? $_GET['key'] ?? ''));
 $subjectSlug = trim((string) ($_GET['subject'] ?? $_POST['subject_slug'] ?? ''));
 if (!preg_match('/^[a-z0-9-]{3,100}$/', $key)
     || !in_array($subjectSlug, ['physics', 'chemistry', 'botany', 'zoology'], true)) {
