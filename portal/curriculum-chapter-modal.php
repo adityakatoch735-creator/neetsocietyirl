@@ -118,7 +118,15 @@ $chemistryChapterMap = [
     'che-u20-salt-analysis-experiments' => ['special' => 'practical'],
 ];
 
-// Chemistry's non-YouTube default links have been cleared. Keep the chapter-mapped YouTube playlist above.
+// Keep Chemistry's chapter-mapped YouTube playlists; all non-YouTube built-in links are cleared.
+if ($subjectSlug === 'chemistry') {
+    $chapterResource = $chemistryChapterMap[$key] ?? null;
+    $chemistryClass = (int) ($chapterResource['class'] ?? 11);
+    $chemistryPlaylist = $chemistryClass === 12
+        ? 'https://www.youtube.com/playlist?list=PLVLoWQFkZbhV5bQjRcjQxDh_ekf6xB3'
+        : 'https://www.youtube.com/playlist?list=PLJz-qWiTZc9aG4kDkbXDg23SKPC7zGBpx';
+    $lectureResources = ['playlist' => $chemistryPlaylist];
+}
 $resourceGroups = [];
 foreach ($chapterResourceRows as $resourceRow) {
     // Keep existing YouTube lecture links only. Old PDFs and non-YouTube links are hidden from students.
