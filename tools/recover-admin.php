@@ -23,14 +23,18 @@ if (is_file($lockFile)) {
     fwrite(STDERR, "Recovery has already been used on this database.\n");
     exit(1);
 }
-$provided = readline('Recovery secret: ');
+fwrite(STDOUT, 'Recovery secret: ');
+$provided = trim((string) fgets(STDIN));
 if (!is_string($provided) || !hash_equals($expected, $provided)) {
     fwrite(STDERR, "Authorization failed.\n");
     exit(1);
 }
-$name = trim((string) readline('Administrator display name: '));
-$email = strtolower(trim((string) readline('Administrator email: ')));
-$password = (string) readline('New password (12+ characters): ');
+fwrite(STDOUT, 'Administrator display name: ');
+$name = trim((string) fgets(STDIN));
+fwrite(STDOUT, 'Administrator email: ');
+$email = strtolower(trim((string) fgets(STDIN)));
+fwrite(STDOUT, 'New password (12+ characters): ');
+$password = rtrim((string) fgets(STDIN), "\r\n");
 if (mb_strlen($name) < 2 || !valid_email($email) || strlen($password) < 12) {
     fwrite(STDERR, "Invalid name/email or password shorter than 12 characters. No changes made.\n");
     exit(1);
