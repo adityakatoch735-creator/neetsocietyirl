@@ -22,8 +22,8 @@ $groups = [
     ]],
 ];
 
-$key = trim((string) ($_GET['chapter_key'] ?? $_POST['chapter_key'] ?? $_GET['key'] ?? ''));
-$subjectSlug = trim((string) ($_GET['subject'] ?? $_POST['subject_slug'] ?? ''));
+$key = trim((string) ($_GET['resource_chapter_key'] ?? $_POST['resource_chapter_key'] ?? $_GET['chapter_key'] ?? $_POST['chapter_key'] ?? ''));
+$subjectSlug = trim((string) ($_GET['resource_subject'] ?? $_POST['resource_subject'] ?? $_GET['subject'] ?? $_POST['subject_slug'] ?? ''));
 if (!preg_match('/^[a-z0-9-]{3,100}$/', $key)
     || !in_array($subjectSlug, ['physics', 'chemistry', 'botany', 'zoology'], true)) {
     http_response_code(400); exit('A valid chapter and subject are required.');
@@ -65,7 +65,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             db_update('chapter_resources', $id, ['is_active' => 0, 'updated_at' => now()]);
             flash('ok', 'Resource removed from the student chapter view.');
         }
-        redirect('portal/admin/resources.php?key=' . rawurlencode($key) . '&subject=' . rawurlencode($subjectSlug));
+        redirect('portal/admin/resources.php?resource_chapter_key=' . rawurlencode($key) . '&resource_subject=' . rawurlencode($subjectSlug));
     }
     $category = (string) ($_POST['category'] ?? '');
     $type = (string) ($_POST['resource_type'] ?? '');
