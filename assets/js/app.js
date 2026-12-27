@@ -83,7 +83,7 @@
     );
 
     /* embedded lesson player: keep the student inside NEET Society */
-    $('[data-play-video]', sheetHost).forEach((button) => {
+    $$('[data-play-video]', sheetHost).forEach((button) => {
       button.addEventListener('click', function () {
         const raw = this.dataset.videoUrl || '';
         let parsed;
@@ -104,7 +104,7 @@
         frame.src = embed + (embed.includes('?') ? '&' : '?') + 'autoplay=1&rel=0&modestbranding=1';
         if (title) title.textContent = this.querySelector('b')?.textContent || 'Physics lecture';
         player.hidden = false;
-        $('[data-play-video]', sheetHost).forEach((item) => item.classList.toggle('active', item === this));
+        $$('[data-play-video]', sheetHost).forEach((item) => item.classList.toggle('active', item === this));
         player.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       });
     });
@@ -114,7 +114,7 @@
       const player = $('[data-site-player]', sheetHost);
       if (frame) frame.src = '';
       if (player) player.hidden = true;
-      $('[data-play-video]', sheetHost).forEach((item) => item.classList.remove('active'));
+      $$('[data-play-video]', sheetHost).forEach((item) => item.classList.remove('active'));
     });
 
     /* mark as done */
