@@ -281,6 +281,25 @@ function schema_tables(): array
             ],
             'indexes' => [['chapter_id']],
         ],
+        'chapter_resources' => [
+            'columns' => [
+                'id'           => ['int'],
+                'chapter_key'  => ['str', 100],
+                'subject_slug' => ['str', 20],
+                'category'     => ['str', 30],
+                'resource_type'=> ['str', 60],
+                'title'        => ['str', 180],
+                'description'  => ['text'],
+                'resource_url' => ['text'],
+                'resource_kind'=> ['str', 16],
+                'sort_order'   => ['int'],
+                'is_active'    => ['int'],
+                'created_by'   => ['int'],
+                'created_at'   => ['text'],
+                'updated_at'   => ['text'],
+            ],
+            'indexes' => [['chapter_key', 'subject_slug', 'is_active', 'sort_order'], ['category'], ['created_by']],
+        ],
         'questions' => [
             'columns' => [
                 'id'             => ['int'],
