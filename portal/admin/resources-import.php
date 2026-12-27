@@ -84,7 +84,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
             } catch (Throwable $e) {
                 error_log('Repository PDF import failed for ' . $relative . ': ' . $e->getMessage());
-                $errors[] = 'Upload failed for ' . $title . '. Check B2 configuration and Render logs.';
+                $detail = preg_replace('/[\\r\\n\\t]+/', ' ', $e->getMessage());
+                $errors[] = 'Upload failed for ' . $title . ' — ' . substr((string) $detail, 0, 400);
             }
         }
         $offset += count($batch);
