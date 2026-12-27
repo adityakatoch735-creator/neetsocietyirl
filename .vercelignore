@@ -1,0 +1,22 @@
+# Files Vercel should not even receive for a container build.
+node_modules
+shots
+storage/portal.sqlite
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+tools/php
+tools/*.mjs
+tools/php-*.tar.gz
+uploads
+page.html
+yt.html
+
+# never let a filled-in config or a local database reach Vercel
+config/config.php
+.env
+storage/
+assets/uploads/
+.git
+*.md
+!README.md

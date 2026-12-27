@@ -1,0 +1,3 @@
+# Copy to tools/creds.local.sh (git-ignored, never shipped) for the local dev portal only.
+ADMIN_EMAIL=admin@neetsociety.in
+ADMIN_PASS=the-password-you-chose-at-install
