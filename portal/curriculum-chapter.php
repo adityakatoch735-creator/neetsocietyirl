@@ -142,6 +142,16 @@ foreach ($lessonDirs as $dir) {
 }
 usort($lessonFiles, static fn($a, $b) => strcmp($a['content_key'], $b['content_key']));
 
+$resourceAnchors = ['short_notes' => null, 'pyqs' => null];
+foreach ($lessonFiles as $lessonIndex => $lesson) {
+    if ($resourceAnchors['short_notes'] === null && preg_match('/^##\s+Short notes\s*$/mi', $lesson['body'])) {
+        $resourceAnchors['short_notes'] = $lessonIndex;
+    }
+    if ($resourceAnchors['pyqs'] === null && preg_match('/^##\s+PYQ practice\b/im', $lesson['body'])) {
+        $resourceAnchors['pyqs'] = $lessonIndex;
+    }
+}
+
 $PAGE_TITLE = ($chapter['name'] ?? 'Chapter') . ' · ' . $subject['name'];
 require __DIR__ . '/../partials/head.php';
 require __DIR__ . '/../partials/header.php';
@@ -160,34 +170,39 @@ require __DIR__ . '/../partials/header.php';
     <section class="mt-l" aria-labelledby="chapter-library-title">
       <div class="chapter-library-intro">
         <div><div class="eyebrow">Chapter learning library</div><h2 id="chapter-library-title">Everything for this chapter</h2></div>
-        <p class="muted tiny">The sections are ready. Materials will appear here when added and reviewed.</p>
+        <p class="muted tiny">Available study resources are linked here. Draft lessons remain clearly marked for review.</p>
       </div>
       <?php
-      $chapterLibrary = [
-        ['title' => 'Study Material', 'icon' => 'book', 'description' => 'Read, understand and save your chapter resources.', 'items' => ['Complete Notes', 'Short Notes', 'NCERT Guide', 'Diagrams', 'Formula Sheet']],
-        ['title' => 'Lectures', 'icon' => 'play', 'description' => 'Learn the chapter topic by topic.', 'items' => ['Topic-wise Lectures', 'One-Shot Lecture', 'Full Chapter Course', 'PYQ Discussion']],
-        ['title' => 'Practice', 'icon' => 'target', 'description' => 'Build accuracy and test your understanding.', 'items' => ['Daily Practice Problems (DPP)', 'NEET-level MCQs', 'Previous Year Questions (PYQs)', 'Chapter Test']],
-        ['title' => 'Revision', 'icon' => 'layers', 'description' => 'Revise efficiently and revisit weak areas.', 'items' => ['Quick Revision', 'Flashcards', 'Important Questions', 'Mistake Book']],
+      $chapterResources = [
+          ['key' => 'short_notes', 'title' => 'Short Notes', 'icon' => 'book', 'description' => 'Concise concepts, formulas, units and revision traps.'],
+          ['key' => 'pyqs', 'title' => 'Previous Year Questions', 'icon' => 'target', 'description' => 'Year-tagged PYQ practice with worked solutions.'],
       ];
       ?>
-      <?php foreach ($chapterLibrary as $sectionIndex => $section): ?>
-        <section class="chapter-section" aria-labelledby="chapter-section-<?= $sectionIndex ?>">
-          <div class="chapter-section-head">
-            <div class="chapter-section-icon"><?= icon($section['icon'], 22) ?></div>
-            <div class="chapter-section-title">
-              <h3 id="chapter-section-<?= $sectionIndex ?>"><?= e($section['title']) ?></h3>
-              <span class="tiny muted"><?= e($section['description']) ?></span>
+      <div class="chapter-resource-grid">
+        <?php foreach ($chapterResources as $resource): $availableIndex = $resourceAnchors[$resource['key']]; ?>
+          <section class="chapter-section">
+            <div class="chapter-section-head">
+              <div class="chapter-section-icon"><?= icon($resource['icon'], 22) ?></div>
+              <div class="chapter-section-title">
+                <h3><?= e($resource['title']) ?></h3>
+                <span class="tiny muted"><?= e($resource['description']) ?></span>
+              </div>
+              <span class="chapter-section-count"><?= $availableIndex !== null ? 'Ready' : 'Soon' ?></span>
             </div>
-            <span class="chapter-section-count"><?= count($section['items']) ?></span>
-          </div>
-          <div class="chapter-subsections">
-            <?php foreach ($section['items'] as $item): ?>
-              <div class="chapter-subsection"><span class="chapter-subsection-dot"></span><span><?= e($item) ?></span><span class="chapter-subsection-empty">Empty</span></div>
-            <?php endforeach; ?>
-          </div>
-          <div class="chapter-empty-state">No resources added yet — this is an intentionally empty content slot.</div>
-        </section>
-      <?php endforeach; ?>
+            <div class="chapter-subsections">
+              <div class="chapter-subsection">
+                <span class="chapter-subsection-dot"></span>
+                <span><?= e($resource['title']) ?></span>
+                <?php if ($availableIndex !== null): ?>
+                  <a class="mini-link" href="#curriculum-lesson-<?= (int) $availableIndex ?>">Open resource →</a>
+                <?php else: ?>
+                  <span class="chapter-subsection-empty">Coming soon</span>
+                <?php endif; ?>
+              </div>
+            </div>
+          </section>
+        <?php endforeach; ?>
+      </div>
     </section>
     <section class="panel mt-m">
       <div class="panel-head"><h3>Topics in this chapter</h3><span class="pill pill-grey"><?= count($chapter['topics'] ?? []) ?> topics</span></div>
@@ -201,7 +216,7 @@ require __DIR__ . '/../partials/header.php';
         <p class="muted">Lessons for this chapter have not been published yet. The topic outline above is the syllabus map; it is not a claim that lesson content is complete.</p>
       <?php else: ?>
         <?php foreach ($lessonFiles as $index => $lesson): ?>
-          <details class="curriculum-lesson" <?= $index === 0 ? 'open' : '' ?>>
+          <details id="curriculum-lesson-<?= (int) $index ?>" class="curriculum-lesson" <?= $index === 0 ? 'open' : '' ?>>
             <summary><span><b><?= e($lesson['title']) ?></b><small><?= e($lesson['content_key']) ?></small></span><span class="pill pill-green">Draft lesson</span></summary>
             <article class="curriculum-lesson-body"><?= curriculum_markdown($lesson['body']) ?></article>
           </details>
