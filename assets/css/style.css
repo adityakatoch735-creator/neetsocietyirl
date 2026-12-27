@@ -404,3 +404,14 @@ table.tbl tr:hover td{background:#fffdf6}
 .preview-card b { color: var(--ink); }
 .preview-card .muted, .preview-card .tiny { color: var(--muted); }
 .preview-card .weight-tag { color: #6b5a3c; background: rgba(123, 34, 51, .08); }
+
+/* ---------------- blank chapter learning library ---------------- */
+.chapter-library-intro{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:4px 0 18px}.chapter-library-intro p{margin:0}
+.chapter-section{background:#fff;border:1px solid var(--line-2);border-radius:var(--r-l);padding:16px;margin:0 0 14px;box-shadow:var(--sh-1)}
+.chapter-section-head{display:flex;align-items:center;gap:12px;min-width:0}.chapter-section-icon{width:42px;height:42px;display:grid;place-items:center;flex:none;border-radius:14px;background:#fbf1f0;color:var(--wine)}
+.chapter-section-title{flex:1;min-width:0}.chapter-section-title h3{font-size:17px;line-height:1.2}.chapter-section-title .tiny{display:block;margin-top:4px}
+.chapter-section-count{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#f3f0ea;color:var(--muted);font-size:12px;font-weight:800}
+.chapter-subsections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}.chapter-subsection{display:flex;align-items:center;gap:8px;min-width:0;padding:10px 11px;border:1px solid var(--line);border-radius:12px;background:#fffdfa;font-size:13px;font-weight:600}
+.chapter-subsection-dot{width:7px;height:7px;flex:none;border-radius:50%;background:var(--tan-2)}.chapter-subsection-empty{margin-left:auto;color:var(--muted-2);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.chapter-empty-state{margin-top:10px;padding:10px 12px;border-radius:11px;background:#faf7f1;color:var(--muted);font-size:12px;text-align:center}
+@media(max-width:520px){.chapter-subsections{grid-template-columns:1fr}.chapter-section{padding:13px}.chapter-subsection{font-size:13px}}
