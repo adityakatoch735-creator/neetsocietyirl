@@ -39,6 +39,17 @@ if (!$subject) {
     exit('Subject not found.');
 }
 
+$lectureResources = [];
+if ($subjectSlug === 'physics') {
+    $resourcePath = dirname(__DIR__) . '/content/lectures/physics-youtube.json';
+    $resourceRaw = is_file($resourcePath) ? file_get_contents($resourcePath) : false;
+    $resourceData = is_string($resourceRaw) ? json_decode($resourceRaw, true) : null;
+    $unitNumber = (string) (int) ($unit['official_unit_number'] ?? 0);
+    if (is_array($resourceData) && isset($resourceData['units'][$unitNumber]) && is_array($resourceData['units'][$unitNumber])) {
+        $lectureResources = $resourceData['units'][$unitNumber];
+    }
+}
+
 $sections = [
     ['title' => 'Study Material', 'icon' => 'book', 'items' => ['Complete Notes', 'Short Notes', 'NCERT Guide', 'Diagrams', 'Formula Sheet']],
     ['title' => 'Lectures', 'icon' => 'play', 'items' => ['Topic-wise Lectures', 'One-Shot Lecture', 'Full Chapter Course', 'PYQ Discussion']],
@@ -72,10 +83,35 @@ $sections = [
         </div>
         <div class="chapter-subsections">
           <?php foreach ($section['items'] as $item): ?>
-            <div class="chapter-subsection"><span class="chapter-subsection-dot" aria-hidden="true"></span><span><?= e($item) ?></span><span class="chapter-subsection-empty">Empty</span></div>
+            <?php $itemAvailable = $sectionIndex === 1 && (($item === 'Topic-wise Lectures' && (!empty($lectureResources['playlist']) || !empty($lectureResources['lecture_1']) || !empty($lectureResources['lecture_2']))) || ($item === 'Full Chapter Course' && !empty($lectureResources['playlist'])) || ($item === 'One-Shot Lecture' && (!empty($lectureResources['one_shot']) || !empty($lectureResources['one_shot_2'])))); ?>
+            <div class="chapter-subsection"><span class="chapter-subsection-dot" aria-hidden="true"></span><span><?= e($item) ?></span><span class="chapter-subsection-empty"><?= $itemAvailable ? 'Available' : 'Empty' ?></span></div>
           <?php endforeach; ?>
         </div>
-        <div class="chapter-empty-state">No resources added yet — this is an intentionally empty content slot.</div>
+        <?php if ($sectionIndex === 1 && $lectureResources): ?>
+          <div class="chapter-video-links">
+            <div class="eyebrow">YouTube lectures · Physics</div>
+            <?php if (!empty($lectureResources['playlist'])): ?>
+              <a class="chapter-video-link" href="<?= e($lectureResources['playlist']) ?>" target="_blank" rel="noopener noreferrer"><span class="chapter-video-play"><?= icon('play', 17) ?></span><span><b>Full chapter playlist</b><small>Topic-wise classes · YouTube</small></span><?= icon('arrow', 15) ?></a>
+            <?php endif; ?>
+            <?php if (!empty($lectureResources['playlist_2'])): ?>
+              <a class="chapter-video-link" href="<?= e($lectureResources['playlist_2']) ?>" target="_blank" rel="noopener noreferrer"><span class="chapter-video-play"><?= icon('play', 17) ?></span><span><b>Additional lecture playlist</b><small>Topic-wise classes · YouTube</small></span><?= icon('arrow', 15) ?></a>
+            <?php endif; ?>
+            <?php foreach (['lecture_1' => 'Topic lecture 1', 'lecture_2' => 'Topic lecture 2'] as $lectureKey => $lectureLabel): ?>
+              <?php if (!empty($lectureResources[$lectureKey])): ?>
+                <a class="chapter-video-link" href="<?= e($lectureResources[$lectureKey]) ?>" target="_blank" rel="noopener noreferrer"><span class="chapter-video-play"><?= icon('play', 17) ?></span><span><b><?= e($lectureLabel) ?></b><small>Topic-wise class · YouTube</small></span><?= icon('arrow', 15) ?></a>
+              <?php endif; ?>
+            <?php endforeach; ?>
+            <?php if (!empty($lectureResources['one_shot'])): ?>
+              <a class="chapter-video-link" href="<?= e($lectureResources['one_shot']) ?>" target="_blank" rel="noopener noreferrer"><span class="chapter-video-play"><?= icon('play', 17) ?></span><span><b>One-shot revision</b><small>Single-session revision · YouTube</small></span><?= icon('arrow', 15) ?></a>
+            <?php endif; ?>
+            <?php if (!empty($lectureResources['one_shot_2'])): ?>
+              <a class="chapter-video-link" href="<?= e($lectureResources['one_shot_2']) ?>" target="_blank" rel="noopener noreferrer"><span class="chapter-video-play"><?= icon('play', 17) ?></span><span><b>Additional one-shot revision</b><small>Single-session revision · YouTube</small></span><?= icon('arrow', 15) ?></a>
+            <?php endif; ?>
+            <p class="tiny muted">External YouTube resources. Availability and syllabus alignment can change.</p>
+          </div>
+        <?php else: ?>
+          <div class="chapter-empty-state">No resources added yet — this is an intentionally empty content slot.</div>
+        <?php endif; ?>
       </section>
     <?php endforeach; ?>
 

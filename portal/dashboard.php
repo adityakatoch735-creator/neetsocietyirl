@@ -48,6 +48,11 @@ require __DIR__ . '/../partials/header.php';
 ?>
 <main class="page" style="padding-top:22px">
   <div class="wrap">
+    <section class="dashboard-hero glass-panel">
+      <div><div class="eyebrow">Quick start · NEET <?= e($U['target_year']) ?></div><h2>Ready for your next Physics session?</h2><p>Pick up from the first chapter or explore the complete Physics learning path.</p></div>
+      <a class="btn btn-gold" href="<?= e(url('portal/subject.php?slug=physics')) ?>">Start Physics <?= icon('arrow', 17) ?></a>
+    </section>
+
     <div class="between">
       <div>
         <div class="greet">Progress report</div>
@@ -57,7 +62,7 @@ require __DIR__ . '/../partials/header.php';
       <div class="ring" style="--p:<?= $pct ?>;--c:var(--wine);width:112px;height:112px"><div style="width:88px;height:88px;font-size:24px"><?= $pct ?>%</div></div>
     </div>
 
-    <div class="panel mt-m"><div class="eyebrow">Curriculum update</div><p class="muted">The 2027 syllabus map is available separately. This progress report still reflects chapter records currently stored in the legacy progress database; no student history has been remapped or reset.</p><a class="mini-link" href="<?= e(url('portal/curriculum.php')) ?>">Open updated curriculum <?= icon('arrow', 15) ?></a></div>
+    <div class="panel dashboard-glass mt-m"><div class="eyebrow">Curriculum update</div><p class="muted">The 2027 syllabus map is available separately. This progress report still reflects chapter records currently stored in the legacy progress database; no student history has been remapped or reset.</p><a class="mini-link" href="<?= e(url('portal/curriculum.php')) ?>">Open updated curriculum <?= icon('arrow', 15) ?></a></div>
 
     <div class="dash-grid">
       <div class="kpi">
@@ -77,7 +82,7 @@ require __DIR__ . '/../partials/header.php';
       </div>
     </div>
 
-    <div class="panel">
+    <div class="panel dashboard-glass">
       <div class="panel-head"><h3>Syllabus coverage by subject</h3><span class="tiny muted">bar = chapters done</span></div>
       <div class="split-bar">
         <?php foreach ($rows as $slug => $r): $w = $tt ? $r['total'] / $tt * 100 : 0; ?>
@@ -97,7 +102,7 @@ require __DIR__ . '/../partials/header.php';
       </div>
     </div>
 
-    <div class="panel">
+    <div class="panel dashboard-glass">
       <div class="panel-head"><h3>Accuracy per subject</h3><span class="tiny muted">from your attempts</span></div>
       <?php if (!$acc): ?>
         <div class="empty">No attempts yet. Open any chapter and clear its practice set — this is where you will see what is actually weak.</div>
@@ -111,7 +116,7 @@ require __DIR__ . '/../partials/header.php';
       <?php endforeach; endif; ?>
     </div>
 
-    <div class="panel">
+    <div class="panel dashboard-glass">
       <div class="panel-head">
         <h3>Revise these first</h3>
         <a class="mini-link" href="<?= e(url('portal/practice.php?status=weak')) ?>">All weak chapters <?= icon('arrow', 15) ?></a>
@@ -127,7 +132,7 @@ require __DIR__ . '/../partials/header.php';
       <?php endforeach; endif; ?>
     </div>
 
-    <div class="panel">
+    <div class="panel dashboard-glass">
       <div class="panel-head"><h3>Last two weeks</h3><span class="tiny muted"><?= array_sum($perDay) ?> minutes logged</span></div>
       <div class="week">
         <?php foreach ($days as $d): ?>
@@ -141,7 +146,7 @@ require __DIR__ . '/../partials/header.php';
     </div>
 
     <?php if ($recent): ?>
-    <div class="panel">
+    <div class="panel dashboard-glass">
       <div class="panel-head"><h3>Recently completed</h3></div>
       <div class="row gap-s">
         <?php foreach ($recent as $r): ?>
