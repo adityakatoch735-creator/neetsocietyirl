@@ -209,6 +209,8 @@ $sections = [
           <?php
           $sectionKey = $sectionIndex === 0 ? 'study_material' : ($sectionIndex === 1 ? 'lectures' : ($sectionIndex === 2 ? 'practice' : 'revision'));
           $externalItems = $subjectSlug === 'chemistry' ? ($chemistryExternalResources[$sectionKey] ?? []) : [];
+          // Admin-published resources take control of this section; hide built-in defaults to avoid duplicate/conflicting links.
+          if (!empty($resourceGroups[$sectionKey])) $externalItems = [];
         ?>
         <?php if ($externalItems): ?>
           <div class="chapter-resource-list">
