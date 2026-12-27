@@ -55,10 +55,67 @@ $olderChapters = q_all(
 );
 
 $subjectColor = (string) ($S['color'] ?? '#8b2635');
+$physicsChapterCount = 0;
+$firstPhysicsChapter = null;
+foreach ($units as $physicsUnit) {
+    foreach (($physicsUnit['app_chapters'] ?? []) as $physicsChapter) {
+        if (!is_array($physicsChapter) || !in_array('physics', $physicsChapter['app_subjects'] ?? [], true)) { continue; }
+        $physicsChapterCount++;
+        if ($firstPhysicsChapter === null) { $firstPhysicsChapter = $physicsChapter; }
+    }
+}
 $PAGE_TITLE = $S['name'] . ' · NEET syllabus';
 require __DIR__ . '/../partials/head.php';
 require __DIR__ . '/../partials/header.php';
 ?>
+<?php if ($slug === 'physics'): ?>
+<main class="page physics-page">
+  <div class="wrap">
+    <a class="back-link" href="<?= e(url('portal/roadmap.php')) ?>"><?= icon('back', 18) ?> All subject roadmaps</a>
+    <section class="physics-hero glass-panel mt-m">
+      <div class="physics-hero-copy">
+        <div class="eyebrow">NEET 2027 · PHYSICS</div>
+        <h1>Build your Physics foundation.</h1>
+        <p>Understand the idea, learn the method, then solve the questions. Follow the syllabus in order and move one chapter at a time.</p>
+        <div class="row gap-s mt-m">
+          <?php if ($firstPhysicsChapter): ?><button class="btn btn-gold btn-lg" type="button" data-open-curriculum="<?= e($firstPhysicsChapter['key']) ?>" data-subject="physics">Start Physics <?= icon('arrow', 18) ?></button><?php endif; ?>
+          <a class="btn btn-ghost btn-lg" href="#physics-units">Explore syllabus</a>
+        </div>
+        <div class="physics-hero-note"><?= icon('shield-check', 15) ?> Reviewed syllabus structure · no progress reset</div>
+      </div>
+      <div class="physics-hero-art" aria-hidden="true">
+        <div class="physics-orbit orbit-one"></div><div class="physics-orbit orbit-two"></div>
+        <div class="physics-core"><span>PHY</span><b>01</b></div>
+        <span class="physics-float physics-float-a">F = ma</span><span class="physics-float physics-float-b">v = u + at</span><span class="physics-float physics-float-c">E = mc²</span>
+      </div>
+    </section>
+    <div class="physics-stats">
+      <div class="physics-stat glass-panel"><span class="eyebrow">Syllabus units</span><b><?= count($units) ?></b><small>Official unit order</small></div>
+      <div class="physics-stat glass-panel"><span class="eyebrow">Study chapters</span><b><?= $physicsChapterCount ?></b><small>Manifest-based chapters</small></div>
+      <div class="physics-stat glass-panel"><span class="eyebrow">Learning path</span><b>01 → 20</b><small>Start from the basics</small></div>
+    </div>
+    <section class="physics-section-head" id="physics-units">
+      <div><div class="eyebrow">Your learning path</div><h2>Physics, step by step.</h2><p class="muted">Open any chapter to access its study library, lectures, practice and revision sections.</p></div>
+      <span class="pill pill-grey"><?= e($manifest['status'] === 'provisional_not_official_for_2027' ? '2027 provisional' : 'Current syllabus') ?></span>
+    </section>
+    <div class="physics-unit-grid">
+      <?php foreach ($units as $unit): ?>
+        <article class="physics-unit glass-panel">
+          <div class="physics-unit-top"><span class="physics-unit-number"><?= str_pad((string) (int) ($unit['official_unit_number'] ?? 0), 2, '0', STR_PAD_LEFT) ?></span><span class="tiny muted">OFFICIAL UNIT</span></div>
+          <h3><?= e($unit['official_unit_name'] ?? 'Physics unit') ?></h3>
+          <div class="physics-chapter-list">
+            <?php foreach (($unit['app_chapters'] ?? []) as $chapter): ?>
+              <?php if (!is_array($chapter) || !in_array('physics', $chapter['app_subjects'] ?? [], true)) { continue; } ?>
+              <div class="physics-chapter-row"><span><?= e($chapter['name'] ?? 'Chapter') ?></span><button class="physics-open-btn" type="button" data-open-curriculum="<?= e($chapter['key'] ?? '') ?>" data-subject="physics" aria-label="Open <?= e($chapter['name'] ?? 'chapter') ?>"><?= icon('arrow', 17) ?></button></div>
+            <?php endforeach; ?>
+          </div>
+        </article>
+      <?php endforeach; ?>
+    </div>
+    <div class="physics-source-note"><span class="eyebrow">Syllabus status</span><p class="tiny muted">This uses the latest official NEET UG syllabus as a provisional preparation baseline for NEET 2027. It is not presented as an officially released 2027 syllabus.</p><a class="mini-link" href="https://neet.nta.nic.in/document/syllabus-for-neet-ug-2026-examination/" target="_blank" rel="noopener noreferrer">View official NTA syllabus <?= icon('arrow', 14) ?></a></div>
+  </div>
+</main>
+<?php else: ?>
 <main class="page" style="padding-top:22px">
   <div class="wrap">
     <a class="back-link" href="<?= e(url('portal/roadmap.php')) ?>"><?= icon('back', 18) ?> All subject roadmaps</a>
@@ -148,4 +205,6 @@ require __DIR__ . '/../partials/header.php';
     </div>
   </div>
 </main>
+
+<?php endif; ?>
 <?php require __DIR__ . '/../partials/footer.php'; ?>
