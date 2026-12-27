@@ -126,8 +126,9 @@ if ($subjectSlug === 'chemistry') {
         : 'https://www.youtube.com/playlist?list=PLJz-qWiTZc9aG4kDkbXDg23SKPC7zGBpx';
     $lectureResources = ['playlist' => $chemistryPlaylist];
     $chemistryNotesIndex = 'https://www.esaral.com/neet/neet-Chemistry-notes/';
-    $chemistryNotesHub = 'https://neetnoteshub.site/chemistry/';
-    $chemistryPyqIndex = 'https://nta.ac.in/Downloads';
+    $chemistryChapterUrl = !empty($chapterResource['slug'])
+        ? 'https://neetnoteshub.site/chemistry/' . rawurlencode((string) $chapterResource['slug']) . '/'
+        : 'https://neetnoteshub.site/chemistry/';
     $ncertPage = $chemistryClass === 12
         ? 'https://ncert.nic.in/textbook.php?lech1=0-8'
         : 'https://ncert.nic.in/textbook.php?kech1=0-8';
@@ -135,14 +136,14 @@ if ($subjectSlug === 'chemistry') {
     if (($chapterResource['special'] ?? '') === 'practical') {
         $chemistryExternalResources = [
             'study_material' => [
-                ['title' => 'Practical Chemistry — free NCERT-mapped notes', 'description' => 'NEET Notes Hub · read online without login or signup', 'url' => $chemistryNotesHub],
+                ['title' => 'Practical Chemistry — official syllabus', 'description' => 'Open the practical chemistry section directly in the official NEET information bulletin', 'url' => 'https://nta.gov.in/cms/uploads/neet_Information_Bulletin_2026_6aee60b758.pdf#page=76'],
                 ['title' => 'Practical Chemistry — official syllabus PDF', 'description' => 'NTA · official scope for practical chemistry', 'url' => 'https://nta.gov.in/cms/uploads/neet_Information_Bulletin_2026_6aee60b758.pdf#page=76'],
             ],
             'practice' => [
-                ['title' => 'Official NEET previous papers and answer keys', 'description' => 'NTA Downloads · choose NEET (UG) and the required year', 'url' => $chemistryPyqIndex],
+                ['title' => 'NEET Chemistry PYQs and practice', 'description' => 'Open the Chemistry practice bank directly', 'url' => 'https://neetnoteshub.site/chemistry/'],
             ],
             'revision' => [
-                ['title' => 'Practical Chemistry — quick notes', 'description' => 'NEET Notes Hub · open access, no signup', 'url' => $chemistryNotesHub],
+                ['title' => 'Practical Chemistry — syllabus checklist', 'description' => 'Official NEET information bulletin · practical chemistry section', 'url' => 'https://nta.gov.in/cms/uploads/neet_Information_Bulletin_2026_6aee60b758.pdf#page=76'],
                 ['title' => 'Practical Chemistry — syllabus checklist', 'description' => 'Official NTA syllabus PDF', 'url' => 'https://nta.gov.in/cms/uploads/neet_Information_Bulletin_2026_6aee60b758.pdf#page=76'],
             ],
         ];
@@ -151,16 +152,13 @@ if ($subjectSlug === 'chemistry') {
         $classAnchor = $chemistryClass === 12 ? '#neet-chemistry-notes-class-12-chapterwise-pdf' : '#neet-chemistry-notes-class-11-chapterwise-pdf';
         $chemistryExternalResources = [
             'study_material' => [
-                ['title' => $chapterName . ' — free chapter notes', 'description' => 'NEET Notes Hub · NCERT-mapped notes, PYQs and flashcards; no login or signup', 'url' => $chemistryNotesHub],
-                ['title' => $chapterName . ' — notes PDF downloads', 'description' => 'eSaral · free chapter-wise PDF list; open the matching chapter under Class ' . $chemistryClass . ', no account required', 'url' => $chemistryNotesIndex . $classAnchor],
-                ['title' => $chapterName . ' — official NCERT textbook', 'description' => 'NCERT Class ' . $chemistryClass . ' Chemistry · free official chapter PDFs', 'url' => $ncertPage],
+                ['title' => $chapterName . ' — chapter notes', 'description' => 'NEET Notes Hub · opens this chapter directly with NCERT-mapped notes; no login or signup', 'url' => $chemistryChapterUrl],
             ],
             'practice' => [
-                ['title' => $chapterName . ' — official NEET PYQs', 'description' => 'NTA · official question papers and final answer keys; no signup', 'url' => $chemistryPyqIndex],
+                ['title' => $chapterName . ' — PYQs and practice', 'description' => 'NEET Notes Hub · opens this chapter directly at its practice resources', 'url' => $chemistryChapterUrl . '#pyq-bank'],
             ],
             'revision' => [
-                ['title' => $chapterName . ' — quick revision notes', 'description' => 'NEET Notes Hub · read free online without signup', 'url' => $chemistryNotesHub],
-                ['title' => $chapterName . ' — formula and revision PDFs', 'description' => 'eSaral · chapter-wise revision PDF list; free access without account', 'url' => $chemistryNotesIndex . $classAnchor],
+                ['title' => $chapterName . ' — quick revision', 'description' => 'NEET Notes Hub · opens this chapter directly; free access without signup', 'url' => $chemistryChapterUrl],
             ],
         ];
     }
