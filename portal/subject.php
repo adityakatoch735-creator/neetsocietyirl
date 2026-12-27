@@ -109,7 +109,7 @@ require __DIR__ . '/../partials/header.php';
           <h3><?= e($unit['official_unit_name'] ?? ($S['name'] . ' unit')) ?></h3>
           <div class="physics-chapter-list">
             <?php foreach (($unit['app_chapters'] ?? []) as $chapter): ?>
-              <?php if (!is_array($chapter) || !in_array('physics', $chapter['app_subjects'] ?? [], true)) { continue; } ?>
+              <?php if (!is_array($chapter) || !in_array($slug, $chapter['app_subjects'] ?? [], true)) { continue; } ?>
               <div class="physics-chapter-row"><span><?= e($chapter['name'] ?? 'Chapter') ?></span><button class="physics-open-btn" type="button" data-open-curriculum="<?= e($chapter['key'] ?? '') ?>" data-subject="<?= e($slug) ?>" aria-label="Open <?= e($chapter['name'] ?? 'chapter') ?>"><?= icon('arrow', 17) ?></button></div>
             <?php endforeach; ?>
           </div>
