@@ -55,58 +55,62 @@ $olderChapters = q_all(
 );
 
 $subjectColor = (string) ($S['color'] ?? '#8b2635');
-$physicsChapterCount = 0;
-$firstPhysicsChapter = null;
-foreach ($units as $physicsUnit) {
-    foreach (($physicsUnit['app_chapters'] ?? []) as $physicsChapter) {
-        if (!is_array($physicsChapter) || !in_array('physics', $physicsChapter['app_subjects'] ?? [], true)) { continue; }
-        $physicsChapterCount++;
-        if ($firstPhysicsChapter === null) { $firstPhysicsChapter = $physicsChapter; }
+$subjectChapterCount = 0;
+$firstSubjectChapter = null;
+foreach ($units as $subjectUnit) {
+    foreach (($subjectUnit['app_chapters'] ?? []) as $subjectChapter) {
+        if (!is_array($subjectChapter) || !in_array($slug, $subjectChapter['app_subjects'] ?? [], true)) { continue; }
+        $subjectChapterCount++;
+        if ($firstSubjectChapter === null) { $firstSubjectChapter = $subjectChapter; }
     }
 }
 $PAGE_TITLE = $S['name'] . ' · NEET syllabus';
 require __DIR__ . '/../partials/head.php';
 require __DIR__ . '/../partials/header.php';
 ?>
-<?php if ($slug === 'physics'): ?>
+<?php if (in_array($slug, ['physics', 'chemistry'], true)): ?>
 <main class="page physics-page">
   <div class="wrap">
     <a class="back-link" href="<?= e(url('portal/roadmap.php')) ?>"><?= icon('back', 18) ?> All subject roadmaps</a>
     <section class="physics-hero glass-panel mt-m">
       <div class="physics-hero-copy">
-        <div class="eyebrow">NEET 2027 · PHYSICS</div>
-        <h1>Build your Physics foundation.</h1>
-        <p>Understand the idea, learn the method, then solve the questions. Follow the syllabus in order and move one chapter at a time.</p>
+        <div class="eyebrow">NEET 2027 · <?= e(strtoupper($S['name'])) ?></div>
+        <h1>Build your <?= e($S['name']) ?> foundation.</h1>
+        <?php if ($slug === 'chemistry'): ?><p>Connect concepts, understand reactions and master the logic behind every equation. Follow Physical, Inorganic and Organic Chemistry one chapter at a time.</p><?php else: ?><p>Understand the idea, learn the method, then solve the questions. Follow the syllabus in order and move one chapter at a time.</p><?php endif; ?>
         <div class="row gap-s mt-m">
-          <?php if ($firstPhysicsChapter): ?><button class="btn btn-gold btn-lg" type="button" data-open-curriculum="<?= e($firstPhysicsChapter['key']) ?>" data-subject="physics">Start Physics <?= icon('arrow', 18) ?></button><?php endif; ?>
-          <a class="btn btn-ghost btn-lg" href="#physics-units">Explore syllabus</a>
+          <?php if ($firstSubjectChapter): ?><button class="btn btn-gold btn-lg" type="button" data-open-curriculum="<?= e($firstSubjectChapter['key']) ?>" data-subject="<?= e($slug) ?>">Start <?= e($S['name']) ?> <?= icon('arrow', 18) ?></button><?php endif; ?>
+          <a class="btn btn-ghost btn-lg" href="#subject-units">Explore syllabus</a>
         </div>
         <div class="physics-hero-note"><?= icon('check', 15) ?> Reviewed syllabus structure · no progress reset</div>
       </div>
       <div class="physics-hero-art" aria-hidden="true">
         <div class="physics-orbit orbit-one"></div><div class="physics-orbit orbit-two"></div>
-        <div class="physics-core"><span>PHY</span><b>01</b></div>
-        <span class="physics-float physics-float-a">F = ma</span><span class="physics-float physics-float-b">v = u + at</span><span class="physics-float physics-float-c">E = mc²</span>
+        <div class="physics-core"><span><?= $slug === 'chemistry' ? 'CHE' : 'PHY' ?></span><b><?= $slug === 'chemistry' ? '02' : '01' ?></b></div>
+        <?php if ($slug === 'chemistry'): ?>
+          <span class="physics-float physics-float-a">PV = nRT</span><span class="physics-float physics-float-b">ΔG = ΔH − TΔS</span><span class="physics-float physics-float-c">C₆H₆</span>
+        <?php else: ?>
+          <span class="physics-float physics-float-a">F = ma</span><span class="physics-float physics-float-b">v = u + at</span><span class="physics-float physics-float-c">E = mc²</span>
+        <?php endif; ?>
       </div>
     </section>
     <div class="physics-stats">
       <div class="physics-stat glass-panel"><span class="eyebrow">Syllabus units</span><b><?= count($units) ?></b><small>Official unit order</small></div>
-      <div class="physics-stat glass-panel"><span class="eyebrow">Study chapters</span><b><?= $physicsChapterCount ?></b><small>Manifest-based chapters</small></div>
-      <div class="physics-stat glass-panel"><span class="eyebrow">Learning path</span><b>01 → 20</b><small>Start from the basics</small></div>
+      <div class="physics-stat glass-panel"><span class="eyebrow">Study chapters</span><b><?= $subjectChapterCount ?></b><small>Manifest-based chapters</small></div>
+      <div class="physics-stat glass-panel"><span class="eyebrow">Learning path</span><b>01 → <?= str_pad((string) count($units), 2, '0', STR_PAD_LEFT) ?></b><small>Start from the basics</small></div>
     </div>
-    <section class="physics-section-head" id="physics-units">
-      <div><div class="eyebrow">Your learning path</div><h2>Physics, step by step.</h2><p class="muted">Open any chapter to access its study library, lectures, practice and revision sections.</p></div>
+    <section class="physics-section-head" id="subject-units">
+      <div><div class="eyebrow">Your learning path</div><h2><?= e($S['name']) ?>, step by step.</h2><p class="muted">Open any chapter to access its study library, lectures, practice and revision sections.</p></div>
       <span class="pill pill-grey"><?= e($manifest['status'] === 'provisional_not_official_for_2027' ? '2027 provisional' : 'Current syllabus') ?></span>
     </section>
     <div class="physics-unit-grid">
       <?php foreach ($units as $unit): ?>
         <article class="physics-unit glass-panel">
           <div class="physics-unit-top"><span class="physics-unit-number"><?= str_pad((string) (int) ($unit['official_unit_number'] ?? 0), 2, '0', STR_PAD_LEFT) ?></span><span class="tiny muted">OFFICIAL UNIT</span></div>
-          <h3><?= e($unit['official_unit_name'] ?? 'Physics unit') ?></h3>
+          <h3><?= e($unit['official_unit_name'] ?? ($S['name'] . ' unit')) ?></h3>
           <div class="physics-chapter-list">
             <?php foreach (($unit['app_chapters'] ?? []) as $chapter): ?>
               <?php if (!is_array($chapter) || !in_array('physics', $chapter['app_subjects'] ?? [], true)) { continue; } ?>
-              <div class="physics-chapter-row"><span><?= e($chapter['name'] ?? 'Chapter') ?></span><button class="physics-open-btn" type="button" data-open-curriculum="<?= e($chapter['key'] ?? '') ?>" data-subject="physics" aria-label="Open <?= e($chapter['name'] ?? 'chapter') ?>"><?= icon('arrow', 17) ?></button></div>
+              <div class="physics-chapter-row"><span><?= e($chapter['name'] ?? 'Chapter') ?></span><button class="physics-open-btn" type="button" data-open-curriculum="<?= e($chapter['key'] ?? '') ?>" data-subject="<?= e($slug) ?>" aria-label="Open <?= e($chapter['name'] ?? 'chapter') ?>"><?= icon('arrow', 17) ?></button></div>
             <?php endforeach; ?>
           </div>
         </article>
