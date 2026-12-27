@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/../includes/bootstrap.php';
 require_once __DIR__ . '/../includes/views.php';
+require_once __DIR__ . '/../includes/b2-storage.php';
 $U = require_login();
 
 $key = trim((string) ($_GET['key'] ?? ''));
@@ -161,7 +162,19 @@ if ($subjectSlug === 'chemistry') {
 
 $resourceGroups = [];
 foreach ($chapterResourceRows as $resourceRow) {
-    $resourceGroups[$resourceRow['category']][] = $resourceRow;
+    // Private B2 objects are exposed only through short-lived signed download URLs.
+    if (str_starts_with((string) ($resourceRow['resource_url'] ?? ''), 'b2://')) {
+        $objectKey = substr((string) $resourceRow['resource_url'], 5);
+        try {
+            $resourceRow['resource_url'] = b2_presigned_get_url($objectKey, 3600);
+        } catch (Throwable $e) {
+            error_log('Could not create B2 download URL for chapter resource ' . (int) $resourceRow['id'] . ': ' . $e->getMessage());
+            $resourceRow['resource_url'] = '';
+        }
+    }
+    if ($resourceRow['resource_url'] !== '') {
+        $resourceGroups[$resourceRow['category']][] = $resourceRow;
+    }
 }
 $resourceTypeLabels = [
     'complete_notes' => 'Complete Notes', 'short_notes' => 'Short Notes',
