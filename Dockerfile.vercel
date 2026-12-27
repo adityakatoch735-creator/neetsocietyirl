@@ -76,6 +76,12 @@ RUN docker-php-ext-install -j"$(nproc)" pdo_mysql opcache \
 
 WORKDIR /var/www/html
 
+# Install ZIP support and unzip so Composer can fetch package archives.
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends unzip libzip-dev \
+ && docker-php-ext-install zip \
+ && apt-get clean && rm -rf /var/lib/apt/lists/*
+
 # Install the official AWS SDK for S3-compatible Backblaze B2 storage.
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 RUN mkdir -p /opt/neet-deps \
