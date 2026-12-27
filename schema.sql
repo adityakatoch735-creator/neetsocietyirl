@@ -118,9 +118,11 @@ CREATE TABLE IF NOT EXISTS `chapter_resources` (
   `created_at` TEXT,
   `updated_at` TEXT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-CREATE INDEX `ix_chapter_resources_chapter_key_subject_slug_is_active_sort_order` ON `chapter_resources` (`chapter_key`, `subject_slug`, `is_active`, `sort_order`);
-CREATE INDEX `ix_chapter_resources_category_1` ON `chapter_resources` (`category`);
-CREATE INDEX `ix_chapter_resources_created_by_2` ON `chapter_resources` (`created_by`);
+CREATE INDEX `ix_chres_chapter_key` ON `chapter_resources` (`chapter_key`);
+CREATE INDEX `ix_chres_subject_slug` ON `chapter_resources` (`subject_slug`);
+CREATE INDEX `ix_chres_is_active` ON `chapter_resources` (`is_active`);
+CREATE INDEX `ix_chres_category` ON `chapter_resources` (`category`);
+CREATE INDEX `ix_chres_created_by` ON `chapter_resources` (`created_by`);
 
 -- questions
 CREATE TABLE IF NOT EXISTS `questions` (
