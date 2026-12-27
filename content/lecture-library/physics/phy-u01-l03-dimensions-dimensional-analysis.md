@@ -1,6 +1,7 @@
 # Physics and Measurement — Lesson 3: Dimensions and dimensional analysis
 
 **Content key:** phy-u01-l03-dimensions-dimensional-analysis  
+**Chapter key:** phy-u01-measurements
 **Official unit:** Physics Unit 1 — Physics and Measurement  
 **Syllabus baseline:** NEET UG 2026, provisional for NEET UG 2027  
 **Content type:** Original written lesson  
