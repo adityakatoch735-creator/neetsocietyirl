@@ -18,9 +18,13 @@ if (strlen($expected) < 32) {
     fwrite(STDERR, "Set a temporary NEET_ADMIN_RECOVERY_SECRET (at least 32 characters).\n");
     exit(1);
 }
-$lockFile = storage_path('admin-recovery-used.lock');
-if (is_file($lockFile)) {
-    fwrite(STDERR, "Recovery has already been used on this database.\n");
+try {
+    if (q_one("SELECT key_name FROM settings WHERE key_name = ?", ['admin_recovery_used'])) {
+        fwrite(STDERR, "Recovery has already been used on this database.\n");
+        exit(1);
+    }
+} catch (Throwable $e) {
+    fwrite(STDERR, "Could not verify recovery lock in the database. No changes made.\n");
     exit(1);
 }
 fwrite(STDOUT, 'Recovery secret: ');
@@ -81,10 +85,8 @@ try {
             'created_at' => now(),
         ]);
     }
+    db_insert('settings', ['key_name' => 'admin_recovery_used', 'value' => now()]);
     $pdo->commit();
-    if (@file_put_contents($lockFile, 'used ' . now() . "\n", LOCK_EX) === false) {
-        fwrite(STDERR, "WARNING: recovery completed but lock file could not be written. Remove the env secret immediately.\n");
-    }
     fwrite(STDOUT, "Administrator recovery complete for " . $email . ". Student accounts and progress were not changed.\n");
     fwrite(STDOUT, "IMPORTANT: remove NEET_ADMIN_RECOVERY_SECRET from the host and redeploy now.\n");
 } catch (Throwable $e) {
