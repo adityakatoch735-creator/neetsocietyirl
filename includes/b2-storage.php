@@ -79,7 +79,12 @@ function b2_upload_pdf(string $tmpPath, string $objectKey, string $mime = 'appli
     }
     if ($status < 200 || $status >= 300) {
         error_log('B2 upload failed with HTTP status ' . $status . '; response: ' . substr((string) $response, 0, 500));
-        throw new RuntimeException('Backblaze could not store this PDF. Check the bucket key permissions and try again.');
+        $detail = trim(strip_tags((string) $response));
+        $detail = preg_replace('/[\\r\\n\\t]+/', ' ', $detail);
+        $detail = substr((string) $detail, 0, 300);
+        $message = 'Backblaze B2 upload failed (HTTP ' . $status . ').';
+        if ($detail !== '') $message .= ' ' . $detail;
+        throw new RuntimeException($message);
     }
 }
 
