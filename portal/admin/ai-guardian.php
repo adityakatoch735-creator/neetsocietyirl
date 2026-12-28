@@ -141,17 +141,31 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && (string) ($_POST['guardian_action']
         curl_setopt_array($ch, [
             CURLOPT_POST => true,
             CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_CONNECTTIMEOUT => 10,
-            CURLOPT_TIMEOUT => 45,
+            CURLOPT_CONNECTTIMEOUT => 8,
+            CURLOPT_TIMEOUT => 25,
             CURLOPT_HTTPHEADER => [
                 'Content-Type: application/json',
                 'x-goog-api-key: ' . $apiKey,
             ],
             CURLOPT_POSTFIELDS => json_encode($request, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE),
         ]);
-        $raw = curl_exec($ch);
-        $httpCode = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        $curlError = curl_error($ch);
+
+        // Retry only transient transport/server failures. Never retry auth, model or quota errors.
+        $raw = false;
+        $httpCode = 0;
+        $curlError = '';
+        $retryableHttpCodes = [500, 502, 503, 504];
+        for ($attempt = 0; $attempt <= 2; $attempt++) {
+            $raw = curl_exec($ch);
+            $httpCode = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
+            $curlError = curl_error($ch);
+            $transportFailed = !is_string($raw) || $raw === '';
+            $serverFailed = in_array($httpCode, $retryableHttpCodes, true);
+            if ((!$transportFailed && !$serverFailed) || $attempt === 2) {
+                break;
+            }
+            sleep($attempt + 1); // 1s, then 2s
+        }
         curl_close($ch);
         if (!is_string($raw) || $raw === '') {
             error_log('AI Guardian Gemini request failed at transport layer.');
@@ -240,19 +254,55 @@ require __DIR__ . '/_top.php';
   </form>
   <?php if ($aiError !== ''): ?><div class="alert err"><?= e($aiError) ?></div><?php endif; ?>
   <?php if (is_array($aiDiagnosis)): ?>
-    <div class="panel" style="background:var(--surface-2,#faf7f2)">
-      <strong>Gemini diagnosis</strong>
-      <p><?= e($aiDiagnosis['summary']) ?></p>
-      <?php foreach ($aiDiagnosis['recommendations'] as $rec): ?>
-        <div class="acc-row" style="display:block">
-          <div class="row gap-s" style="flex-wrap:wrap"><strong>Finding #<?= (int) $rec['finding_index'] + 1 ?></strong><span class="pill pill-grey">Confidence: <?= e($rec['confidence']) ?></span></div>
-          <p><strong>Likely cause:</strong> <?= e($rec['likely_cause']) ?></p>
-          <p><strong>Check:</strong> <?= e($rec['suggested_check']) ?></p>
-          <p><strong>Safe repair idea:</strong> <?= e($rec['safe_repair_idea']) ?></p>
+    <section class="panel" style="border:1px solid var(--border);background:linear-gradient(145deg,var(--surface-2,#faf7f2),var(--surface,#fff));">
+      <div class="panel-head" style="align-items:center">
+        <div>
+          <span class="pill pill-gold">GEMINI AI · ADVISORY</span>
+          <h3 style="margin:8px 0 0">AI Diagnosis &amp; Repair Guidance</h3>
         </div>
-      <?php endforeach; ?>
-      <p class="muted tiny">AI suggestions can be wrong. Verify sources manually. Nothing has been applied.</p>
-    </div>
+        <span class="pill pill-grey"><?= count($aiDiagnosis['recommendations']) ?> recommendations</span>
+      </div>
+      <div style="padding:14px;border-radius:12px;background:var(--surface,#fff);border:1px solid var(--border);margin:12px 0 16px">
+        <div class="eyebrow">AI overview</div>
+        <p style="margin:6px 0 0"><?= e($aiDiagnosis['summary']) ?></p>
+      </div>
+      <?php if (!$aiDiagnosis['recommendations']): ?>
+        <div class="empty">Gemini did not return individual repair recommendations for this scan.</div>
+      <?php else: foreach ($aiDiagnosis['recommendations'] as $rec):
+        $sourceFinding = $findings[$rec['finding_index']] ?? null;
+        $severity = $sourceFinding['level'] ?? 'info';
+        $severityColor = $severity === 'error' ? 'var(--danger,#c43d3d)' : ($severity === 'warning' ? 'var(--warning,#b7791f)' : 'var(--muted,#777)');
+      ?>
+        <article style="display:block;padding:16px;margin:12px 0;border:1px solid var(--border);border-left:4px solid <?= e($severityColor) ?>;border-radius:12px;background:var(--surface,#fff)">
+          <div class="row gap-s" style="justify-content:space-between;align-items:flex-start;flex-wrap:wrap">
+            <div>
+              <div class="eyebrow">DIAGNOSIS #<?= (int) $rec['finding_index'] + 1 ?></div>
+              <strong style="display:block;margin-top:4px"><?= e($sourceFinding['title'] ?? 'Scanner finding') ?></strong>
+              <?php if ($sourceFinding): ?><small class="muted"><?= e($sourceFinding['detail']) ?></small><?php endif; ?>
+            </div>
+            <div class="row gap-s" style="flex-wrap:wrap">
+              <span class="pill <?= $severity === 'error' ? 'pill-red' : ($severity === 'warning' ? 'pill-gold' : 'pill-grey') ?>"><?= e(strtoupper($severity)) ?></span>
+              <span class="pill pill-grey">AI confidence: <?= e(strtoupper($rec['confidence'])) ?></span>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:14px">
+            <div style="padding:12px;border-radius:9px;background:var(--surface-2,#faf7f2)">
+              <div class="eyebrow">LIKELY CAUSE</div>
+              <p style="margin:6px 0 0"><?= e($rec['likely_cause']) ?></p>
+            </div>
+            <div style="padding:12px;border-radius:9px;background:var(--surface-2,#faf7f2)">
+              <div class="eyebrow">WHAT TO CHECK</div>
+              <p style="margin:6px 0 0"><?= e($rec['suggested_check']) ?></p>
+            </div>
+            <div style="padding:12px;border-radius:9px;background:var(--surface-2,#faf7f2)">
+              <div class="eyebrow">SUGGESTED SAFE REPAIR</div>
+              <p style="margin:6px 0 0"><?= e($rec['safe_repair_idea']) ?></p>
+            </div>
+          </div>
+        </article>
+      <?php endforeach; endif; ?>
+      <p class="muted tiny">AI output may be inaccurate. Verify every suggestion manually. No resource, database record or website setting has been changed.</p>
+    </section>
   <?php endif; ?>
   <?php if (!$findings): ?><div class="empty">No structural resource issues were detected.</div>
   <?php else: foreach ($findings as $finding): ?>
