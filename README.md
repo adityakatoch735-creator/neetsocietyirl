@@ -102,3 +102,14 @@ Configure these as **server environment variables** in Render:
 - `GEMINI_MODEL` — optional model ID override; defaults to `gemini-3.8-flash`.
 
 The PHP runtime must have the cURL extension enabled and outbound HTTPS access to `generativelanguage.googleapis.com`. If the key is not configured, Stage 1 scanning remains available and the Gemini diagnosis button stays disabled. The app sends only a bounded list of scanner findings (up to 60); do not add student data or secrets to these findings. AI suggestions are untrusted recommendations: admins must independently verify every source and proposed repair. Guardian remains read-only and has no apply, delete, hide, merge, or deploy action.
+
+
+## CBT 2.0
+
+Students open **CBT Examinations** from the portal navigation. Daily Practice creates a 10-question mixed or subject-specific session with immediate post-submit explanations. Timed examinations are published by an admin from **Admin → CBT Exams**; the builder supports a full mixed-subject NEET mock or a single-subject test, configurable question count, duration, and attempt limit.
+
+CBT 2.0 reuses the existing login/session/CSRF system. Its schema is created additively on first CBT/admin access; it does not alter or delete users, legacy practice attempts, answers, chapter progress, or flashcard history. Each attempt gets a server-selected question set and shuffled option order. Answer selections and review flags are saved server-side, grading is performed server-side using NEET +4/−1/0 marking, and timed attempts use a server deadline with automatic submission when the deadline is reached. Answer keys and explanations are withheld until submission.
+
+The admin CBT page shows recent attempt results and advisory tab/window-focus events. Those events are not proof of misconduct; an unsupervised browser exam cannot prevent help from another device or person. For high-stakes proctored exams, use an approved invigilation setup.
+
+A GitHub Actions workflow lints PHP files and checks that the four CBT tables can be created in an isolated SQLite database. Production data is not used by this smoke test.
