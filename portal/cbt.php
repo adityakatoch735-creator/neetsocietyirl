@@ -228,7 +228,7 @@ require __DIR__ . '/../partials/header.php';
 document.querySelectorAll('#practiceStart,.start-exam').forEach(form=>form.addEventListener('submit',async ev=>{
  ev.preventDefault();const btn=form.querySelector('button');btn.disabled=true;btn.textContent='Preparing your test…';
  try{
-   const r=await fetch(form.action,{method:'POST',credentials:'same-origin',headers:{'Accept':'application/json'},body:new FormData(form)});
+   const r=await fetch(form.getAttribute('action'),{method:'POST',credentials:'same-origin',headers:{'Accept':'application/json'},body:new FormData(form)});
    const raw=await r.text();let j;
    try{j=JSON.parse(raw)}catch(_){
      const type=r.headers.get('content-type')||'';
