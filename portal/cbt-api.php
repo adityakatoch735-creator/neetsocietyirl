@@ -100,9 +100,36 @@ try {
             $order = json_decode((string) $row['option_order'], true);
             $canonical = (int) ($order[$displayChoice] ?? -1);
             if ($canonical < 0 || $canonical > 3) json_out(['error' => 'invalid_option_order'], 422);
-            q('UPDATE cbt_attempt_questions SET chosen = ?, saved_at = ? WHERE id = ?', [$canonical, now(), $row['id']]);
+            q('UPDATE cbt_attempt_questions SET chosen = ?, visited = 1, saved_at = ? WHERE id = ?', [$canonical, now(), $row['id']]);
             cbt_audit($attemptId, $uid, 'answer_saved', ['question_id' => $questionId]);
             json_out(['ok' => 1, 'saved_at' => now()]);
+        }
+
+        case 'visit_question': {
+            $attemptId = (int) ($_POST['attempt_id'] ?? 0);
+            $attempt = cbt_json_attempt($attemptId, $uid);
+            if ($attempt['status'] !== 'in_progress') json_out(['error' => 'attempt_closed'], 409);
+            $questionId = (int) ($_POST['question_id'] ?? 0);
+            $row = q_one('SELECT id FROM cbt_attempt_questions WHERE attempt_id = ? AND question_id = ?', [$attemptId, $questionId]);
+            if (!$row) json_out(['error' => 'question_not_in_attempt'], 403);
+            q('UPDATE cbt_attempt_questions SET visited = 1 WHERE id = ?', [$row['id']]);
+            json_out(['ok' => 1, 'visited' => 1]);
+        }
+
+        case 'clear_answer': {
+            $attemptId = (int) ($_POST['attempt_id'] ?? 0);
+            $attempt = cbt_json_attempt($attemptId, $uid);
+            if ($attempt['status'] !== 'in_progress') json_out(['error' => 'attempt_closed'], 409);
+            if (cbt_expired($attempt)) {
+                cbt_submit($attemptId, $uid, true);
+                json_out(['error' => 'time_expired', 'redirect' => url('portal/cbt.php?attempt=' . $attemptId)], 409);
+            }
+            $questionId = (int) ($_POST['question_id'] ?? 0);
+            $row = q_one('SELECT id FROM cbt_attempt_questions WHERE attempt_id = ? AND question_id = ?', [$attemptId, $questionId]);
+            if (!$row) json_out(['error' => 'question_not_in_attempt'], 403);
+            q('UPDATE cbt_attempt_questions SET chosen = -1, visited = 1, saved_at = ? WHERE id = ?', [now(), $row['id']]);
+            cbt_audit($attemptId, $uid, 'answer_cleared', ['question_id' => $questionId]);
+            json_out(['ok' => 1, 'cleared' => 1]);
         }
 
         case 'mark_review': {
@@ -117,7 +144,7 @@ try {
             $row = q_one('SELECT id, marked FROM cbt_attempt_questions WHERE attempt_id = ? AND question_id = ?', [$attemptId, $questionId]);
             if (!$row) json_out(['error' => 'question_not_in_attempt'], 403);
             $marked = (int) !$row['marked'];
-            q('UPDATE cbt_attempt_questions SET marked = ? WHERE id = ?', [$marked, $row['id']]);
+            q('UPDATE cbt_attempt_questions SET marked = ?, visited = 1 WHERE id = ?', [$marked, $row['id']]);
             cbt_audit($attemptId, $uid, 'review_flag_changed', ['question_id' => $questionId, 'marked' => $marked]);
             json_out(['ok' => 1, 'marked' => $marked]);
         }
