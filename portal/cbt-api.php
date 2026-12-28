@@ -68,6 +68,7 @@ try {
             $started = now();
             // Timed exams start only after the student accepts the exam instructions.
             // The begin_exam action sets the server deadline after fullscreen/windowed entry.
+            $deadline = null;
             $attemptId = db_insert('cbt_attempts', [
                 'user_id' => $uid, 'exam_id' => $mode === 'exam' ? (int) $exam['id'] : 0,
                 'mode' => $mode, 'status' => 'in_progress', 'started_at' => $started,
