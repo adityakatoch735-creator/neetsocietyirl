@@ -92,13 +92,13 @@ Check any deployment with `BASE=https://yourdomain bash tools/smoke.sh` (87 asse
 For a private deployment, set `NEET_KANIKA_ONLY=1` in the host environment (for example Render). This mode forcibly closes public registration, disables Google auto-provisioning, limits the portal to one student account, and requires student account creation to use the display name `Kanika`. Admin accounts remain separate. Existing student rows are not renamed or deleted automatically; verify the intended account in the database/admin before enabling this mode. Do not use a hard-coded auto-login or remove authentication.
 
 
-## AI Website Guardian (Stage 2)
+## AI Website Guardian (Gemini)
 
-The admin-only Guardian page can optionally send the current read-only scan findings to the OpenAI Responses API for an advisory diagnosis. It does not change database records, links, GitHub branches, or deployments.
+The admin-only Guardian page can send the current read-only scan findings to the Google Gemini Developer API for an advisory diagnosis. Gemini explains likely causes and suggests safe manual checks; it does not change database records, links, GitHub branches, or deployments.
 
-Configure these as **server environment variables** (for Render, use the service's Environment settings):
+Configure these as **server environment variables** in Render:
 
-- `OPENAI_API_KEY` — secret API key. Never put it in source code, a committed config file, browser JavaScript, or a GitHub commit.
-- `OPENAI_MODEL` — optional model override; defaults to `gpt-4o-mini`.
+- `GEMINI_API_KEY` — secret Gemini API key. Never put it in source code, a committed config file, browser JavaScript, or a GitHub commit.
+- `GEMINI_MODEL` — optional model ID override; defaults to `gemini-3.8-flash`.
 
-The PHP runtime must have the cURL extension enabled and outbound HTTPS access to `api.openai.com`. If the key is not configured, Stage 1 scanning remains available and the AI diagnosis button stays disabled. AI suggestions are untrusted recommendations: admins must independently verify every source and proposed repair. Stage 2 has no apply, delete, hide, merge, or deploy action.
+The PHP runtime must have the cURL extension enabled and outbound HTTPS access to `generativelanguage.googleapis.com`. If the key is not configured, Stage 1 scanning remains available and the Gemini diagnosis button stays disabled. The app sends only a bounded list of scanner findings (up to 60); do not add student data or secrets to these findings. AI suggestions are untrusted recommendations: admins must independently verify every source and proposed repair. Guardian remains read-only and has no apply, delete, hide, merge, or deploy action.
