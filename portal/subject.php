@@ -134,7 +134,7 @@ require __DIR__ . '/../partials/header.php';
       <div class="physics-stat glass-panel"><span class="eyebrow">Learning path</span><b>01 → <?= str_pad((string) count($units), 2, '0', STR_PAD_LEFT) ?></b><small>Start from the basics</small></div>
     </div>
     <section class="physics-section-head" id="subject-units">
-      <div><div class="eyebrow">Your learning path</div><h2><?= e($S['name']) ?>, step by step.</h2><p class="muted">Open any chapter to access its study library, lectures, practice and revision sections.</p></div>
+      <div><div class="eyebrow">Your learning path</div><h2><?= e($S['name']) ?>, step by step.</h2><p class="muted">Open a chapter to enter its lecture workspace. Chapter PDFs and study packs are organized separately in the Notes library.</p></div>
       <span class="pill pill-grey"><?= e($manifest['status'] === 'provisional_not_official_for_2027' ? '2027 provisional' : 'Current syllabus') ?></span>
     </section>
     <div class="physics-unit-grid">
