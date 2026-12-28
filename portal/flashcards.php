@@ -156,10 +156,10 @@ $decks = [
  const decks = <?= json_encode($decks, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
  const labels={physics:'PHYSICS',chemistry:'CHEMISTRY',botany:'BOTANY',zoology:'ZOOLOGY'};
  const savedProgress = <?= $flashProgressJson ?: '{}' ?>;
+ const todayKey='<?= e(today()) ?>';
  const progress = new Map(Object.entries(savedProgress).map(([id,v])=>[id,v.status]));
  const dailyDone = new Set(Object.entries(savedProgress).filter(([id,v])=>v.status==='known'&&v.day===todayKey).map(([id])=>id));
  const subjectNames={physics:'Physics',chemistry:'Chemistry',botany:'Botany',zoology:'Zoology'};
- const todayKey='<?= e(today()) ?>';
  function saveStatus(c,status){
   progress.set(c.id,status);
   if(status==='known')dailyDone.add(c.id);else dailyDone.delete(c.id);
