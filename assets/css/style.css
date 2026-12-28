@@ -516,3 +516,25 @@ button:active, .btn:active, .icon-btn:active, .physics-open-btn:active { transfo
 @media(max-width:900px){.chemistry-visual-grid{grid-template-columns:1fr 1fr}.chemistry-visual-card:last-child{grid-column:1/-1}.chemistry-story-heading{grid-template-columns:1fr}}
 @media(max-width:600px){.chemistry-visual-grid{grid-template-columns:1fr}.chemistry-visual-card:last-child{grid-column:auto}.chemistry-visual-card{min-height:350px}.chemistry-story-heading h2{font-size:34px}.chemistry-illustration{height:165px}}
 @media(prefers-reduced-motion:reduce){.chemistry-visual-card{transition:none}.chemistry-visual-card:hover{transform:none}}
+
+
+/* ---------- dedicated premium login treatment ---------- */
+.auth-login-card{
+  width:min(460px,calc(100% - 32px));
+  background:linear-gradient(148deg,#310b10 0%,#1b070b 58%,#120609 100%);
+  color:#fff;
+  border:1px solid rgba(212,175,55,.48);
+  box-shadow:0 28px 90px rgba(0,0,0,.58),0 0 34px rgba(212,175,55,.08);
+}
+.auth-login-card h1{color:#fff}
+.auth-login-card .sub{color:#d8c8c4}
+.auth-login-card label{color:#e8d9b7}
+.auth-login-card .auth-foot,
+.auth-login-card .tiny{color:#cbb9b3}
+.auth-login-card .auth-foot a,
+.auth-login-card .tiny a{color:#f2d27b}
+.auth-login-card .divider{color:#cbb9b3}
+.auth-login-card .divider::before,
+.auth-login-card .divider::after{background:rgba(242,210,123,.28)}
+.auth-login-card .btn-ghost{border-color:rgba(242,210,123,.38);color:#fff}
+.auth-login-card .btn-ghost:hover{background:rgba(242,210,123,.09)}
