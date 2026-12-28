@@ -157,10 +157,12 @@ $decks = [
  const labels={physics:'PHYSICS',chemistry:'CHEMISTRY',botany:'BOTANY',zoology:'ZOOLOGY'};
  const savedProgress = <?= $flashProgressJson ?: '{}' ?>;
  const progress = new Map(Object.entries(savedProgress).map(([id,v])=>[id,v.status]));
+ const dailyDone = new Set(Object.entries(savedProgress).filter(([id,v])=>v.status==='known'&&v.day===todayKey).map(([id])=>id));
  const subjectNames={physics:'Physics',chemistry:'Chemistry',botany:'Botany',zoology:'Zoology'};
  const todayKey='<?= e(today()) ?>';
  function saveStatus(c,status){
   progress.set(c.id,status);
+  if(status==='known')dailyDone.add(c.id);else dailyDone.delete(c.id);
   fetch(location.href,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({flashcard_action:'save_progress',card_id:c.id,status})})
    .then(r=>r.json()).then(d=>{if(!d.ok)throw new Error('save failed');})
    .catch(()=>{$('fcFeedback').textContent='Progress could not be saved right now. Please check your connection and try again.';});
@@ -171,8 +173,7 @@ $decks = [
   const pct=ids.length?Math.round(mastered/ids.length*100):0;
   $('fcOverallPct').textContent=pct+'%';$('fcOverallRing').style.background='conic-gradient(#8a6cff '+pct+'%,#171d35 0)';
   $('fcMastered').textContent=mastered;$('fcToReview').textContent=needs;$('fcUnseen').textContent=ids.length-mastered;
-  const doneToday=ids.filter(id=>progress.get(id)==='known'&&savedProgress[id]&&savedProgress[id].day===todayKey).length;
-  $('fcToday').textContent=Math.min(doneToday,10)+'/10';
+  $('fcToday').textContent=Math.min(dailyDone.size,10)+'/10';
   $('fcSubjectProgress').innerHTML=Object.keys(decks).map(s=>{const total=decks[s].length,done=decks[s].filter((c,i)=>progress.get(s+'-'+i)==='known').length,p=total?Math.round(done/total*100):0;return '<div><label><span>'+subjectNames[s]+'</span><b>'+p+'%</b></label><i><b style="width:'+p+'%"></b></i></div>';}).join('');
   $('fcFeedback').textContent=pct>=80?'Excellent consistency. Keep revisiting cards marked for revision.':pct>=40?'Good progress. Focus next on the cards you marked for revision.':mastered?'You are building momentum. Keep going one session at a time.':'Your progress is saved to your account as you mark cards.';
  }
