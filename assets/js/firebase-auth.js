@@ -97,16 +97,6 @@ if (config && config.apiKey && form) {
     window.location.assign(data.redirect || '/portal/roadmap.php');
   }
 
-  // Existing accounts may still use the original PHP password hash. Let them
-  // explicitly bypass Firebase and authenticate against the preserved local account.
-  const legacyButton = document.getElementById('legacyLoginButton');
-  if (legacyButton) {
-    legacyButton.addEventListener('click', () => {
-      showStatus('Signing in with your original NEET Society account…');
-      HTMLFormElement.prototype.submit.call(form);
-    });
-  }
-
   const googleButton = document.getElementById('googleAuthButton');
   if (googleButton) {
     googleButton.addEventListener('click', async () => {
