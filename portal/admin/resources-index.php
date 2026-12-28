@@ -56,6 +56,11 @@ require __DIR__ . '/_top.php';
  </form>
 </div>
 <div class="panel">
+ <div class="panel-head"><h3>Bulk Physics &amp; Chemistry PDF manager</h3><span class="pill pill-grey">BULK</span></div>
+ <p class="muted">View every Physics and Chemistry PDF resource across all chapters, then hide all, restore all, or delete all database entries in one action.</p>
+ <a class="btn btn-primary" href="<?= e(url("portal/admin/resources-bulk-pdfs.php")) ?>">Open bulk PDF manager</a>
+</div>
+<div class="panel">
  <div class="panel-head"><h3>Repository PDF importer</h3><span class="pill pill-grey">ONE-CLICK</span></div>
  <p class="muted">After PDF files are committed to the GitHub resource library, click below to let Render copy them into Backblaze and assign them to the matching chapters. No phone upload required.</p>
  <a class="btn btn-primary" href="<?= e(url("portal/admin/resources-import.php")) ?>">Import PDFs from GitHub</a>
