@@ -30,7 +30,7 @@ function cbt_ensure_schema(): void
             id $id, attempt_id $int NOT NULL, question_id $int NOT NULL,
             position $int NOT NULL, option_order $text NOT NULL,
             chosen $int NOT NULL DEFAULT -1, marked $int NOT NULL DEFAULT 0,
-            saved_at $text, UNIQUE (attempt_id, question_id)" . ($mysql ? ", KEY ix_cbt_questions_attempt_position (attempt_id, position)" : "") . "
+            visited $int NOT NULL DEFAULT 0, saved_at $text, UNIQUE (attempt_id, question_id)" . ($mysql ? ", KEY ix_cbt_questions_attempt_position (attempt_id, position)" : "") . "
         )" . ($mysql ? " ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci" : ""),
         'cbt_audit_logs' => "CREATE TABLE IF NOT EXISTS cbt_audit_logs (
             id $id, attempt_id $int NOT NULL, user_id $int NOT NULL,
@@ -42,6 +42,30 @@ function cbt_ensure_schema(): void
             db()->exec($sql);
         }
     }
+
+    // Additive migration: preserve existing attempts while persisting question visits.
+    if (!cbt_column_exists('cbt_attempt_questions', 'visited')) {
+        db()->exec('ALTER TABLE ' . quote_ident('cbt_attempt_questions') . ' ADD COLUMN ' . quote_ident('visited') . ' ' . ($mysql ? 'INT' : 'INTEGER') . ' NOT NULL DEFAULT 0');
+    }
+}
+
+function cbt_column_exists(string $table, string $column): bool
+{
+    if (!preg_match('/^[a-z_]+$/', $table) || !preg_match('/^[a-z_]+$/', $column)) {
+        return false;
+    }
+    if (is_sqlite()) {
+        $columns = q_all('PRAGMA table_info(' . quote_ident($table) . ')');
+        foreach ($columns as $item) {
+            if ((string) ($item['name'] ?? '') === $column) return true;
+        }
+        return false;
+    }
+    $columns = q_all('SHOW COLUMNS FROM ' . quote_ident($table));
+    foreach ($columns as $item) {
+        if ((string) ($item['Field'] ?? '') === $column) return true;
+    }
+    return false;
 }
 
 function cbt_audit(int $attemptId, int $userId, string $event, array $meta = []): void
@@ -119,6 +143,7 @@ function cbt_public_question(int $attemptId, array $row, bool $review = false): 
         'id' => (int) $q['id'], 'subject_id' => (int) $q['subject_id'], 'subject_name' => (string) ($q['subject_name'] ?? ''), 'position' => (int) $row['position'],
         'question' => $q['question'], 'options' => $display,
         'chosen' => (int) $row['chosen'], 'marked' => (int) $row['marked'],
+        'visited' => (int) ($row['visited'] ?? 0),
         'difficulty' => $q['difficulty'], 'pyq_year' => $q['pyq_year'],
     ];
     if ($review) {
