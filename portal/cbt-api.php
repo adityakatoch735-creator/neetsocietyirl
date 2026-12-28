@@ -66,7 +66,8 @@ try {
             shuffle($pool);
             $selected = array_slice($pool, 0, $limit);
             $started = now();
-            $deadline = $duration > 0 ? date('Y-m-d H:i:s', time() + $duration) : null;
+            // Timed exams start only after the student accepts the exam instructions.
+            // The begin_exam action sets the server deadline after fullscreen/windowed entry.
             $attemptId = db_insert('cbt_attempts', [
                 'user_id' => $uid, 'exam_id' => $mode === 'exam' ? (int) $exam['id'] : 0,
                 'mode' => $mode, 'status' => 'in_progress', 'started_at' => $started,
@@ -82,6 +83,37 @@ try {
             }
             cbt_audit($attemptId, $uid, 'attempt_started', ['mode' => $mode, 'total' => count($selected)]);
             json_out(['ok' => 1, 'attempt_id' => $attemptId, 'resumed' => 0]);
+        }
+
+        case 'begin_exam': {
+            $attemptId = (int) ($_POST['attempt_id'] ?? 0);
+            $attempt = cbt_json_attempt($attemptId, $uid);
+            if ($attempt['status'] !== 'in_progress') json_out(['error' => 'attempt_closed'], 409);
+            if ($attempt['mode'] !== 'exam' || (int) $attempt['exam_id'] <= 0) json_out(['error' => 'not_a_timed_exam'], 422);
+
+            if (empty($attempt['deadline_at'])) {
+                $duration = (int) q_val('SELECT duration_secs FROM cbt_exams WHERE id = ?', [(int) $attempt['exam_id']], 7200);
+                $duration = max(60, min(14400, $duration));
+                $startedAt = now();
+                $deadlineAt = date('Y-m-d H:i:s', time() + $duration);
+                q("UPDATE cbt_attempts SET started_at = ?, deadline_at = ? WHERE id = ? AND user_id = ? AND status = 'in_progress' AND (deadline_at IS NULL OR deadline_at = '')",
+                    [$startedAt, $deadlineAt, $attemptId, $uid]);
+                $attempt = cbt_owned_attempt($attemptId, $uid) ?: $attempt;
+                if (!empty($attempt['deadline_at'])) {
+                    cbt_audit($attemptId, $uid, 'exam_clock_started', ['duration_secs' => $duration]);
+                }
+            }
+
+            if (cbt_expired($attempt)) {
+                cbt_submit($attemptId, $uid, true);
+                json_out(['error' => 'time_expired', 'redirect' => url('portal/cbt.php?attempt=' . $attemptId)], 409);
+            }
+            json_out([
+                'ok' => 1,
+                'deadline_ms' => !empty($attempt['deadline_at']) ? (int) strtotime($attempt['deadline_at']) * 1000 : null,
+                'server_now_ms' => (int) round(microtime(true) * 1000),
+                'started' => !empty($attempt['deadline_at']),
+            ]);
         }
 
         case 'save_answer': {
@@ -149,16 +181,93 @@ try {
             json_out(['ok' => 1, 'marked' => $marked]);
         }
 
+        case 'integrity_status': {
+            $attemptId = (int) ($_POST['attempt_id'] ?? 0);
+            $attempt = cbt_json_attempt($attemptId, $uid);
+            $strikes = (int) q_val(
+                'SELECT COUNT(*) FROM cbt_audit_logs WHERE attempt_id = ? AND user_id = ? AND event IN (?, ?)',
+                [$attemptId, $uid, 'integrity_tab_hidden', 'integrity_fullscreen_exit'],
+                0
+            );
+            $autoSubmitted = (int) q_val(
+                'SELECT COUNT(*) FROM cbt_audit_logs WHERE attempt_id = ? AND user_id = ? AND event = ?',
+                [$attemptId, $uid, 'integrity_auto_submit'],
+                0
+            ) > 0;
+            json_out([
+                'ok' => 1,
+                'status' => $attempt['status'],
+                'integrity_strikes' => $strikes,
+                'warning_limit' => 3,
+                'auto_submitted' => $autoSubmitted,
+                'redirect' => ($autoSubmitted || $attempt['status'] === 'submitted')
+                    ? url('portal/cbt.php?attempt=' . $attemptId)
+                    : null,
+            ]);
+        }
+
         case 'event': {
             $attemptId = (int) ($_POST['attempt_id'] ?? 0);
             $attempt = cbt_json_attempt($attemptId, $uid);
-            if ($attempt['status'] !== 'in_progress') json_out(['ok' => 1, 'ignored' => 1]);
+            if ($attempt['status'] !== 'in_progress') {
+                json_out(['ok' => 1, 'ignored' => 1, 'status' => $attempt['status']]);
+            }
+
             $event = (string) ($_POST['event'] ?? '');
-            if (!in_array($event, ['tab_hidden', 'window_blur'], true)) json_out(['error' => 'invalid_event'], 422);
-            $recent = (int) q_val('SELECT COUNT(*) FROM cbt_audit_logs WHERE attempt_id = ? AND user_id = ? AND event = ? AND created_at >= ?',
-                [$attemptId, $uid, $event, date('Y-m-d H:i:s', time() - 3)], 0);
-            if ($recent === 0) cbt_audit($attemptId, $uid, $event);
-            json_out(['ok' => 1]);
+            if (!in_array($event, ['tab_hidden', 'fullscreen_exit', 'window_blur'], true)) {
+                json_out(['error' => 'invalid_event'], 422);
+            }
+
+            $countable = in_array($event, ['tab_hidden', 'fullscreen_exit'], true);
+            $newStrike = false;
+            if ($countable) {
+                // Avoid double-counting one interruption when both visibility and
+                // fullscreen events fire during the same browser/app switch.
+                $recent = (int) q_val(
+                    'SELECT COUNT(*) FROM cbt_audit_logs WHERE attempt_id = ? AND user_id = ? AND event IN (?, ?) AND created_at >= ?',
+                    [$attemptId, $uid, 'integrity_tab_hidden', 'integrity_fullscreen_exit', date('Y-m-d H:i:s', time() - 2)],
+                    0
+                );
+                if ($recent === 0) {
+                    $auditEvent = $event === 'tab_hidden' ? 'integrity_tab_hidden' : 'integrity_fullscreen_exit';
+                    cbt_audit($attemptId, $uid, $auditEvent, ['source' => $event]);
+                    $newStrike = true;
+                }
+            } else {
+                // Keep older clients compatible; blur alone is not a counted strike.
+                cbt_audit($attemptId, $uid, 'window_blur', ['counted' => false]);
+            }
+
+            $strikes = (int) q_val(
+                'SELECT COUNT(*) FROM cbt_audit_logs WHERE attempt_id = ? AND user_id = ? AND event IN (?, ?)',
+                [$attemptId, $uid, 'integrity_tab_hidden', 'integrity_fullscreen_exit'],
+                0
+            );
+
+            if ($strikes >= 4 && $attempt['status'] === 'in_progress') {
+                $result = cbt_submit($attemptId, $uid, false);
+                cbt_audit($attemptId, $uid, 'integrity_auto_submit', [
+                    'integrity_strikes' => $strikes,
+                    'trigger' => $event,
+                ]);
+                json_out([
+                    'ok' => 1,
+                    'integrity_strikes' => $strikes,
+                    'warning_limit' => 3,
+                    'new_strike' => $newStrike,
+                    'auto_submitted' => true,
+                    'score' => (int) $result['score'],
+                    'redirect' => url('portal/cbt.php?attempt=' . $attemptId),
+                ]);
+            }
+
+            json_out([
+                'ok' => 1,
+                'integrity_strikes' => $strikes,
+                'warning_limit' => 3,
+                'new_strike' => $newStrike,
+                'auto_submitted' => false,
+            ]);
         }
 
         case 'submit': {
