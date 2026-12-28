@@ -361,6 +361,92 @@ if (!$isExamRunning) require __DIR__ . '/../partials/header.php';
  .cbt-palette{grid-template-columns:repeat(6,minmax(0,1fr))!important}
 }
 
+
+/* Reference-inspired NEET Society exam layout: left navigator, clean question canvas. */
+.cbt-exam-screen{background:#f5f2ed!important;color:#241317!important}
+.exam-topbar{min-height:74px!important;grid-template-columns:auto minmax(160px,1fr) auto auto!important;padding:10px clamp(16px,2.8vw,38px)!important;background:linear-gradient(105deg,#30050d 0%,#650d20 58%,#3c0711 100%)!important;border-bottom:2px solid #d9b65f!important}
+.exam-brand-mark{background:linear-gradient(145deg,#f2d58e,#c18c35)!important;color:#4b0712!important;border:1px solid #ffe8ac!important;box-shadow:0 5px 16px #d8b15c35!important}
+.exam-title-block h1{font-size:clamp(16px,1.55vw,20px)!important}
+.exam-timer{background:#26050b!important;border-color:#e0bf72!important;min-width:190px!important;text-align:center!important}
+.exam-timer strong{letter-spacing:.08em!important}
+.exam-toolbar{min-height:48px!important;justify-content:flex-end!important;padding:7px clamp(16px,2.8vw,38px)!important;background:#fffdf9!important;border-bottom:1px solid #e8dfd3!important}
+.exam-display-controls button{min-width:38px!important;min-height:34px!important}
+.exam-stage{max-width:1680px!important;grid-template-columns:minmax(260px,300px) minmax(0,1fr)!important;gap:16px!important;padding:16px clamp(16px,2.8vw,38px) 18px!important}
+.exam-sidebar{grid-column:1!important;grid-row:1!important;position:sticky!important;top:12px!important;border-radius:13px!important;border-color:#e6dac7!important;box-shadow:0 8px 24px #3010180b!important}
+.exam-sidebar-head{background:linear-gradient(120deg,#fffaf0,#f7efdf)!important;padding:15px 15px 12px!important}
+.exam-sidebar-head h2{font-size:14px!important;color:#4b0712!important}
+.exam-sidebar-content{padding-bottom:4px!important}
+.exam-section-tabs{display:grid!important;grid-template-columns:1fr!important;gap:6px!important;padding:12px 12px 8px!important}
+.exam-section-tab{width:100%!important;min-width:0!important;min-height:52px!important;padding:8px 10px!important;border-radius:9px!important;background:#fff!important;border:1px solid #e9dfd2!important;color:#4b0712!important}
+.exam-section-tab.active{background:linear-gradient(110deg,#4b0712,#78152a)!important;color:#fff5df!important;border-color:#d8b15e!important;box-shadow:0 4px 12px #4b07121c!important}
+.exam-section-letter{width:30px!important;height:30px!important;border-radius:8px!important;background:#f1e2bf!important;color:#4b0712!important}
+.exam-section-tab.active .exam-section-letter{background:#f3d88f!important}
+.exam-section-count{font-variant-numeric:tabular-nums!important}
+.exam-palette-info{padding:10px 14px 0!important;font-size:10px!important;color:#79656a!important}
+.cbt-palette{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:7px!important;padding:10px 13px 14px!important;max-height:300px!important}
+.cbt-palette button{min-height:37px!important;border-radius:8px!important;font-size:11px!important}
+.exam-legend{padding:12px 13px!important;gap:9px 7px!important}
+.exam-legend-item{font-size:9px!important}
+.exam-stat-grid{padding:12px 13px!important}
+.exam-submit-area{padding:0 13px 14px!important}
+.exam-submit-btn{background:linear-gradient(110deg,#4b0712,#84172b)!important;border-color:#d8b15c!important}
+.exam-integrity-note{margin:8px 13px 14px!important}
+.exam-question-area{grid-column:2!important;grid-row:1!important;min-width:0!important}
+.exam-question-card{min-height:min(690px,calc(100vh - 190px))!important;border-radius:13px!important;border-color:#e5ddd3!important;box-shadow:0 8px 26px #3010180b!important}
+.exam-question-head{padding:17px 22px!important;background:#fffdfb!important}
+.exam-question-number{background:#f5ead2!important;color:#4b0712!important;border-color:#e6d2a5!important}
+.exam-question-content{padding:clamp(24px,3.2vw,42px)!important}
+.exam-question-content h2{font-size:clamp(19px,1.8vw,24px)!important;line-height:1.62!important;color:#241317!important;font-weight:650!important}
+.exam-options{max-width:none!important;gap:9px!important}
+.exam-options .cbt-option{display:flex!important;align-items:center!important;min-height:58px!important;margin:0!important;padding:13px 16px!important;border:1px solid #e4ddd4!important;border-radius:9px!important;background:#fff!important;color:#27171a!important;box-shadow:0 2px 6px #26101408!important}
+.exam-options .cbt-option:hover{border-color:#c7a14d!important;background:#fffaf0!important}
+.exam-options .cbt-option.selected{border:2px solid #7b1428!important;background:#fff5e8!important;box-shadow:inset 4px 0 #7b1428!important}
+.exam-options .cbt-letter{width:29px!important;height:29px!important;flex-basis:29px!important;background:#4b0712!important;color:#ffe6a5!important;border-radius:7px!important}
+.exam-bottom-actions{padding:14px 20px!important;background:#fffdf9!important}
+.exam-action-btn{min-height:42px!important;border-radius:9px!important}
+.exam-action-btn.primary{background:linear-gradient(110deg,#4b0712,#84172b)!important;border-color:#d8b15c!important}
+.exam-bottomline{max-width:1680px!important;padding:0 clamp(16px,2.8vw,38px) 16px!important}
+.palette-collapsed{grid-template-columns:64px minmax(0,1fr)!important}
+.palette-collapsed .exam-sidebar{grid-column:1!important}
+.palette-collapsed .exam-question-area{grid-column:2!important}
+@media(max-width:1050px){
+ .exam-stage{grid-template-columns:250px minmax(0,1fr)!important}
+ .exam-topbar{grid-template-columns:auto minmax(0,1fr) auto!important}
+ .exam-candidate{display:none!important}
+ .cbt-palette{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+}
+@media(max-width:760px){
+ .exam-toolbar{padding:7px 12px!important}
+ .exam-stage{grid-template-columns:minmax(0,1fr)!important;padding:10px!important;gap:10px!important}
+ .exam-question-area{grid-column:1!important;grid-row:1!important}
+ .exam-sidebar{grid-column:1!important;grid-row:2!important;position:static!important}
+ .exam-sidebar-content{display:block!important}
+ .exam-section-tabs{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px!important;padding:10px 9px 6px!important}
+ .exam-section-tab{min-height:58px!important;display:grid!important;grid-template-columns:27px minmax(0,1fr)!important;gap:5px!important;padding:7px!important}
+ .exam-section-tab .exam-section-letter{grid-row:1/3;width:26px!important;height:26px!important}
+ .exam-section-name{font-size:10px!important}
+ .exam-section-detail{font-size:8px!important}
+ .exam-section-count{grid-column:2!important;margin:0!important;font-size:9px!important}
+ .cbt-palette{grid-template-columns:repeat(8,minmax(0,1fr))!important;max-height:220px!important}
+ .exam-question-card{min-height:0!important}
+ .exam-question-content{padding:20px 15px!important}
+ .exam-question-content h2{font-size:18px!important}
+ .exam-bottom-actions{gap:8px!important}
+ .exam-bottomline{padding:0 12px 12px!important}
+ .palette-collapsed{grid-template-columns:1fr!important}
+ .palette-collapsed .exam-question-area,.palette-collapsed .exam-sidebar{grid-column:1!important}
+}
+@media(max-width:420px){
+ .exam-topbar{grid-template-columns:auto minmax(0,1fr)!important}
+ .exam-timer{grid-column:1/-1!important}
+ .exam-brand-text{font-size:11px!important}
+ .exam-section-tabs{grid-template-columns:1fr!important}
+ .exam-section-tab{display:flex!important;min-height:45px!important}
+ .exam-section-tab .exam-section-letter{width:27px!important;height:27px!important}
+ .exam-section-count{margin-left:auto!important}
+ .cbt-palette{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+}
+
 </style>
 <main class="page cbt-page<?= $isExamRunning ? " cbt-exam-host" : "" ?>" style="padding-top:20px"><div class="wrap<?= $isExamRunning ? " cbt-exam-wrap" : "" ?>">
 <?php if (!$attempt): ?>
@@ -462,25 +548,8 @@ if (!$isExamRunning) require __DIR__ . '/../partials/header.php';
       </header>
 
       <div class="exam-toolbar">
-        <nav class="exam-section-tabs" aria-label="Subject sections">
-          <button type="button" class="exam-section-tab active" data-section="A">
-            <span class="exam-section-letter">A</span>
-            <span><span class="exam-section-name">Physics</span><span class="exam-section-detail">Section A</span></span>
-            <span class="exam-section-count" id="sectionCountA"></span>
-          </button>
-          <button type="button" class="exam-section-tab" data-section="B">
-            <span class="exam-section-letter">B</span>
-            <span><span class="exam-section-name">Chemistry</span><span class="exam-section-detail">Section B</span></span>
-            <span class="exam-section-count" id="sectionCountB"></span>
-          </button>
-          <button type="button" class="exam-section-tab" data-section="C">
-            <span class="exam-section-letter">C</span>
-            <span><span class="exam-section-name">Biology</span><span class="exam-section-detail">Section C</span></span>
-            <span class="exam-section-count" id="sectionCountC"></span>
-          </button>
-        </nav>
         <div class="exam-display-controls" role="toolbar" aria-label="Question display controls">
-          <span>Text size</span>
+          <span>Question display</span>
           <button type="button" id="fontDown" aria-label="Decrease question text size">A−</button>
           <button type="button" id="fontUp" aria-label="Increase question text size">A+</button>
           <button type="button" id="contrastBtn" aria-pressed="false">High contrast</button>
@@ -520,6 +589,23 @@ if (!$isExamRunning) require __DIR__ . '/../partials/header.php';
             <button type="button" id="paletteToggle" aria-expanded="true">Collapse ‹</button>
           </header>
           <div class="exam-sidebar-content" id="examSidebarContent">
+            <nav class="exam-section-tabs" aria-label="Subject sections">
+              <button type="button" class="exam-section-tab active" data-section="A">
+                <span class="exam-section-letter">A</span>
+                <span><span class="exam-section-name">Physics</span><span class="exam-section-detail">Section A</span></span>
+                <span class="exam-section-count" id="sectionCountA"></span>
+              </button>
+              <button type="button" class="exam-section-tab" data-section="B">
+                <span class="exam-section-letter">B</span>
+                <span><span class="exam-section-name">Chemistry</span><span class="exam-section-detail">Section B</span></span>
+                <span class="exam-section-count" id="sectionCountB"></span>
+              </button>
+              <button type="button" class="exam-section-tab" data-section="C">
+                <span class="exam-section-letter">C</span>
+                <span><span class="exam-section-name">Biology</span><span class="exam-section-detail">Section C</span></span>
+                <span class="exam-section-count" id="sectionCountC"></span>
+              </button>
+            </nav>
             <div class="exam-palette-info" id="paletteInfo">Physics · Questions in this section</div>
             <div class="cbt-palette" id="palette"></div>
             <div class="exam-legend" aria-label="Question status legend">
