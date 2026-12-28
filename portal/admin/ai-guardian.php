@@ -1,5 +1,5 @@
 <?php
-/** Stage 1: read-only website and chapter-resource health scanner. */
+/** Stage 2: read-only scanner with advisory AI diagnosis. */
 require_once dirname(__DIR__, 2) . '/includes/bootstrap.php';
 require_once dirname(__DIR__, 2) . '/includes/views.php';
 $ADMIN_USER = require_admin();
@@ -111,9 +111,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && (string) ($_POST['guardian_action']
             $safeFindings[] = [
                 'finding_index' => $i,
                 'severity' => (string) $finding['level'],
-                'issue' => mb_substr((string) $finding['title'], 0, 120),
-                'details' => mb_substr((string) $finding['detail'], 0, 500),
-                'chapter_key' => mb_substr((string) $finding['chapter'], 0, 140),
+                'issue' => (function_exists('mb_substr') ? mb_substr((string) $finding['title'], 0, 120) : substr((string) $finding['title'], 0, 120)),
+                'details' => (function_exists('mb_substr') ? mb_substr((string) $finding['detail'], 0, 500) : substr((string) $finding['detail'], 0, 500)),
+                'chapter_key' => (function_exists('mb_substr') ? mb_substr((string) $finding['chapter'], 0, 140) : substr((string) $finding['chapter'], 0, 140)),
                 'resource_id' => (int) $finding['id'],
             ];
         }
@@ -151,7 +151,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && (string) ($_POST['guardian_action']
         if (!is_string($raw) || $raw === '') {
             $aiError = 'The AI service could not be reached. ' . ($curlError !== '' ? $curlError : 'Please try again later.');
         } elseif ($httpCode < 200 || $httpCode >= 300) {
-            error_log('AI Guardian OpenAI API returned HTTP ' . $httpCode . ': ' . mb_substr($raw, 0, 1000));
+            error_log('AI Guardian OpenAI API returned HTTP ' . $httpCode . ': ' . substr($raw, 0, 1000));
             $aiError = 'The AI service returned an error (HTTP ' . $httpCode . '). Check the server configuration and try again.';
         } else {
             $api = json_decode($raw, true);
@@ -174,14 +174,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && (string) ($_POST['guardian_action']
                     if (!is_array($item) || !isset($item['finding_index']) || !isset($allowed[(int) $item['finding_index']])) continue;
                     $recommendations[] = [
                         'finding_index' => (int) $item['finding_index'],
-                        'likely_cause' => mb_substr((string) ($item['likely_cause'] ?? ''), 0, 700),
-                        'suggested_check' => mb_substr((string) ($item['suggested_check'] ?? ''), 0, 700),
-                        'safe_repair_idea' => mb_substr((string) ($item['safe_repair_idea'] ?? ''), 0, 700),
+                        'likely_cause' => (function_exists('mb_substr') ? mb_substr((string) ($item['likely_cause'] ?? ''), 0, 700) : substr((string) ($item['likely_cause'] ?? ''), 0, 700)),
+                        'suggested_check' => (function_exists('mb_substr') ? mb_substr((string) ($item['suggested_check'] ?? ''), 0, 700) : substr((string) ($item['suggested_check'] ?? ''), 0, 700)),
+                        'safe_repair_idea' => (function_exists('mb_substr') ? mb_substr((string) ($item['safe_repair_idea'] ?? ''), 0, 700) : substr((string) ($item['safe_repair_idea'] ?? ''), 0, 700)),
                         'confidence' => in_array(($item['confidence'] ?? ''), ['low', 'medium', 'high'], true) ? $item['confidence'] : 'low',
                     ];
                 }
                 $aiDiagnosis = [
-                    'summary' => mb_substr((string) $parsed['summary'], 0, 1200),
+                    'summary' => (function_exists('mb_substr') ? mb_substr((string) $parsed['summary'], 0, 1200) : substr((string) $parsed['summary'], 0, 1200)),
                     'recommendations' => $recommendations,
                 ];
             }
@@ -194,8 +194,8 @@ $ADMIN = ['type' => 'guardian'];
 require __DIR__ . '/_top.php';
 ?>
 <div class="panel">
-  <div class="panel-head"><h3>Website Guardian · Stage 1</h3><span class="pill pill-grey">READ-ONLY SCAN</span></div>
-  <p class="muted">Scans the curriculum manifest and chapter resource records for empty chapters, missing resource sections, malformed URLs and duplicate links. This stage does not edit, hide, delete or publish anything.</p>
+  <div class="panel-head"><h3>Website Guardian · Stage 2</h3><span class="pill pill-grey">READ-ONLY SCAN</span></div>
+  <p class="muted">Scans curriculum and chapter resources, then optionally asks AI to explain findings and suggest safe checks. AI output is advisory only; no records are edited, hidden, deleted or published.</p>
   <?php if (!$manifest || !$chapters): ?><div class="alert err">The curriculum manifest could not be read. No scan was performed.</div>
   <?php elseif (!$tableReady): ?><div class="alert err">The chapter_resources table is unavailable. Apply and verify the chapter-resource migration before scanning database resources.</div>
   <?php else: ?>
