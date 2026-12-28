@@ -103,6 +103,6 @@ if (firebase_enabled()):
   $firebaseClientConfig = firebase_client_config();
 ?>
 <script>window.NEET_FIREBASE_CONFIG = <?= json_encode($firebaseClientConfig, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT) ?>;</script>
-<script type="module" src="<?= e(url('assets/js/firebase-auth.js')) ?>?v=3"></script>
+<script type="module" src="<?= e(url('assets/js/firebase-auth.js')) ?>?v=4"></script>
 <?php endif; ?>
 <?php require __DIR__ . '/../partials/footer.php'; ?>
