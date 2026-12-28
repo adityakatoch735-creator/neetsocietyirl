@@ -181,7 +181,7 @@ $sections = [
     <div class="chapter-library-intro">
       <span class="pill pill-grey">Chapter learning library</span>
       <p class="tiny muted">Choose a section to explore its study resources. New materials are published by the NEET Society admin.</p>
-      <?php if (is_admin()): ?><a class="mini-link" href="<?= e(url('portal/admin/resources.php?key=' . rawurlencode($key) . '&subject=' . rawurlencode($subjectSlug))) ?>">Manage chapter resources <?= icon('edit', 14) ?></a><?php endif; ?>
+      <?php if (is_admin()): ?><a class="mini-link" href="<?= e(url('portal/admin/resources.php?resource_chapter_key=' . rawurlencode($key) . '&resource_subject=' . rawurlencode($subjectSlug))) ?>">Manage chapter resources <?= icon('edit', 14) ?></a><?php endif; ?>
     </div>
     <?php foreach ($sections as $sectionIndex => $section): ?>
       <section class="chapter-section" aria-labelledby="curriculum-section-<?= $sectionIndex ?>">
