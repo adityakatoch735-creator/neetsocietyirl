@@ -16,6 +16,7 @@ function admin_types(): array
     }
 
     return [
+        'cbt' => ['title' => 'CBT Examinations', 'desc' => 'Publish timed examinations and review student attempts and integrity signals.'],
         'subjects' => [
             'table' => 'subjects', 'title' => 'Subjects', 'single' => 'subject', 'icon' => 'layers', 'desc' => 'The roadmap cards on the student home page.',
             'order' => 'sort_order, id',
