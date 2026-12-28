@@ -87,9 +87,9 @@ require __DIR__ . '/../partials/head.php';
     <div id="firebaseStatus" class="alert tip" role="status" aria-live="polite" hidden></div>
     <?php endif; ?>
 
-    <?php if (cfg('google.client_id')): ?>
+    <?php if (registration_open() && firebase_enabled()): ?>
       <div class="divider">or</div>
-      <a class="btn btn-ghost btn-block" href="<?= e(url('portal/auth/google-start.php')) ?>"><?= icon('google', 20) ?> Continue with Google</a>
+      <button class="btn btn-ghost btn-block" type="button" id="googleAuthButton"><?= icon('google', 20) ?> Continue with Google</button>
     <?php endif; ?>
 
     <p class="auth-foot">Already registered? <a href="<?= e(url('portal/login.php')) ?>"><b>Sign in here</b></a></p>
@@ -102,6 +102,6 @@ if (firebase_enabled()):
   $firebaseClientConfig = firebase_client_config();
 ?>
 <script>window.NEET_FIREBASE_CONFIG = <?= json_encode($firebaseClientConfig, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT) ?>;</script>
-<script type="module" src="<?= e(url('assets/js/firebase-auth.js')) ?>?v=1"></script>
+<script type="module" src="<?= e(url('assets/js/firebase-auth.js')) ?>?v=3"></script>
 <?php endif; ?>
 <?php require __DIR__ . '/../partials/footer.php'; ?>
