@@ -149,7 +149,7 @@ $decks = [
   index=0;document.querySelectorAll('[data-subject]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.subject===s)));render();
  }
  document.querySelectorAll('[data-subject]').forEach(b=>b.addEventListener('click',()=>setSubject(b.dataset.subject)));
- card.addEventListener('click',flip);$('fcFlip').addEventListener('click',flip);
+ let swipeHandled=false;\n card.addEventListener('click',()=>{if(swipeHandled){swipeHandled=false;return;}flip();});$('fcFlip').addEventListener('click',flip);
  $('fcPrev').addEventListener('click',()=>move(-1));$('fcNext').addEventListener('click',()=>move(1));
  $('fcAgain').addEventListener('click',()=>{const c=current();if(c){review.add(c.id);known.delete(c.id);render();}});
  $('fcKnow').addEventListener('click',()=>{const c=current();if(c){known.add(c.id);review.delete(c.id);move(index<cards.length-1?1:0);}});
@@ -163,7 +163,7 @@ $decks = [
  card.addEventListener('pointerdown',e=>{startX=e.clientX;startY=e.clientY;});
  card.addEventListener('pointerup',e=>{
   const dx=e.clientX-startX,dy=e.clientY-startY;
-  if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)){move(dx<0?1:-1);}
+  if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)){swipeHandled=true;move(dx<0?1:-1);}
  });
  render();
 })();
