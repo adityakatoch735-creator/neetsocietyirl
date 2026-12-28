@@ -56,7 +56,7 @@ RUN docker-php-ext-install -j"$(nproc)" pdo_mysql opcache \
       echo 'RedirectMatch 404 ^/(storage|config|includes|partials|node_modules|tools|shots|\\.git)(/|$)'; \
     } > /etc/apache2/conf-available/neet.conf \
  && a2enconf neet \
- && printf '%s\\n' \
+ && printf '%s\n' \
       'expose_php = Off' \
       'display_errors = Off' \
       'log_errors = On' \
