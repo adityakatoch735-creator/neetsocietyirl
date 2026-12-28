@@ -39,7 +39,6 @@ require __DIR__ . '/../partials/head.php';
       <label>Email<input class="field" type="email" name="email" required value="<?= e($email) ?>" autofocus></label>
       <label>Password<input class="field" type="password" name="password" required></label>
       <button class="btn btn-primary btn-block btn-lg" type="submit">Sign in <?= icon('arrow', 19) ?></button>
-      <button class="btn btn-ghost btn-block" type="button" id="legacyLoginButton" style="margin-top:8px">Use my original NEET Society password</button>
       <p class="tiny muted center" style="margin-top:4px">
         Forgot your password? <a href="<?= e(url('portal/forgot.php')) ?>"><b>Reset it</b></a>
       </p>
