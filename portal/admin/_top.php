@@ -19,6 +19,7 @@ $NAV = [
     'questions' => ['manage.php?type=questions', 'Questions', 'spark'],
     'announcements' => ['manage.php?type=announcements', 'Announcements', 'flag'],
     'users' => ['users.php', 'Students', 'users'],
+    'database-agent' => ['database-agent.php', 'Database Agent', 'bot'],
     'settings' => ['settings.php', 'Settings', 'cog'],
 ];
 $PAGE_TITLE = 'Admin · ' . ($TYPES[$T]['title'] ?? 'Overview');
