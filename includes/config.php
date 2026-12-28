@@ -132,6 +132,21 @@ function env_overrides(array $c): array
             $hostFromEnv = true;
         }
     }
+    $firebase = is_array($c['firebase'] ?? null) ? $c['firebase'] : [];
+    foreach ([
+        'api_key' => 'NEET_FIREBASE_API_KEY',
+        'auth_domain' => 'NEET_FIREBASE_AUTH_DOMAIN',
+        'project_id' => 'NEET_FIREBASE_PROJECT_ID',
+        'app_id' => 'NEET_FIREBASE_APP_ID',
+        'messaging_sender_id' => 'NEET_FIREBASE_MESSAGING_SENDER_ID',
+    ] as $key => $env) {
+        $v = $get($env);
+        if ($v !== null) {
+            $firebase[$key] = $v;
+        }
+    }
+    $c['firebase'] = $firebase;
+
     $c['db'] = $db;
 
     /* A DB host supplied through the environment means "use MySQL": the sample config
