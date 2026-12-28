@@ -504,26 +504,6 @@
     },
     {
       "subject_slug": "chemistry",
-      "chapter_key": "che-u13-purification",
-      "category": "study_material",
-      "resource_type": "complete_notes",
-      "title": "Organic Chemistry: Some Basic Principles and Techniques — Complete Study Pack",
-      "description": "NEET Society complete study pack for Class XI Chemistry: Organic Chemistry: Some Basic Principles and Techniques.",
-      "file": "chemistry/che-u01-matter-atomic-theory/NEET Society Chemistry Chapter 8 Organic Chemistry GOC - Complete Study Pack.pdf",
-      "sort_order": 10
-    },
-    {
-      "subject_slug": "chemistry",
-      "chapter_key": "che-u13-analysis",
-      "category": "study_material",
-      "resource_type": "complete_notes",
-      "title": "Organic Chemistry: Some Basic Principles and Techniques — Complete Study Pack",
-      "description": "NEET Society complete study pack for Class XI Chemistry: Organic Chemistry: Some Basic Principles and Techniques.",
-      "file": "chemistry/che-u01-matter-atomic-theory/NEET Society Chemistry Chapter 8 Organic Chemistry GOC - Complete Study Pack.pdf",
-      "sort_order": 10
-    },
-    {
-      "subject_slug": "chemistry",
       "chapter_key": "che-u14-structure-nomenclature",
       "category": "study_material",
       "resource_type": "complete_notes",
@@ -541,26 +521,6 @@
       "description": "NEET Society complete study pack for Class XI Chemistry: Organic Chemistry: Some Basic Principles and Techniques.",
       "file": "chemistry/che-u01-matter-atomic-theory/NEET Society Chemistry Chapter 8 Organic Chemistry GOC - Complete Study Pack.pdf",
       "sort_order": 10
-    },
-    {
-      "subject_slug": "chemistry",
-      "chapter_key": "che-u13-purification",
-      "category": "study_material",
-      "resource_type": "short_notes",
-      "title": "Organic Chemistry: Some Basic Principles and Techniques — Short Notes",
-      "description": "NEET Society short notes for Class XI Chemistry: Organic Chemistry: Some Basic Principles and Techniques.",
-      "file": "chemistry/che-u01-matter-atomic-theory/NEET Society Chemistry Chapter 8 Organic Chemistry GOC - Short Notes.pdf",
-      "sort_order": 20
-    },
-    {
-      "subject_slug": "chemistry",
-      "chapter_key": "che-u13-analysis",
-      "category": "study_material",
-      "resource_type": "short_notes",
-      "title": "Organic Chemistry: Some Basic Principles and Techniques — Short Notes",
-      "description": "NEET Society short notes for Class XI Chemistry: Organic Chemistry: Some Basic Principles and Techniques.",
-      "file": "chemistry/che-u01-matter-atomic-theory/NEET Society Chemistry Chapter 8 Organic Chemistry GOC - Short Notes.pdf",
-      "sort_order": 20
     },
     {
       "subject_slug": "chemistry",
