@@ -50,14 +50,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     continue;
                 }
             } else {
-                if (!preg_match('#^chemistry/[a-z0-9-]{3,100}/[A-Za-z0-9._-]+\\.pdf$#', $relative)) {
+                $isLibraryFile = (bool) preg_match('#^chemistry/[a-z0-9-]{3,100}/[A-Za-z0-9._-]+\\.pdf$#', $relative);
+                $isRootStudyPdf = (bool) preg_match('#^NEET_Society_Chemistry_Chapter[0-9]+_(Complete_Study_Pack|Short_Notes)\\.pdf$#', $relative);
+                if (!$isLibraryFile && !$isRootStudyPdf) {
                     $errors[] = 'Skipped an invalid PDF manifest entry: ' . htmlspecialchars($title ?: $relative, ENT_QUOTES, 'UTF-8');
                     continue;
                 }
-                $fullPath = $root . '/content/resource-library/' . $relative;
-                $realRoot = realpath($root . '/content/resource-library/chemistry');
+                $fullPath = $isLibraryFile
+                    ? $root . '/content/resource-library/' . $relative
+                    : $root . '/' . $relative;
+                $allowedRoot = realpath($isLibraryFile ? $root . '/content/resource-library/chemistry' : $root);
                 $realFile = realpath($fullPath);
-                if (!$realRoot || !$realFile || !str_starts_with($realFile, $realRoot . DIRECTORY_SEPARATOR)
+                if (!$allowedRoot || !$realFile || !str_starts_with($realFile, $allowedRoot . DIRECTORY_SEPARATOR)
                     || !is_file($realFile) || !is_readable($realFile)) {
                     $errors[] = 'Missing or unsafe repository file: ' . $relative;
                     continue;
