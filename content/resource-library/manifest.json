@@ -4,46 +4,6 @@
   "items": [
     {
       "subject_slug": "chemistry",
-      "chapter_key": "che-u01-matter-atomic-theory",
-      "category": "study_material",
-      "resource_type": "complete_notes",
-      "title": "Matter, Atoms and Laws of Chemical Combination — Complete Notes",
-      "description": "Original topic-wise notes and worked examples.",
-      "file": "chemistry/NEET_Society_Chemistry_Chapter1_Complete_Notes_DRAFT.pdf",
-      "sort_order": 10
-    },
-    {
-      "subject_slug": "chemistry",
-      "chapter_key": "che-u01-matter-atomic-theory",
-      "category": "practice",
-      "resource_type": "dpp",
-      "title": "Matter, Atoms and Laws of Chemical Combination — DPP",
-      "description": "Original chapter practice worksheet.",
-      "file": "chemistry/NEET_Society_Chemistry_Chapter1_DPP.pdf",
-      "sort_order": 20
-    },
-    {
-      "subject_slug": "chemistry",
-      "chapter_key": "che-u01-matter-atomic-theory",
-      "category": "practice",
-      "resource_type": "neet_mcqs",
-      "title": "Matter, Atoms and Laws of Chemical Combination — Original NEET-style MCQs",
-      "description": "Original MCQs with answer explanations; not official PYQs.",
-      "file": "chemistry/NEET_Society_Chemistry_Chapter1_NEET_MCQ_Practice.pdf",
-      "sort_order": 30
-    },
-    {
-      "subject_slug": "chemistry",
-      "chapter_key": "che-u01-matter-atomic-theory",
-      "category": "revision",
-      "resource_type": "quick_revision",
-      "title": "Matter, Atoms and Laws of Chemical Combination — Quick Revision",
-      "description": "Topic recap and revision checklist.",
-      "file": "chemistry/NEET_Society_Chemistry_Chapter1_Quick_Revision.pdf",
-      "sort_order": 10
-    },
-    {
-      "subject_slug": "chemistry",
       "chapter_key": "che-u01-mole-stoichiometry",
       "category": "study_material",
       "resource_type": "complete_notes",
