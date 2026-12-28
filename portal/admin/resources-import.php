@@ -32,44 +32,64 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $title = trim((string) ($entry['title'] ?? ''));
             $description = trim((string) ($entry['description'] ?? ''));
             $relative = (string) ($entry['file'] ?? '');
+            $externalUrl = trim((string) ($entry['url'] ?? ''));
+            $isExternalLink = $externalUrl !== '';
             if (!in_array($subject, ['chemistry'], true)
                 || !preg_match('/^[a-z0-9-]{3,100}$/', $chapterKey)
                 || !in_array($category, ['study_material','practice','revision'], true)
                 || !preg_match('/^[a-z0-9_-]{2,60}$/', $type)
-                || $title === '' || mb_strlen($title) > 180
-                || !preg_match('#^chemistry/[a-z0-9-]{3,100}/[A-Za-z0-9._-]+\.pdf$#', $relative)) {
+                || $title === '' || mb_strlen($title) > 180) {
                 $errors[] = 'Skipped an invalid manifest entry: ' . htmlspecialchars($title ?: $relative, ENT_QUOTES, 'UTF-8');
                 continue;
             }
-            $fullPath = $root . '/content/resource-library/' . $relative;
-            $realRoot = realpath($root . '/content/resource-library/chemistry');
-            $realFile = realpath($fullPath);
-            if (!$realRoot || !$realFile || !str_starts_with($realFile, $realRoot . DIRECTORY_SEPARATOR)
-                || !is_file($realFile) || !is_readable($realFile)) {
-                $errors[] = 'Missing or unsafe repository file: ' . $relative;
-                continue;
-            }
-            if (filesize($realFile) < 8 || filesize($realFile) > 20 * 1024 * 1024) {
-                $errors[] = 'File size invalid (maximum 20 MB): ' . $relative;
-                continue;
-            }
-            $fh = fopen($realFile, 'rb');
-            $signature = $fh ? fread($fh, 5) : '';
-            if ($fh) fclose($fh);
-            if ($signature !== '%PDF-') {
-                $errors[] = 'File is not a valid PDF: ' . $relative;
-                continue;
+            if ($isExternalLink) {
+                if ($relative !== '' || !filter_var($externalUrl, FILTER_VALIDATE_URL)
+                    || strtolower((string) parse_url($externalUrl, PHP_URL_SCHEME)) !== 'https'
+                    || !in_array($type, ['ncert_guide'], true)) {
+                    $errors[] = 'Skipped an invalid external resource link: ' . htmlspecialchars($title, ENT_QUOTES, 'UTF-8');
+                    continue;
+                }
+            } else {
+                if (!preg_match('#^chemistry/[a-z0-9-]{3,100}/[A-Za-z0-9._-]+\\.pdf$#', $relative)) {
+                    $errors[] = 'Skipped an invalid PDF manifest entry: ' . htmlspecialchars($title ?: $relative, ENT_QUOTES, 'UTF-8');
+                    continue;
+                }
+                $fullPath = $root . '/content/resource-library/' . $relative;
+                $realRoot = realpath($root . '/content/resource-library/chemistry');
+                $realFile = realpath($fullPath);
+                if (!$realRoot || !$realFile || !str_starts_with($realFile, $realRoot . DIRECTORY_SEPARATOR)
+                    || !is_file($realFile) || !is_readable($realFile)) {
+                    $errors[] = 'Missing or unsafe repository file: ' . $relative;
+                    continue;
+                }
+                if (filesize($realFile) < 8 || filesize($realFile) > 20 * 1024 * 1024) {
+                    $errors[] = 'File size invalid (maximum 20 MB): ' . $relative;
+                    continue;
+                }
+                $fh = fopen($realFile, 'rb');
+                $signature = $fh ? fread($fh, 5) : '';
+                if ($fh) fclose($fh);
+                if ($signature !== '%PDF-') {
+                    $errors[] = 'File is not a valid PDF: ' . $relative;
+                    continue;
+                }
             }
             try {
-                $objectKey = 'resources/chemistry/' . $chapterKey . '/' . basename($relative);
-                b2_upload_pdf($realFile, $objectKey);
-                $storedUrl = 'b2://' . $objectKey;
+                if ($isExternalLink) {
+                    $storedUrl = $externalUrl;
+                    $resourceKind = 'link';
+                } else {
+                    $objectKey = 'resources/chemistry/' . $chapterKey . '/' . basename($relative);
+                    b2_upload_pdf($realFile, $objectKey);
+                    $storedUrl = 'b2://' . $objectKey;
+                    $resourceKind = 'file';
+                }
                 $existing = q_one('SELECT id FROM chapter_resources WHERE chapter_key = ? AND subject_slug = ? AND title = ? LIMIT 1', [$chapterKey, $subject, $title]);
                 $values = [
                     'chapter_key' => $chapterKey, 'subject_slug' => $subject,
                     'category' => $category, 'resource_type' => $type,
                     'title' => $title, 'description' => $description,
-                    'resource_url' => $storedUrl, 'resource_kind' => 'file',
+                    'resource_url' => $storedUrl, 'resource_kind' => $resourceKind,
                     'sort_order' => max(0, (int) ($entry['sort_order'] ?? 10)),
                     'is_active' => 1, 'updated_at' => now(),
                 ];

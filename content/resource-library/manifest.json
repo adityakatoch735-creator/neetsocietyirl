@@ -31,6 +31,16 @@
       "description": "Chapter 01 quick revision sheet.",
       "file": "chemistry/che-u01-matter-atomic-theory/NEET_Society_Chemistry_Chapter1_Quick_Revision.pdf",
       "sort_order": 40
+    },
+    {
+      "subject_slug": "chemistry",
+      "chapter_key": "che-u01-matter-atomic-theory",
+      "category": "study_material",
+      "resource_type": "ncert_guide",
+      "title": "NCERT Class 11 Chemistry — Chapter 1: Some Basic Concepts of Chemistry",
+      "description": "Official NCERT textbook PDF, hosted by NCERT. Opens directly from the official NCERT website.",
+      "url": "https://ncert.nic.in/textbook/pdf/kech101.pdf",
+      "sort_order": 30
     }
   ]
 }
