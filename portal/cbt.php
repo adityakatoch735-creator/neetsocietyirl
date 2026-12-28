@@ -174,9 +174,18 @@ require __DIR__ . '/../partials/header.php';
       const $ = id => document.getElementById(id);
       const post = async (action, data={}) => {
         const body = new URLSearchParams({csrf, action, attempt_id:String(attemptId), ...data});
-        const r = await fetch(<?= json_encode(url('portal/cbt-api.php')) ?>,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/x-www-form-urlencoded'},body});
-        const j = await r.json().catch(()=>({error:'bad_response'}));
-        if (!r.ok) { if (j.redirect) location.href=j.redirect; throw new Error(j.error || 'Request failed'); }
+        const r = await fetch(<?= json_encode(url('portal/cbt-api.php')) ?>,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/x-www-form-urlencoded','Accept':'application/json'},body});
+        const raw = await r.text();
+        let j;
+        try { j = JSON.parse(raw); }
+        catch (_) {
+          const type = r.headers.get('content-type') || '';
+          const detail = type.includes('text/html') || /^\\s*</.test(raw)
+            ? 'The server returned an HTML page instead of CBT data. Your session may have expired, or the CBT service may have an internal error.'
+            : 'The CBT server returned an unreadable response.';
+          throw new Error(detail + ' (HTTP ' + r.status + ')');
+        }
+        if (!r.ok) { if (j.redirect) location.href=j.redirect; throw new Error(j.message || j.error || 'Request failed'); }
         return j;
       };
       const answered = q => q.chosen >= 0;
@@ -218,7 +227,21 @@ require __DIR__ . '/../partials/header.php';
 <script>
 document.querySelectorAll('#practiceStart,.start-exam').forEach(form=>form.addEventListener('submit',async ev=>{
  ev.preventDefault();const btn=form.querySelector('button');btn.disabled=true;btn.textContent='Preparing your test…';
- try{const r=await fetch(form.action,{method:'POST',credentials:'same-origin',body:new FormData(form)});const j=await r.json();if(!r.ok)throw new Error(j.error==='question_bank_too_small'?'Not enough active questions for this exam yet.':(j.error||'Unable to start test'));location.href=<?= json_encode(url('portal/cbt.php?attempt=')) ?>+j.attempt_id}
+ try{
+   const r=await fetch(form.action,{method:'POST',credentials:'same-origin',headers:{'Accept':'application/json'},body:new FormData(form)});
+   const raw=await r.text();let j;
+   try{j=JSON.parse(raw)}catch(_){
+     const type=r.headers.get('content-type')||'';
+     const detail=type.includes('text/html')||/^\\s*</.test(raw)
+       ?'The server returned an HTML page instead of CBT data. Your session may have expired, or the CBT service may have an internal error.'
+       :'The CBT server returned an unreadable response.';
+     throw new Error(detail+' (HTTP '+r.status+')');
+   }
+   if(!r.ok){if(j.redirect){location.href=j.redirect;return}
+     throw new Error(j.message||(j.error==='question_bank_too_small'?'Not enough active questions for this exam yet.':(j.error||'Unable to start test')))}
+   if(!j.attempt_id)throw new Error('The server did not return an attempt ID. Please retry.');
+   location.href=<?= json_encode(url('portal/cbt.php?attempt=')) ?>+j.attempt_id
+ }
  catch(e){alert(e.message);btn.disabled=false;btn.textContent='Try again'}
 }));
 </script>
