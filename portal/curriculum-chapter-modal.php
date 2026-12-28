@@ -131,10 +131,15 @@ $resourceGroups = [];
 foreach ($chapterResourceRows as $resourceRow) {
     $storedResourceUrl = (string) ($resourceRow['resource_url'] ?? '');
     $isPrivateB2File = str_starts_with($storedResourceUrl, 'b2://');
-    // Keep YouTube links and private B2 PDFs; hide all other external resources.
+    // Keep private B2 files, YouTube links, and official NCERT Guide links.
+    // NCERT links are intentionally external: the portal opens the PDF on ncert.nic.in.
     if (!$isPrivateB2File) {
         $resourceHost = strtolower((string) parse_url($storedResourceUrl, PHP_URL_HOST));
-        if (!in_array($resourceHost, ['youtube.com', 'www.youtube.com', 'm.youtube.com', 'youtu.be', 'www.youtu.be'], true)) {
+        $isYoutube = in_array($resourceHost, ['youtube.com', 'www.youtube.com', 'm.youtube.com', 'youtu.be', 'www.youtu.be'], true);
+        $isOfficialNcertGuide = ($resourceRow['resource_type'] ?? '') === 'ncert_guide'
+            && $resourceHost === 'ncert.nic.in'
+            && strtolower((string) parse_url($storedResourceUrl, PHP_URL_SCHEME)) === 'https';
+        if (!$isYoutube && !$isOfficialNcertGuide) {
             continue;
         }
     }
