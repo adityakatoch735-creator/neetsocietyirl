@@ -55,7 +55,7 @@ require __DIR__ . '/../partials/head.php';
         <?php if (cfg('whatsapp_url')): ?> · <a href="<?= e(cfg('whatsapp_url')) ?>" rel="noopener">WhatsApp the teacher</a><?php endif; ?>
       </p>
     <?php else: ?>
-    <form method="post" class="form" autocomplete="on">
+    <form method="post" class="form" id="authForm" data-auth-mode="signup" autocomplete="on">
       <?= csrf_field() ?>
       <label>Full name<input class="field" name="name" required minlength="2" value="<?= e($OLD['name']) ?>" placeholder="Ananya Sharma"></label>
       <label>Email<input class="field" type="email" name="email" required value="<?= e($OLD['email']) ?>" placeholder="you@gmail.com"></label>
@@ -77,6 +77,14 @@ require __DIR__ . '/../partials/head.php';
       <label>City (optional)<input class="field" name="city" value="<?= e($OLD['city']) ?>" placeholder="Patna"></label>
       <button class="btn btn-primary btn-block btn-lg" type="submit">Create account &amp; open roadmap <?= icon('arrow', 19) ?></button>
     </form>
+    <div id="firebaseVerifyPanel" class="alert tip" role="status" aria-live="polite" hidden style="margin-top:14px">
+      <p id="firebaseVerifyText">Check your inbox for the verification email.</p>
+      <div class="row gap-s mt-s">
+        <button type="button" class="btn btn-primary btn-sm" id="firebaseFinishSignup">I've verified my email</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="firebaseResend">Resend email</button>
+      </div>
+    </div>
+    <div id="firebaseStatus" class="alert tip" role="status" aria-live="polite" hidden></div>
     <?php endif; ?>
 
     <?php if (cfg('google.client_id')): ?>
@@ -88,4 +96,12 @@ require __DIR__ . '/../partials/head.php';
     <p class="tiny muted center">By continuing you agree to use this portal for your own preparation.</p>
   </div>
 </div>
-<?php require __DIR__ . '/../partials/footer.php'; ?>
+<?php
+require __DIR__ . '/../partials/footer.php';
+require_once __DIR__ . '/../includes/firebase.php';
+if (firebase_enabled()):
+  $firebaseClientConfig = firebase_client_config();
+?>
+<script>window.NEET_FIREBASE_CONFIG = <?= json_encode($firebaseClientConfig, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT) ?>;</script>
+<script type="module" src="<?= e(url('assets/js/firebase-auth.js')) ?>?v=1"></script>
+<?php endif; ?>
