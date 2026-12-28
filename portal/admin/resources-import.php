@@ -50,7 +50,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     continue;
                 }
             } else {
-                $isLibraryFile = (bool) preg_match('#^chemistry/[a-z0-9-]{3,100}/[A-Za-z0-9._-]+\\.pdf$#', $relative);
+                $isLibraryFile = (bool) preg_match('#^chemistry/[a-z0-9-]{3,100}/[A-Za-z0-9._ -]+\\.pdf$#', $relative);
                 $isRootStudyPdf = (bool) preg_match('#^NEET_Society_Chemistry_Chapter[0-9]+_(Complete_Study_Pack|Short_Notes)\\.pdf$#', $relative);
                 if (!$isLibraryFile && !$isRootStudyPdf) {
                     $errors[] = 'Skipped an invalid PDF manifest entry: ' . htmlspecialchars($title ?: $relative, ENT_QUOTES, 'UTF-8');
