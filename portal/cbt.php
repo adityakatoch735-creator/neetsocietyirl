@@ -60,8 +60,37 @@ require __DIR__ . '/../partials/header.php';
 .cbt-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--muted)}
 .cbt-dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px}
 @media(max-width:760px){.cbt-grid,.cbt-layout{grid-template-columns:1fr}.cbt-side{order:-1}.cbt-palette{grid-template-columns:repeat(8,1fr)}}
+
+/* CBT exam mode: simple, familiar blue examination console */
+.cbt-page:has(#questionText){background:#f2f6fb;color:#17263c;min-height:calc(100vh - 70px)}
+.cbt-page:has(#questionText) .wrap{max-width:1440px}
+.cbt-page:has(#questionText) .between:first-child{background:#102b4e;color:#fff;padding:15px 20px;border-radius:7px;margin-bottom:14px}
+.cbt-page:has(#questionText) .between:first-child h1{color:#fff;font-size:23px;letter-spacing:0;margin:3px 0}
+.cbt-page:has(#questionText) .between:first-child .eyebrow,.cbt-page:has(#questionText) .between:first-child .muted{color:#d6e4f4}
+.cbt-page:has(#questionText) .between:first-child .cbt-card{background:#173b64;border:1px solid #426386;color:#fff;border-radius:6px}
+.cbt-page:has(#questionText) .cbt-layout{grid-template-columns:minmax(0,1fr) 270px;gap:14px;align-items:start}
+.cbt-page:has(#questionText) .cbt-question,.cbt-page:has(#questionText) .cbt-side{background:#fff;border:1px solid #d6e1ee;border-radius:7px;box-shadow:0 2px 8px rgba(20,48,80,.045)}
+.cbt-page:has(#questionText) .cbt-question{padding:24px;min-height:420px}
+.cbt-page:has(#questionText) #qLabel{background:#eaf2fb;color:#174a7c;border:1px solid #d5e4f4;border-radius:4px}
+.cbt-page:has(#questionText) #questionText{color:#17263c;font-size:20px!important;line-height:1.55;margin:24px 0}
+.cbt-page:has(#questionText) .cbt-option{border:1px solid #d6e1ee;border-radius:5px;padding:13px 15px;background:#fff;color:#26374d;margin-top:9px}
+.cbt-page:has(#questionText) .cbt-option:hover{border-color:#6b9acb;background:#f6faff}
+.cbt-page:has(#questionText) .cbt-option.selected{border-color:#2874bd;background:#edf5ff;box-shadow:inset 3px 0 #2874bd}
+.cbt-page:has(#questionText) .cbt-letter{background:#eaf1f8;color:#234b72;border-radius:4px}
+.cbt-page:has(#questionText) .cbt-side{padding:16px}
+.cbt-page:has(#questionText) .cbt-side b{color:#193653}
+.cbt-page:has(#questionText) .cbt-palette{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.cbt-page:has(#questionText) .cbt-palette button{height:36px;border-radius:4px;border:1px solid #d6e1ee;background:#f8fafc;color:#34485f}
+.cbt-page:has(#questionText) .cbt-palette button.answered{background:#e5f5ed;border-color:#8bc7a8;color:#17633e}
+.cbt-page:has(#questionText) .cbt-palette button.marked{background:#fff5dc;border-color:#e4c16b;color:#805b0d}
+.cbt-page:has(#questionText) .cbt-palette button.current{outline:2px solid #2874bd;outline-offset:1px}
+.cbt-page:has(#questionText) .btn{border-radius:5px;box-shadow:none}
+.cbt-page:has(#questionText) .btn-primary{background:#1d5f9e;border-color:#1d5f9e}
+.cbt-page:has(#questionText) .btn-ghost{background:#f7f9fc;border:1px solid #cbd8e6;color:#244563}
+.cbt-page:has(#questionText) .cbt-clock{font-size:22px;color:#fff}
+@media(max-width:760px){.cbt-page:has(#questionText) .cbt-layout{grid-template-columns:1fr}.cbt-page:has(#questionText) .cbt-side{order:0}.cbt-page:has(#questionText) .cbt-question{padding:17px;min-height:0}.cbt-page:has(#questionText) .cbt-palette{grid-template-columns:repeat(8,minmax(0,1fr))}.cbt-page:has(#questionText) .between:first-child{padding:12px}}
 </style>
-<main class="page" style="padding-top:20px"><div class="wrap">
+<main class="page cbt-page" style="padding-top:20px"><div class="wrap">
 <?php if (!$attempt): ?>
   <section class="cbt-hero">
     <div class="eyebrow" style="color:#f4c9a0">NEET SOCIETY · CBT 2.0</div>
