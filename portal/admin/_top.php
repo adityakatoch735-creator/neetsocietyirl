@@ -14,7 +14,6 @@ $NAV = [
     'units' => ['manage.php?type=units', 'Units', 'target'],
     'chapters' => ['manage.php?type=chapters', 'Chapters', 'book'],
     'resource-links' => ['resources-index.php', 'Resource Links', 'link'],
-    'guardian' => ['ai-guardian.php', 'AI Guardian', 'spark'],
     'lectures' => ['manage.php?type=lectures', 'Lectures', 'play'],
     'notes' => ['manage.php?type=notes', 'Notes', 'doc'],
     'questions' => ['manage.php?type=questions', 'Questions', 'spark'],
