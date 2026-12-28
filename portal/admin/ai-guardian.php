@@ -96,6 +96,115 @@ $aiDiagnosis = null;
 $aiError = '';
 $aiProvider = 'Gemini';
 $aiConfigured = (string) (getenv('GEMINI_API_KEY') ?: '') !== '';
+$openRouterConfigured = (string) (getenv('OPENROUTER_API_KEY') ?: '') !== '';
+$openRouterResult = null;
+$openRouterError = '';
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && (string) ($_POST['guardian_action'] ?? '') === 'test_openrouter') {
+    csrf_check();
+    // Independent throttle so OpenRouter tests do not consume Gemini's request allowance.
+    $now = time();
+    if (!isset($_SESSION['guardian_openrouter_request_times']) || !is_array($_SESSION['guardian_openrouter_request_times'])) {
+        $_SESSION['guardian_openrouter_request_times'] = [];
+    }
+    $_SESSION['guardian_openrouter_request_times'] = array_values(array_filter(
+        $_SESSION['guardian_openrouter_request_times'],
+        static function ($timestamp) use ($now) {
+            return is_numeric($timestamp) && (int) $timestamp > ($now - 60);
+        }
+    ));
+    $recentRequests = $_SESSION['guardian_openrouter_request_times'];
+    $lastRequestAt = $recentRequests ? (int) end($recentRequests) : 0;
+    if (count($recentRequests) >= 4 || ($lastRequestAt > 0 && ($now - $lastRequestAt) < 15)) {
+        $openRouterError = 'Please wait before testing OpenRouter again. This admin session allows at most 4 tests per minute and at least 15 seconds between tests.';
+    } else {
+        $_SESSION['guardian_openrouter_request_times'][] = $now;
+    }
+
+    if ($openRouterError !== '') {
+        // Throttled request: do not contact OpenRouter.
+    } elseif (!$openRouterConfigured) {
+        $openRouterError = 'OpenRouter is not configured. Add OPENROUTER_API_KEY to the Render service environment (never to GitHub).';
+    } elseif (!function_exists('curl_init')) {
+        $openRouterError = 'The PHP cURL extension is unavailable on this server.';
+    } else {
+        // Use OpenRouter's free-model router for a tiny connection-only test.
+        // This test never runs diagnosis or changes the selected Gemini provider.
+        $request = [
+            'model' => 'openrouter/free',
+            'messages' => [[
+                'role' => 'user',
+                'content' => 'Reply with exactly: OPENROUTER CONNECTION OK',
+            ]],
+            'max_tokens' => 32,
+            'temperature' => 0.2,
+            'stream' => false,
+        ];
+        $ch = curl_init('https://openrouter.ai/api/v1/chat/completions');
+        curl_setopt_array($ch, [
+            CURLOPT_POST => true,
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_CONNECTTIMEOUT => 12,
+            CURLOPT_TIMEOUT => 35,
+            CURLOPT_HTTPHEADER => [
+                'Content-Type: application/json',
+                'Authorization: Bearer ' . (string) getenv('OPENROUTER_API_KEY'),
+                'HTTP-Referer: https://neetsocietyirl.onrender.com',
+                'X-OpenRouter-Title: NEET Society Website Guardian',
+            ],
+            CURLOPT_POSTFIELDS => json_encode($request, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE),
+        ]);
+        $raw = curl_exec($ch);
+        $httpCode = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        $curlError = curl_error($ch);
+        $curlErrno = curl_errno($ch);
+        $timing = curl_getinfo($ch);
+        curl_close($ch);
+
+        // Log timing only; never log API keys, prompts, response bodies or headers.
+        error_log(sprintf(
+            'AI Guardian OpenRouter timing: mode=connection_test http=%d dns=%.3fs connect=%.3fs tls=%.3fs first_byte=%.3fs total=%.3fs.',
+            $httpCode,
+            (float) ($timing['namelookup_time'] ?? 0),
+            (float) ($timing['connect_time'] ?? 0),
+            (float) ($timing['appconnect_time'] ?? 0),
+            (float) ($timing['starttransfer_time'] ?? 0),
+            (float) ($timing['total_time'] ?? 0)
+        ));
+        if (!is_string($raw) || $raw === '') {
+            $curlCategories = [
+                6 => 'DNS host resolution failed',
+                7 => 'connection to provider failed',
+                28 => 'request timed out',
+                35 => 'TLS handshake failed',
+                60 => 'TLS certificate verification failed',
+            ];
+            $curlCategory = $curlCategories[$curlErrno] ?? 'network or TLS transport failure';
+            error_log('AI Guardian OpenRouter transport failure (cURL ' . $curlErrno . '): ' . $curlCategory . '.');
+            $openRouterError = 'OpenRouter connection failed (cURL ' . $curlErrno . ': ' . $curlCategory . '). Check Render network/TLS connectivity.';
+        } elseif ($httpCode < 200 || $httpCode >= 300) {
+            error_log('AI Guardian OpenRouter API returned HTTP ' . $httpCode . '.');
+            if ($httpCode === 401 || $httpCode === 403) {
+                $openRouterError = 'OpenRouter rejected the API key or access (HTTP ' . $httpCode . '). Check OPENROUTER_API_KEY in Render.';
+            } elseif ($httpCode === 402) {
+                $openRouterError = 'OpenRouter returned HTTP 402. Check account/key limits and whether the selected route requires credits.';
+            } elseif ($httpCode === 429) {
+                $openRouterError = 'OpenRouter rate limit or provider capacity was reached (HTTP 429). Wait before testing again.';
+            } elseif ($httpCode >= 500) {
+                $openRouterError = 'OpenRouter or an upstream provider is temporarily unavailable (HTTP ' . $httpCode . ').';
+            } else {
+                $openRouterError = 'OpenRouter returned HTTP ' . $httpCode . '. Check the API request and account status.';
+            }
+        } else {
+            $api = json_decode($raw, true);
+            $outputText = $api['choices'][0]['message']['content'] ?? '';
+            if (is_string($outputText) && $outputText !== '') {
+                $openRouterResult = 'OpenRouter connection test succeeded (HTTP ' . $httpCode . '). Model served: ' . (string) ($api['model'] ?? 'free router selected a model') . '.';
+            } else {
+                $openRouterError = 'OpenRouter returned HTTP 200 but no text in the connection-test response.';
+            }
+        }
+    }
+}
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && in_array((string) ($_POST['guardian_action'] ?? ''), ['diagnose', 'test_connection'], true)) {
     $diagnosticOnly = (string) ($_POST['guardian_action'] ?? '') === 'test_connection';
     csrf_check();
@@ -321,6 +430,16 @@ require __DIR__ . '/_top.php';
     <span class="muted tiny">Sends one tiny prompt without scanner findings and reports network timing phases in Render logs.</span>
     <span class="muted tiny"><?= $aiConfigured ? 'Gemini analysis is advisory only; no records are changed.' : 'Configure GEMINI_API_KEY in Render to enable Gemini diagnosis.' ?></span>
   </form>
+
+  <form method="post" class="row gap-s" style="margin:0 0 12px;flex-wrap:wrap">
+    <?= csrf_field() ?>
+    <input type="hidden" name="guardian_action" value="test_openrouter">
+    <button class="btn btn-secondary" type="submit" <?= !$openRouterConfigured ? 'disabled' : '' ?>>Test OpenRouter connection</button>
+    <span class="muted tiny">Sends one tiny prompt through OpenRouter's free-model router; it does not run diagnosis or change providers.</span>
+    <span class="muted tiny"><?= $openRouterConfigured ? 'OpenRouter key detected on the server.' : 'Add OPENROUTER_API_KEY in Render to enable this test.' ?></span>
+  </form>
+  <?php if ($openRouterError !== ''): ?><div class="alert err"><?= e($openRouterError) ?></div><?php endif; ?>
+  <?php if ($openRouterResult !== null): ?><div class="alert ok"><?= e($openRouterResult) ?></div><?php endif; ?>
   <?php if ($aiError !== ''): ?><div class="alert err"><?= e($aiError) ?></div><?php endif; ?>
   <?php if (is_array($aiDiagnosis)): ?>
     <section class="panel" style="border:1px solid var(--border);background:linear-gradient(145deg,var(--surface-2,#faf7f2),var(--surface,#fff));">
