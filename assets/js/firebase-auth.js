@@ -7,7 +7,9 @@ import {
   sendEmailVerification,
   reload,
   getIdToken,
-  onAuthStateChanged
+  onAuthStateChanged,
+  GoogleAuthProvider,
+  signInWithPopup
 } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js';
 
 const config = window.NEET_FIREBASE_CONFIG;
@@ -102,6 +104,45 @@ if (config && config.apiKey && form) {
     legacyButton.addEventListener('click', () => {
       showStatus('Signing in with your original NEET Society account…');
       HTMLFormElement.prototype.submit.call(form);
+    });
+  }
+
+  const googleButton = document.getElementById('googleAuthButton');
+  if (googleButton) {
+    googleButton.addEventListener('click', async () => {
+      const profile = mode === 'signup' ? formProfile() : {};
+      if (mode === 'signup' && (!profile.name || profile.name.length < 2)) {
+        // Google supplies a verified display name; the bridge validates it.
+        profile.name = '';
+      }
+      if (mode === 'signup') saveProfile(profile);
+      googleButton.disabled = true;
+      const oldLabel = googleButton.textContent;
+      googleButton.textContent = 'Connecting to Google…';
+      try {
+        const provider = new GoogleAuthProvider();
+        provider.setCustomParameters({ prompt: 'select_account' });
+        const credential = await signInWithPopup(auth, provider);
+        const mergedProfile = mode === 'signup' ? {
+          ...profile,
+          name: profile.name || credential.user.displayName || ''
+        } : {};
+        showStatus('Google verified your identity. Connecting your NEET Society account…');
+        await postFirebaseSession(credential.user, mode, mergedProfile);
+      } catch (error) {
+        const code = String(error?.code || '');
+        const messages = {
+          'auth/popup-closed-by-user': 'Google sign-in was cancelled. You can try again.',
+          'auth/popup-blocked': 'Your browser blocked the Google sign-in popup. Allow popups for this site and retry.',
+          'auth/unauthorized-domain': 'This website is not yet authorised in Firebase. Add neetsocietyirl.onrender.com under Firebase Authentication → Settings → Authorized domains.',
+          'auth/operation-not-allowed': 'Google sign-in is not enabled in Firebase Authentication yet.',
+          'auth/network-request-failed': 'Network connection failed. Check your connection and retry.',
+          'auth/account-exists-with-different-credential': 'An account already exists with this email using another sign-in method. Sign in with that method first.'
+        };
+        showStatus(messages[code] || error.message || 'Google sign-in could not be completed.', 'error');
+        googleButton.disabled = false;
+        googleButton.textContent = oldLabel;
+      }
     });
   }
 
