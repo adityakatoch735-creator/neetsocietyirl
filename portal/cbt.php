@@ -32,6 +32,7 @@ $exams = q_all("SELECT e.*, COALESCE(s.name, 'Full NEET · Mixed') AS subject_na
                 FROM cbt_exams e LEFT JOIN subjects s ON s.id = e.subject_id
                 WHERE e.is_active = 1 ORDER BY e.created_at DESC, e.id DESC");
 $isExamRunning = (bool) ($attempt && $attempt['status'] === 'in_progress');
+$isStrictExam = (bool) ($isExamRunning && ($attempt['mode'] ?? '') === 'exam');
 $BODY_CLASS = $isExamRunning ? 'cbt-exam-body' : 'app-body';
 $PAGE_TITLE = $isExamRunning ? ($examTitle . ' · Examination') : 'CBT 2.0';
 require __DIR__ . '/../partials/head.php';
@@ -232,6 +233,31 @@ if (!$isExamRunning) require __DIR__ . '/../partials/header.php';
  .exam-review-stats{grid-template-columns:1fr 1fr}
  .exam-review-stats .exam-review-stat:last-child{grid-column:1/-1}
 }
+
+/* Exam security gate, warning and navigation confirmation */
+.exam-security-gate{position:fixed;inset:0;z-index:1200;display:none;align-items:center;justify-content:center;padding:20px}
+.exam-security-gate.open{display:flex}
+.exam-security-backdrop{position:absolute;inset:0;background:#17070beF;backdrop-filter:blur(8px)}
+.exam-security-card{position:relative;width:min(620px,100%);max-height:min(88vh,820px);overflow:auto;background:#fff;border:1px solid #d8b15c;border-radius:20px;padding:clamp(22px,4vw,34px);box-shadow:0 28px 90px #09030699}
+.exam-security-brand{display:flex;align-items:center;gap:9px;color:#4b0712;font-size:11px;letter-spacing:.15em;font-weight:900;text-transform:uppercase}
+.exam-security-mark{width:36px;height:36px;border-radius:10px;background:#4b0712;color:#ffe6a5;display:grid;place-items:center;font-weight:900;letter-spacing:0}
+.exam-security-card h2{color:#3f0a14;font-size:clamp(22px,3vw,28px);margin:18px 0 8px}
+.exam-security-card>p{color:#6f5a60;font-size:13px;line-height:1.65;margin:0 0 17px}
+.exam-security-rules{display:grid;gap:10px;margin:18px 0;padding:15px;background:#fbf7ef;border:1px solid #eee1ca;border-radius:12px}
+.exam-security-rule{display:flex;align-items:flex-start;gap:10px;color:#4b3a40;font-size:12px;line-height:1.55}
+.exam-security-rule b{color:#4b0712}
+.exam-security-number{width:23px;height:23px;flex:0 0 23px;border-radius:50%;background:#f0dfb9;color:#4b0712;display:grid;place-items:center;font-weight:900;font-size:11px}
+.exam-security-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:20px}
+.exam-security-actions button{min-height:44px;border-radius:11px;padding:10px 16px;font-size:12px;font-weight:900;cursor:pointer}
+.exam-security-actions .secondary{background:#fff;border:1px solid #d7c7b2;color:#4b1420}
+.exam-security-actions .primary{background:linear-gradient(110deg,#4b0712,#85162a);color:#fff5df;border:1px solid #d8b15c}
+.exam-security-message{min-height:18px;color:#9a2530;font-size:11px;font-weight:750;margin-top:9px}
+.exam-warning-count{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border-radius:999px;background:#fff2d9;border:1px solid #e3c37d;color:#674408;font-size:11px;font-weight:900}
+.exam-warning-count strong{font-size:14px}
+#fullscreenGate{display:none}
+#fullscreenGate.open{display:flex}
+#integrityWarning,#backConfirmModal{display:none}
+#integrityWarning.open,#backConfirmModal.open{display:flex}
 </style>
 <main class="page cbt-page<?= $isExamRunning ? " cbt-exam-host" : "" ?>" style="padding-top:20px"><div class="wrap<?= $isExamRunning ? " cbt-exam-wrap" : "" ?>">
 <?php if (!$attempt): ?>
@@ -313,7 +339,7 @@ if (!$isExamRunning) require __DIR__ . '/../partials/header.php';
   <?php else: ?>
     <div class="cbt-exam-screen">
       <header class="exam-topbar">
-        <a class="exam-brand" href="<?= e(url('portal/cbt.php')) ?>" aria-label="NEET Society CBT home">
+        <a class="exam-brand" id="examBrandLink" href="<?= e(url('portal/cbt.php')) ?>" aria-label="NEET Society CBT home">
           <span class="exam-brand-mark">NS</span>
           <span class="exam-brand-text">NEET SOCIETY<span>EXAM CONSOLE</span></span>
         </a>
@@ -323,8 +349,8 @@ if (!$isExamRunning) require __DIR__ . '/../partials/header.php';
           <div class="exam-title-meta">Attempt #<?= (int) $attemptId ?> · <?= count($questions) ?> questions · Answers save to your account</div>
         </div>
         <div class="exam-timer">
-          <span><?= $attempt['deadline_at'] ? 'Time remaining' : 'Practice session' ?></span>
-          <strong id="cbtClock"><?= $attempt['deadline_at'] ? 'Loading timer…' : 'UNTIMED PRACTICE' ?></strong>
+          <span><?= $attempt['deadline_at'] ? 'Time remaining' : (($attempt['mode'] ?? '') === 'exam' ? 'Exam status' : 'Practice session') ?></span>
+          <strong id="cbtClock"><?= $attempt['deadline_at'] ? 'Loading timer…' : ((($attempt['mode'] ?? '') === 'exam') ? 'READY TO START' : 'UNTIMED PRACTICE') ?></strong>
         </div>
         <div class="exam-candidate">
           <span class="exam-candidate-avatar">S</span>
@@ -419,6 +445,58 @@ if (!$isExamRunning) require __DIR__ . '/../partials/header.php';
       </div>
     </div>
 
+    <?php if ($isStrictExam): ?>
+    <div class="exam-security-gate open" id="fullscreenGate" aria-hidden="false">
+      <div class="exam-security-backdrop"></div>
+      <section class="exam-security-card" role="dialog" aria-modal="true" aria-labelledby="fullscreenGateTitle">
+        <div class="exam-security-brand"><span class="exam-security-mark">NS</span> NEET Society · Secure Exam Mode</div>
+        <h2 id="fullscreenGateTitle">Prepare your examination screen</h2>
+        <p>Enter fullscreen before starting the countdown. Your answers are saved automatically, and the timer is controlled by the server.</p>
+        <div class="exam-security-rules">
+          <div class="exam-security-rule"><span class="exam-security-number">1</span><span><b>Stay on this exam page.</b> Switching tabs, minimising the browser or switching to another app may be recorded as an interruption.</span></div>
+          <div class="exam-security-rule"><span class="exam-security-number">2</span><span><b>Warnings are given first.</b> The first three detected interruptions show a warning and let you return to the test.</span></div>
+          <div class="exam-security-rule"><span class="exam-security-number">3</span><span><b>Fourth interruption submits the test.</b> On the fourth recorded interruption, the saved answers are submitted automatically.</span></div>
+          <div class="exam-security-rule"><span class="exam-security-number">4</span><span><b>Accidental switches can count.</b> Browser and mobile operating-system behaviour can cause visibility changes for reasons other than cheating.</span></div>
+        </div>
+        <div class="exam-warning-count"><strong>3</strong> warnings allowed · 4th interruption submits</div>
+        <div class="exam-security-message" id="fullscreenGateMessage" role="status"></div>
+        <div class="exam-security-actions">
+          <button class="secondary" type="button" id="continueWindowedBtn" hidden>Continue without fullscreen</button>
+          <button class="primary" type="button" id="enterFullscreenBtn">Enter Fullscreen &amp; Start Exam</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="exam-security-gate" id="integrityWarning" aria-hidden="true">
+      <div class="exam-security-backdrop"></div>
+      <section class="exam-security-card" role="dialog" aria-modal="true" aria-labelledby="integrityWarningTitle">
+        <div class="exam-security-brand"><span class="exam-security-mark">!</span> Examination integrity notice</div>
+        <h2 id="integrityWarningTitle">Please return to your examination</h2>
+        <p id="integrityWarningText">The exam page became hidden or fullscreen was exited. This is recorded as an interruption, not as proof of cheating.</p>
+        <div class="exam-warning-count"><strong id="integrityWarningCount">1 / 3</strong> warnings used</div>
+        <p style="margin-top:14px">The fourth detected interruption automatically submits your saved answers. Your answer record is preserved.</p>
+        <div class="exam-security-message" id="integrityWarningMessage" role="status"></div>
+        <div class="exam-security-actions">
+          <button class="secondary" type="button" id="continueWindowedAfterWarningBtn" hidden>Continue in windowed mode</button>
+          <button class="primary" type="button" id="resumeFullscreenBtn">Return to Fullscreen &amp; Continue</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="exam-security-gate" id="backConfirmModal" aria-hidden="true">
+      <div class="exam-security-backdrop"></div>
+      <section class="exam-security-card" role="dialog" aria-modal="true" aria-labelledby="backConfirmTitle">
+        <div class="exam-security-brand"><span class="exam-security-mark">NS</span> Active examination</div>
+        <h2 id="backConfirmTitle">You are about to leave this examination</h2>
+        <p>Your latest confirmed answers are saved. Choose whether to stay in the test or submit it and finish.</p>
+        <div class="exam-security-actions">
+          <button class="secondary" type="button" id="stayInExamBtn">Continue Examination</button>
+          <button class="primary" type="button" id="submitAndExitBtn">Submit &amp; Exit</button>
+        </div>
+      </section>
+    </div>
+    <?php endif; ?>
+
     <div class="exam-modal" id="submitModal" aria-hidden="true">
       <div class="exam-modal-backdrop" id="closeSubmitModal"></div>
       <section class="exam-modal-card" role="dialog" aria-modal="true" aria-labelledby="submitModalTitle">
@@ -440,20 +518,26 @@ if (!$isExamRunning) require __DIR__ . '/../partials/header.php';
     (() => {
       const attemptId = <?= (int) $attemptId ?>;
       const csrf = <?= json_encode(csrf_token()) ?>;
+      const strictExam = <?= $attempt['mode'] === 'exam' ? 'true' : 'false' ?>;
       const questions = <?= json_encode($questions, JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT) ?>;
-      const deadline = <?= $attempt['deadline_at'] ? json_encode(strtotime($attempt['deadline_at'])*1000) : 'null' ?>;
+      let deadline = <?= $attempt['deadline_at'] ? json_encode(strtotime($attempt['deadline_at'])*1000) : 'null' ?>;
       const serverNow = <?= (int) round(microtime(true)*1000) ?>;
-      const serverOffset = serverNow - Date.now();
+      let serverOffset = serverNow - Date.now();
       const sectionOrder = ['A','B','C'];
       const sectionNames = {A:'Physics',B:'Chemistry',C:'Biology'};
       let current = 0, busy = false, submitting = false, activeSection = 'A';
-      let fontSize = 24, autoSubmitStarted = false;
+      let fontSize = 24, autoSubmitStarted = false, clockInterval = null;
+      let examActivated = !strictExam, fullscreenModeActive = false, wasFullscreen = false;
+      let startInProgress = false, allowNavigation = false, historyGuardArmed = false;
+      let integrityStrikes = 0, lastShownStrike = 0, lastClientSignalAt = 0;
+      let wasHidden = false, pendingIntegrityRequest = Promise.resolve();
+      const examUrl = location.href;
       const $ = id => document.getElementById(id);
 
-      const post = async (action, data={}) => {
+      const post = async (action, data={}, keepalive=false) => {
         const body = new URLSearchParams({csrf, action, attempt_id:String(attemptId), ...data});
         const response = await fetch(<?= json_encode(url('portal/cbt-api.php')) ?>,{
-          method:'POST',credentials:'same-origin',
+          method:'POST',credentials:'same-origin',keepalive,
           headers:{'Content-Type':'application/x-www-form-urlencoded','Accept':'application/json'},
           body
         });
@@ -468,12 +552,16 @@ if (!$isExamRunning) require __DIR__ . '/../partials/header.php';
           throw new Error(detail+' (HTTP '+response.status+')');
         }
         if (!response.ok) {
-          if (json.redirect) location.href=json.redirect;
+          if (json.redirect) navigateToResult(json.redirect);
           throw new Error(json.message || json.error || 'The request could not be completed.');
         }
         return json;
       };
 
+      function navigateToResult(url) {
+        allowNavigation=true;
+        location.href=url || <?= json_encode(url('portal/cbt.php?attempt='.(int)$attemptId)) ?>;
+      }
       const answered = q => Number(q.chosen) >= 0;
       const sectionOf = q => {
         const name=(q.subject_name||'').toLowerCase();
@@ -496,19 +584,32 @@ if (!$isExamRunning) require __DIR__ . '/../partials/header.php';
           answeredMarked:indices.filter(i=>answered(questions[i])&&questions[i].marked).length
         };
       }
-      function counts() {
-        return countsFor(questions.map((_,i)=>i));
-      }
+      function counts() { return countsFor(questions.map((_,i)=>i)); }
       function setSaveState(message, connected=true) {
-        const label=connected?'Saved':'Needs attention';
         const state=$('saveState');
         if(state) state.innerHTML='<i class="exam-save-dot" style="background:'+(connected?'#27945d':'#c8323c')+'"></i>'+message;
         const bottom=$('saveStateBottom');
         if(bottom) {
-          bottom.textContent=label;
+          bottom.textContent=connected?'Saved':'Needs attention';
           bottom.style.color=connected?'#287b4c':'#c8323c';
         }
       }
+
+      function startClock() {
+        if(!deadline || clockInterval) return;
+        const tick=()=>{
+          const serverTime=Date.now()+serverOffset;
+          const left=Math.max(0,Math.floor((deadline-serverTime)/1000));
+          $('cbtClock').textContent=String(Math.floor(left/3600)).padStart(2,'0')+' hr '+String(Math.floor((left%3600)/60)).padStart(2,'0')+' min '+String(left%60).padStart(2,'0')+' sec';
+          if(left<=0&&!autoSubmitStarted) {
+            autoSubmitStarted=true;
+            submitExam(true);
+          }
+        };
+        tick();
+        clockInterval=setInterval(tick,1000);
+      }
+
       function nextInFlow(direction) {
         const ids=sectionIndexes(activeSection);
         const position=ids.indexOf(current);
@@ -518,11 +619,12 @@ if (!$isExamRunning) require __DIR__ . '/../partials/header.php';
         for(let step=1;step<=sectionOrder.length;step++) {
           const targetPos=sectionPosition+(direction*step);
           if(targetPos<0||targetPos>=sectionOrder.length) break;
-          const target=sectionOrder[targetPos],targetIds=sectionIndexes(target);
+          const targetIds=sectionIndexes(sectionOrder[targetPos]);
           if(targetIds.length) return direction>0?targetIds[0]:targetIds[targetIds.length-1];
         }
         return -1;
       }
+
       function draw() {
         const q=questions[current];
         if(!q) return;
@@ -532,8 +634,7 @@ if (!$isExamRunning) require __DIR__ . '/../partials/header.php';
         $('questionText').style.fontSize=fontSize+'px';
 
         document.querySelectorAll('.exam-section-tab').forEach(button=>{
-          const section=button.dataset.section;
-          const ids=sectionIndexes(section);
+          const section=button.dataset.section,ids=sectionIndexes(section);
           button.hidden=ids.length===0;
           button.classList.toggle('active',section===activeSection);
           const count=$('sectionCount'+section);
@@ -565,7 +666,6 @@ if (!$isExamRunning) require __DIR__ . '/../partials/header.php';
         $('skippedCount').textContent=all.unanswered;
         $('notVisitedCount').textContent=all.notVisited;
         $('markedCount').textContent=all.marked;
-        $('answeredCount')?.remove();
         $('paletteInfo').textContent=sectionNames[activeSection]+' · '+sectionIndexes(activeSection).length+' questions · '+countsFor(sectionIndexes(activeSection)).answered+' answered';
 
         $('palette').innerHTML='';
@@ -675,11 +775,9 @@ if (!$isExamRunning) require __DIR__ . '/../partials/header.php';
         sectionOrder.forEach(section=>{
           const ids=sectionIndexes(section);
           if(!ids.length) return;
-          const data=countsFor(ids);
-          const row=document.createElement('div');
+          const data=countsFor(ids),row=document.createElement('div');
           row.className='exam-review-subject';
-          const name=document.createElement('strong');
-          name.textContent=sectionNames[section];
+          const name=document.createElement('strong'); name.textContent=sectionNames[section];
           const detail=document.createElement('span');
           detail.textContent=data.answered+'/'+ids.length+' answered · '+(data.unanswered+data.notVisited)+' pending · '+data.marked+' review';
           row.appendChild(name); row.appendChild(detail);
@@ -696,7 +794,7 @@ if (!$isExamRunning) require __DIR__ . '/../partials/header.php';
       }
 
       async function submitExam(automatic=false) {
-        if(submitting) return;
+        if(submitting)return;
         if(busy) {
           if(automatic) setTimeout(()=>submitExam(true),500);
           return;
@@ -705,10 +803,11 @@ if (!$isExamRunning) require __DIR__ . '/../partials/header.php';
         $('submitBtn').disabled=true;
         $('confirmSubmit').disabled=true;
         closeSubmitReview();
+        closeBackConfirm();
         setSaveState(automatic?'Time ended — submitting examination…':'Submitting examination…');
         try {
-          await post('submit');
-          location.href=<?= json_encode(url('portal/cbt.php?attempt='.(int)$attemptId)) ?>;
+          const result=await post('submit');
+          navigateToResult(result.redirect);
         } catch(error) {
           submitting=false;
           $('submitBtn').disabled=false;
@@ -722,11 +821,182 @@ if (!$isExamRunning) require __DIR__ . '/../partials/header.php';
         }
       }
 
+      function closeSecurityModal(id) {
+        const modal=$(id);
+        if(!modal) return;
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden','true');
+      }
+      function openIntegrityWarning(strikes) {
+        if(!strictExam||strikes<=lastShownStrike||strikes>3) return;
+        lastShownStrike=strikes;
+        $('integrityWarningCount').textContent=strikes+' / 3';
+        $('integrityWarningText').textContent='The exam page became hidden or fullscreen was exited. This is recorded as an interruption, not as proof of cheating.';
+        $('integrityWarningMessage').textContent=strikes===3
+          ?'Final warning: one more detected interruption will submit this examination.'
+          :'Please remain on this exam page. The fourth detected interruption will submit your saved answers.';
+        const mustRestore=fullscreenModeActive&&!document.fullscreenElement;
+        $('resumeFullscreenBtn').textContent=mustRestore?'Return to Fullscreen & Continue':'Continue Examination';
+        $('continueWindowedAfterWarningBtn').hidden=!mustRestore;
+        $('integrityWarning').classList.add('open');
+        $('integrityWarning').setAttribute('aria-hidden','false');
+        $('resumeFullscreenBtn').focus();
+      }
+      async function refreshIntegrityStatus(showWarning=true) {
+        if(!strictExam||submitting)return;
+        try {
+          const status=await post('integrity_status');
+          integrityStrikes=Number(status.integrity_strikes||0);
+          if(status.auto_submitted || status.status==='submitted') {
+            navigateToResult(status.redirect);
+            return;
+          }
+          if(showWarning && integrityStrikes>lastShownStrike) openIntegrityWarning(integrityStrikes);
+        } catch(error) {
+          setSaveState('Could not verify integrity status — reconnecting',false);
+        }
+      }
+      async function recordIntegritySignal(reason) {
+        if(!strictExam||!examActivated||submitting) return Promise.resolve();
+        const now=Date.now();
+        if(now-lastClientSignalAt<1400) return Promise.resolve();
+        lastClientSignalAt=now;
+        const request=post('event',{event:reason},true).then(result=>{
+          integrityStrikes=Number(result.integrity_strikes||integrityStrikes);
+          if(result.auto_submitted && result.redirect) {
+            if(!document.hidden) navigateToResult(result.redirect);
+            return;
+          }
+          if(result.new_strike && !document.hidden) openIntegrityWarning(integrityStrikes);
+        }).catch(error=>{
+          setSaveState('Interruption could not be synced — reconnecting',false);
+        });
+        pendingIntegrityRequest=request;
+        return request;
+      }
+
+      function closeBackConfirm() {
+        const modal=$('backConfirmModal');
+        if(!modal) return;
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden','true');
+        backModalOpen=false;
+      }
+      function openBackConfirm() {
+        if(!strictExam||!examActivated||backModalOpen||submitting)return;
+        backModalOpen=true;
+        $('backConfirmModal').classList.add('open');
+        $('backConfirmModal').setAttribute('aria-hidden','false');
+        $('stayInExamBtn').focus();
+      }
+      function armNavigationGuards() {
+        if(historyGuardArmed||!strictExam)return;
+        historyGuardArmed=true;
+        history.pushState({neetCbtGuard:true},'',examUrl);
+        window.addEventListener('popstate',()=>{
+          if(allowNavigation||!examActivated)return;
+          history.pushState({neetCbtGuard:true},'',examUrl);
+          openBackConfirm();
+        });
+        window.addEventListener('beforeunload',event=>{
+          if(!examActivated||allowNavigation||submitting)return;
+          event.preventDefault();
+          event.returnValue='';
+        });
+        const brand=$('examBrandLink');
+        if(brand) brand.addEventListener('click',event=>{
+          event.preventDefault();
+          openBackConfirm();
+        });
+      }
+
+      async function finishExamStart(useFullscreen) {
+        if(startInProgress||examActivated)return;
+        startInProgress=true;
+        $('enterFullscreenBtn').disabled=true;
+        $('continueWindowedBtn').disabled=true;
+        $('fullscreenGateMessage').textContent='Preparing your examination…';
+        if(useFullscreen) {
+          if(!document.fullscreenElement) {
+            if(!document.fullscreenEnabled||!document.documentElement.requestFullscreen) {
+              $('fullscreenGateMessage').textContent='Fullscreen is not available in this browser. You can continue in windowed mode.';
+              $('continueWindowedBtn').hidden=false;
+              $('enterFullscreenBtn').disabled=false;
+              $('continueWindowedBtn').disabled=false;
+              startInProgress=false;
+              return;
+            }
+            try {
+              await document.documentElement.requestFullscreen();
+              fullscreenModeActive=true;
+              wasFullscreen=true;
+            } catch(error) {
+              $('fullscreenGateMessage').textContent='The browser did not allow fullscreen. Retry, or choose the windowed option.';
+              $('continueWindowedBtn').hidden=false;
+              $('enterFullscreenBtn').disabled=false;
+              $('continueWindowedBtn').disabled=false;
+              startInProgress=false;
+              return;
+            }
+          } else {
+            fullscreenModeActive=true;
+            wasFullscreen=true;
+          }
+        } else {
+          fullscreenModeActive=false;
+          wasFullscreen=false;
+        }
+
+        try {
+          if(strictExam) {
+            const started=await post('begin_exam');
+            deadline=started.deadline_ms||deadline;
+            if(started.server_now_ms) serverOffset=started.server_now_ms-Date.now();
+            startClock();
+          }
+          examActivated=true;
+          closeSecurityModal('fullscreenGate');
+          armNavigationGuards();
+          setSaveState('Exam started · answers will autosave');
+          draw();
+          await openQuestion(0);
+          if(strictExam) await refreshIntegrityStatus(true);
+        } catch(error) {
+          $('fullscreenGateMessage').textContent=error.message||'Could not start the examination. Please retry.';
+          $('enterFullscreenBtn').disabled=false;
+          $('continueWindowedBtn').disabled=false;
+          startInProgress=false;
+          return;
+        }
+        startInProgress=false;
+      }
+
+      async function resumeAfterWarning(useFullscreen) {
+        if(useFullscreen && fullscreenModeActive && !document.fullscreenElement) {
+          try {
+            await document.documentElement.requestFullscreen();
+            wasFullscreen=true;
+          } catch(error) {
+            $('integrityWarningMessage').textContent='Fullscreen could not be restored. You can retry or continue in windowed mode.';
+            $('continueWindowedAfterWarningBtn').hidden=false;
+            return;
+          }
+        } else if(!useFullscreen) {
+          fullscreenModeActive=false;
+          wasFullscreen=false;
+        }
+        closeSecurityModal('integrityWarning');
+      }
+
+      function openSubmitReviewAndFocus() {
+        openSubmitReview();
+      }
+
       $('clearBtn').addEventListener('click',clearResponse);
       $('markBtn').addEventListener('click',markAndNext);
       $('prevBtn').addEventListener('click',()=>{const index=nextInFlow(-1);if(index>=0)openQuestion(index);});
       $('nextBtn').addEventListener('click',saveAndNext);
-      $('submitBtn').addEventListener('click',openSubmitReview);
+      $('submitBtn').addEventListener('click',openSubmitReviewAndFocus);
       $('confirmSubmit').addEventListener('click',()=>submitExam(false));
       $('cancelSubmit').addEventListener('click',closeSubmitReview);
       $('closeSubmitModal').addEventListener('click',closeSubmitReview);
@@ -747,29 +1017,54 @@ if (!$isExamRunning) require __DIR__ . '/../partials/header.php';
         const on=document.querySelector('.cbt-exam-screen').classList.toggle('cbt-high-contrast');
         $('contrastBtn').setAttribute('aria-pressed',on?'true':'false');
       });
-      document.addEventListener('keydown',event=>{
-        if(event.key==='Escape'&&$('submitModal').classList.contains('open')) closeSubmitReview();
-      });
-      document.addEventListener('visibilitychange',()=>{
-        if(document.hidden) post('event',{event:'tab_hidden'}).catch(()=>{});
-      });
-      window.addEventListener('blur',()=>post('event',{event:'window_blur'}).catch(()=>{}));
 
-      if(deadline) {
-        const tick=()=>{
-          const serverTime=Date.now()+serverOffset;
-          const left=Math.max(0,Math.floor((deadline-serverTime)/1000));
-          $('cbtClock').textContent=String(Math.floor(left/3600)).padStart(2,'0')+' hr '+String(Math.floor((left%3600)/60)).padStart(2,'0')+' min '+String(left%60).padStart(2,'0')+' sec';
-          if(left<=0&&!autoSubmitStarted) {
-            autoSubmitStarted=true;
-            submitExam(true);
+      if(strictExam) {
+        $('enterFullscreenBtn').addEventListener('click',()=>finishExamStart(true));
+        $('continueWindowedBtn').addEventListener('click',()=>finishExamStart(false));
+        $('resumeFullscreenBtn').addEventListener('click',()=>resumeAfterWarning(true));
+        $('continueWindowedAfterWarningBtn').addEventListener('click',()=>resumeAfterWarning(false));
+        $('stayInExamBtn').addEventListener('click',closeBackConfirm);
+        $('submitAndExitBtn').addEventListener('click',()=>submitExam(false));
+
+        document.addEventListener('visibilitychange',()=>{
+          if(document.hidden) {
+            wasHidden=true;
+            recordIntegritySignal('tab_hidden');
+          } else if(wasHidden) {
+            wasHidden=false;
+            Promise.resolve(pendingIntegrityRequest).finally(()=>refreshIntegrityStatus(true));
           }
-        };
-        tick(); setInterval(tick,1000);
+        });
+        document.addEventListener('fullscreenchange',()=>{
+          if(document.fullscreenElement) {
+            wasFullscreen=true;
+          } else if(wasFullscreen) {
+            wasFullscreen=false;
+            if(!document.hidden) recordIntegritySignal('fullscreen_exit');
+          }
+        });
       }
 
+      document.addEventListener('keydown',event=>{
+        if(event.key==='Escape') {
+          if($('submitModal')?.classList.contains('open')) closeSubmitReview();
+          if($('backConfirmModal')?.classList.contains('open')) closeBackConfirm();
+        }
+      });
+
+      if(deadline) startClock();
       draw();
-      openQuestion(0);
+
+      if(strictExam) {
+        if(!document.fullscreenEnabled || !document.documentElement.requestFullscreen) {
+          $('fullscreenGateMessage').textContent='This browser does not support fullscreen mode. You may continue in windowed mode.';
+          $('continueWindowedBtn').hidden=false;
+        }
+      } else {
+        examActivated=true;
+        armNavigationGuards();
+        openQuestion(0);
+      }
     })();
     </script>
   <?php endif; ?>
