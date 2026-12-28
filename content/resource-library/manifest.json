@@ -1,5 +1,36 @@
 {
   "version": 1,
   "description": "Original NEET Society Chemistry learning PDFs. Questions are original practice material, not reproduced PYQs or official NTA content.",
-  "items": []
+  "items": [
+    {
+      "subject_slug": "chemistry",
+      "chapter_key": "che-u01-matter-atomic-theory",
+      "category": "practice",
+      "resource_type": "dpp",
+      "title": "Matter, Atoms and Laws of Chemical Combination — DPP",
+      "description": "Chapter 01 daily practice problems.",
+      "file": "chemistry/che-u01-matter-atomic-theory/NEET_Society_Chemistry_Chapter1_DPP.pdf",
+      "sort_order": 20
+    },
+    {
+      "subject_slug": "chemistry",
+      "chapter_key": "che-u01-matter-atomic-theory",
+      "category": "practice",
+      "resource_type": "mcq",
+      "title": "Matter, Atoms and Laws of Chemical Combination — NEET MCQ Practice",
+      "description": "Chapter 01 NEET-style multiple-choice practice.",
+      "file": "chemistry/che-u01-matter-atomic-theory/NEET_Society_Chemistry_Chapter1_NEET_MCQ_Practice.pdf",
+      "sort_order": 30
+    },
+    {
+      "subject_slug": "chemistry",
+      "chapter_key": "che-u01-matter-atomic-theory",
+      "category": "revision",
+      "resource_type": "quick_revision",
+      "title": "Matter, Atoms and Laws of Chemical Combination — Quick Revision",
+      "description": "Chapter 01 quick revision sheet.",
+      "file": "chemistry/che-u01-matter-atomic-theory/NEET_Society_Chemistry_Chapter1_Quick_Revision.pdf",
+      "sort_order": 40
+    }
+  ]
 }
