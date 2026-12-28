@@ -5,11 +5,10 @@ $U = $U ?? current_user();
 $NAV = [
     'roadmap'   => ['portal/roadmap.php',  'Progress Roadmap',   'layers'],
     'curriculum' => ['portal/curriculum.php', '2027 Curriculum', 'book-open'],
+    'notes'     => ['portal/notes.php',    'Notes',      'book'],
     'dashboard' => ['portal/dashboard.php','My Progress','chart'],
-    'practice'  => ['portal/practice.php', 'Practice',   'target'],
     'cbt'        => ['portal/cbt.php', 'CBT Examinations', 'clipboard-check'],
     'flashcards' => ['portal/flashcards.php', 'Visual Flashcards', 'spark'],
-    'notes'     => ['portal/notes.php',    'Notes',      'book'],
     'profile'   => ['portal/profile.php',  'Profile',    'user'],
 ];
 if ($U && $U['role'] === 'admin') {
@@ -17,7 +16,7 @@ if ($U && $U['role'] === 'admin') {
 }
 $initials = '';
 if ($U) {
-    $parts = preg_split('/\s+/', trim($U['name']));
+    $parts = preg_split('/\\s+/', trim($U['name']));
     $initials = strtoupper(mb_substr($parts[0] ?? 'S', 0, 1) . (count($parts) > 1 ? mb_substr(end($parts), 0, 1) : ''));
 }
 ?>
