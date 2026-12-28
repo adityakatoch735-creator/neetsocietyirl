@@ -19,7 +19,7 @@ $title  = $PAGE_TITLE ?? ($bname . $bsuf);
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="<?= e(url('assets/css/style.css')) ?>?v=3">
+<link rel="stylesheet" href="<?= e(url('assets/css/style.css')) ?>?v=4">
 <link rel="icon" href="<?= e(url('assets/img/favicon.svg')) ?>" type="image/svg+xml">
 <?= $EXTRA_HEAD ?? '' ?>
 </head>
