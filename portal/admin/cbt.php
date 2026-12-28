@@ -94,4 +94,23 @@ require __DIR__ . '/_top.php';
     <?php endforeach; ?>
   <?php endif; ?>
 </section>
+<?php
+$recentAttempts = q_all("SELECT a.*, u.name AS student_name, u.email, COALESCE(e.title, 'Daily Practice') AS exam_title,
+  (SELECT COUNT(*) FROM cbt_audit_logs l WHERE l.attempt_id = a.id AND l.event IN ('tab_hidden','window_blur')) AS focus_events
+  FROM cbt_attempts a JOIN users u ON u.id = a.user_id LEFT JOIN cbt_exams e ON e.id = a.exam_id
+  ORDER BY a.id DESC LIMIT 25");
+?>
+<section class="panel mt-l">
+  <div class="panel-head"><h3>Recent student attempts</h3><span class="tiny muted">Latest 25 · tab/window signals are advisory</span></div>
+  <?php if (!$recentAttempts): ?><div class="empty">No student attempts yet.</div><?php else: ?>
+    <?php foreach ($recentAttempts as $a): ?>
+      <div class="acc-row" style="flex-wrap:wrap">
+        <span class="nm"><b><?= e($a['student_name']) ?></b><span class="tiny muted"><?= e($a['email']) ?> · <?= e($a['exam_title']) ?> · <?= e($a['started_at']) ?></span></span>
+        <span class="pill <?= $a['status'] === 'submitted' ? 'pill-green' : 'pill-grey' ?>"><?= e(strtoupper($a['status'])) ?></span>
+        <?php if ($a['status'] === 'submitted'): ?><b><?= (int) $a['score'] ?>/<?= (int) $a['max_score'] ?></b><?php endif; ?>
+        <span class="tiny muted"><?= (int) $a['focus_events'] ?> focus/tab signal(s)</span>
+      </div>
+    <?php endforeach; ?>
+  <?php endif; ?>
+</section>
 <?php require __DIR__ . '/_bottom.php'; ?>
