@@ -5,16 +5,6 @@
     {
       "subject_slug": "chemistry",
       "chapter_key": "che-u01-matter-atomic-theory",
-      "category": "study_material",
-      "resource_type": "notes",
-      "title": "Matter, Atoms and Laws of Chemical Combination — Complete Notes",
-      "description": "Chapter 01 complete study notes.",
-      "file": "chemistry/che-u01-matter-atomic-theory/NEET_Society_Chemistry_Chapter1_Complete_Notes.pdf",
-      "sort_order": 10
-    },
-    {
-      "subject_slug": "chemistry",
-      "chapter_key": "che-u01-matter-atomic-theory",
       "category": "practice",
       "resource_type": "dpp",
       "title": "Matter, Atoms and Laws of Chemical Combination — DPP",
