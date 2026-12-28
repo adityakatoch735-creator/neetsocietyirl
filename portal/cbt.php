@@ -1032,6 +1032,9 @@ if (!$isExamRunning) require __DIR__ . '/../partials/header.php';
             recordIntegritySignal('tab_hidden');
           } else if(wasHidden) {
             wasHidden=false;
+            // A tab/app switch may also trigger fullscreenchange. Treat that as one
+            // interruption rather than counting the same switch twice.
+            if(fullscreenModeActive && !document.fullscreenElement) wasFullscreen=false;
             Promise.resolve(pendingIntegrityRequest).finally(()=>refreshIntegrityStatus(true));
           }
         });
