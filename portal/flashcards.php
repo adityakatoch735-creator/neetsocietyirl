@@ -12,7 +12,7 @@ $EXTRA_HEAD = '<meta name="theme-color" content="#090d19"><style>
 .fc-stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.fc-stat{padding:10px 13px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);font-size:12px;color:#c5cce0}.fc-stat b{color:#fff}
 .fc-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:24px 0 16px}.fc-filters{display:flex;gap:8px;flex-wrap:wrap}.fc-filter{border:1px solid rgba(255,255,255,.12);background:#121a2a;color:#b9c2d5;padding:10px 14px;border-radius:999px;cursor:pointer;font:600 13px Inter, sans-serif}.fc-filter[aria-pressed=true]{background:#7557e8;border-color:#9c85ff;color:#fff;box-shadow:0 5px 22px rgba(117,87,232,.28)}
 .fc-progress{height:6px;background:#202a3e;border-radius:99px;overflow:hidden;flex:1;min-width:100px}.fc-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8a6cff,#54d6c5);border-radius:99px;transition:width .35s}
-.fc-stage{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:18px;align-items:stretch}.fc-card-wrap{perspective:1400px;min-width:0}.fc-card{min-height:470px;position:relative;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.2,.75,.2,1);cursor:pointer;outline:none}.fc-card.is-flipped{transform:rotateY(180deg)}.fc-face{position:absolute;inset:0;backface-visibility:hidden;border:1px solid rgba(255,255,255,.12);border-radius:26px;background:radial-gradient(ellipse at 50% 0%,rgba(130,106,255,.16),transparent 55%),linear-gradient(145deg,#172239,#0c1322 75%);box-shadow:0 24px 60px rgba(0,0,0,.3);padding:26px;display:flex;flex-direction:column;overflow:hidden}.fc-back{transform:rotateY(180deg);background:radial-gradient(ellipse at 100% 0%,rgba(73,205,184,.13),transparent 50%),linear-gradient(145deg,#172638,#0c1322 75%)}
+.fc-stage{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:18px;align-items:stretch}.fc-card-wrap{perspective:1400px;min-width:0}.fc-card{min-height:470px;position:relative;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.2,.75,.2,1);cursor:grab;outline:none;touch-action:pan-y;user-select:none;-webkit-user-select:none}.fc-card.is-dragging{cursor:grabbing;transition:none}.fc-card.is-flipped{transform:rotateY(180deg)}.fc-face{position:absolute;inset:0;backface-visibility:hidden;border:1px solid rgba(255,255,255,.12);border-radius:26px;background:radial-gradient(ellipse at 50% 0%,rgba(130,106,255,.16),transparent 55%),linear-gradient(145deg,#172239,#0c1322 75%);box-shadow:0 24px 60px rgba(0,0,0,.3);padding:26px;display:flex;flex-direction:column;overflow:hidden}.fc-back{transform:rotateY(180deg);background:radial-gradient(ellipse at 100% 0%,rgba(73,205,184,.13),transparent 50%),linear-gradient(145deg,#172638,#0c1322 75%)}
 .fc-card-top{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#aeb9cf;font-size:11px;letter-spacing:.12em;font-weight:800}.fc-chip{padding:7px 10px;border-radius:999px;background:rgba(255,255,255,.07);color:#d9d4ff;letter-spacing:.04em}
 .fc-visual{height:220px;display:grid;place-items:center;position:relative;overflow:hidden;margin:12px 0}.fc-question{font-size:clamp(24px,3.5vw,38px);line-height:1.15;letter-spacing:-.035em;max-width:700px;margin:4px 0 12px}.fc-hint{color:#9eabc2;font-size:13px}.fc-tap{margin-top:auto;padding-top:18px;color:#a99aff;font-size:12px;font-weight:700;letter-spacing:.06em}
 .fc-answer{font-size:19px;line-height:1.55;margin:24px 0 12px;color:#f2f5fc}.fc-explain{color:#aebbd0;line-height:1.7;font-size:14px}.fc-memory{margin-top:auto;padding:14px;border-radius:14px;background:rgba(79,211,187,.08);border:1px solid rgba(79,211,187,.18);color:#b8f1e5;font-size:13px}
@@ -149,7 +149,9 @@ $decks = [
   index=0;document.querySelectorAll('[data-subject]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.subject===s)));render();
  }
  document.querySelectorAll('[data-subject]').forEach(b=>b.addEventListener('click',()=>setSubject(b.dataset.subject)));
- let swipeHandled=false;\n card.addEventListener('click',()=>{if(swipeHandled){swipeHandled=false;return;}flip();});$('fcFlip').addEventListener('click',flip);
+ let drag=null, suppressClick=false;
+ card.addEventListener('click',()=>{if(suppressClick){suppressClick=false;return;}flip();});
+ $('fcFlip').addEventListener('click',flip);
  $('fcPrev').addEventListener('click',()=>move(-1));$('fcNext').addEventListener('click',()=>move(1));
  $('fcAgain').addEventListener('click',()=>{const c=current();if(c){review.add(c.id);known.delete(c.id);render();}});
  $('fcKnow').addEventListener('click',()=>{const c=current();if(c){known.add(c.id);review.delete(c.id);move(index<cards.length-1?1:0);}});
@@ -159,12 +161,35 @@ $decks = [
   if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1);
   if(e.key===' '){e.preventDefault();flip();}
  });
- let startX=0,startY=0;
- card.addEventListener('pointerdown',e=>{startX=e.clientX;startY=e.clientY;});
- card.addEventListener('pointerup',e=>{
-  const dx=e.clientX-startX,dy=e.clientY-startY;
-  if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)){swipeHandled=true;move(dx<0?1:-1);}
+ // Drag the card with a mouse, stylus, or finger. Horizontal drags change cards;
+ // vertical movement remains available for normal page scrolling on touch screens.
+ card.addEventListener('pointerdown',e=>{
+  if(e.pointerType==='mouse'&&e.button!==0)return;
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,dx:0,dy:0};
+  card.classList.add('is-dragging');
+  card.setPointerCapture(e.pointerId);
  });
+ card.addEventListener('pointermove',e=>{
+  if(!drag||drag.id!==e.pointerId)return;
+  drag.dx=e.clientX-drag.x;drag.dy=e.clientY-drag.y;
+  if(Math.abs(drag.dx)>Math.abs(drag.dy)&&Math.abs(drag.dx)>8){
+   card.style.transition='none';
+   card.style.transform='translateX('+drag.dx+'px) rotate('+(drag.dx/24)+'deg)';
+  }
+ });
+ function finishDrag(e){
+  if(!drag||drag.id!==e.pointerId)return;
+  const dx=drag.dx,dy=drag.dy;
+  card.classList.remove('is-dragging');
+  card.style.transition='';
+  card.style.transform='';
+  const didSwipe=Math.abs(dx)>75&&Math.abs(dx)>Math.abs(dy)*1.15;
+  drag=null;
+  if(didSwipe){suppressClick=true;move(dx<0?1:-1);}
+ }
+ card.addEventListener('pointerup',finishDrag);
+ card.addEventListener('pointercancel',finishDrag);
+ card.addEventListener('lostpointercapture',e=>{if(drag&&drag.id===e.pointerId){card.classList.remove('is-dragging');card.style.transition='';card.style.transform='';drag=null;}});
  render();
 })();
 </script>
