@@ -14,6 +14,7 @@
           <a href="<?= e(url('portal/roadmap.php')) ?>">Subject roadmaps</a>
           <a href="<?= e(url('portal/dashboard.php')) ?>">My progress</a>
           <a href="<?= e(url('portal/practice.php')) ?>">Practice sets</a>
+          <a href="<?= e(url('portal/flashcards.php')) ?>">Visual flashcards</a>
           <a href="<?= e(url('portal/notes.php')) ?>">Short notes</a>
         </div>
         <div>
