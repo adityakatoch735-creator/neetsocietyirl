@@ -61,34 +61,44 @@ require __DIR__ . '/../partials/header.php';
 .cbt-dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px}
 @media(max-width:760px){.cbt-grid,.cbt-layout{grid-template-columns:1fr}.cbt-side{order:-1}.cbt-palette{grid-template-columns:repeat(8,1fr)}}
 
-/* CBT exam mode: simple, familiar blue examination console */
-.cbt-page:has(#questionText){background:#f2f6fb;color:#17263c;min-height:calc(100vh - 70px)}
-.cbt-page:has(#questionText) .wrap{max-width:1440px}
-.cbt-page:has(#questionText) .between:first-child{background:#102b4e;color:#fff;padding:15px 20px;border-radius:7px;margin-bottom:14px}
-.cbt-page:has(#questionText) .between:first-child h1{color:#fff;font-size:23px;letter-spacing:0;margin:3px 0}
-.cbt-page:has(#questionText) .between:first-child .eyebrow,.cbt-page:has(#questionText) .between:first-child .muted{color:#d6e4f4}
-.cbt-page:has(#questionText) .between:first-child .cbt-card{background:#173b64;border:1px solid #426386;color:#fff;border-radius:6px}
-.cbt-page:has(#questionText) .cbt-layout{grid-template-columns:minmax(0,1fr) 270px;gap:14px;align-items:start}
-.cbt-page:has(#questionText) .cbt-question,.cbt-page:has(#questionText) .cbt-side{background:#fff;border:1px solid #d6e1ee;border-radius:7px;box-shadow:0 2px 8px rgba(20,48,80,.045)}
-.cbt-page:has(#questionText) .cbt-question{padding:24px;min-height:420px}
-.cbt-page:has(#questionText) #qLabel{background:#eaf2fb;color:#174a7c;border:1px solid #d5e4f4;border-radius:4px}
-.cbt-page:has(#questionText) #questionText{color:#17263c;font-size:20px!important;line-height:1.55;margin:24px 0}
-.cbt-page:has(#questionText) .cbt-option{border:1px solid #d6e1ee;border-radius:5px;padding:13px 15px;background:#fff;color:#26374d;margin-top:9px}
-.cbt-page:has(#questionText) .cbt-option:hover{border-color:#6b9acb;background:#f6faff}
-.cbt-page:has(#questionText) .cbt-option.selected{border-color:#2874bd;background:#edf5ff;box-shadow:inset 3px 0 #2874bd}
-.cbt-page:has(#questionText) .cbt-letter{background:#eaf1f8;color:#234b72;border-radius:4px}
+/* NEET Society premium CBT: maroon, pure gold and warm white */
+.cbt-page:has(#questionText){background:radial-gradient(ellipse at 50% 0%,#fff9ed 0%,#fff 55%,#fff7e8 100%);color:#321016;min-height:calc(100vh - 70px)}
+.cbt-page:has(#questionText) .wrap{max-width:1480px}
+.cbt-page:has(#questionText) .between:first-child{background:linear-gradient(110deg,#3b0710,#720d1c 58%,#3c0710);color:#fff;padding:17px 22px;border:1px solid #d6a94b;border-radius:15px;margin-bottom:14px;box-shadow:0 5px 20px #8b5b2630}
+.cbt-page:has(#questionText) .between:first-child h1{color:#fff;font-size:24px;margin:3px 0}
+.cbt-page:has(#questionText) .between:first-child .eyebrow,.cbt-page:has(#questionText) .between:first-child .muted{color:#f5dfad}
+.cbt-page:has(#questionText) .cbt-clock{color:#ffdf80;text-shadow:0 0 12px #ffd45a88}
+.cbt-page:has(#questionText) .cbt-layout{grid-template-columns:minmax(0,1fr) 300px;gap:15px;align-items:start}
+.cbt-page:has(#questionText) .cbt-question,.cbt-page:has(#questionText) .cbt-side{background:#fff;border:1px solid #ead9b9;border-radius:15px;box-shadow:0 5px 18px #5d1a1510}
+.cbt-page:has(#questionText) .cbt-question{padding:24px;min-height:410px}
+.cbt-page:has(#questionText) #qLabel{background:#f8eadb;color:#781626;border:1px solid #e8c77d;border-radius:20px;padding:7px 13px}
+.cbt-page:has(#questionText) #questionText{color:#321016;font-size:clamp(19px,2.4vw,24px)!important;line-height:1.55;margin:24px 0}
+.cbt-page:has(#questionText) .cbt-option{border:1px solid #eadfcf;border-radius:12px;padding:14px 15px;background:#fff;color:#321016;margin-top:10px;transition:.15s}
+.cbt-page:has(#questionText) .cbt-option:hover{border-color:#c99b3c;background:#fffaf0}
+.cbt-page:has(#questionText) .cbt-option.selected{border:1.5px solid #8c1426;background:#fff3f0;box-shadow:inset 4px 0 #8c1426}
+.cbt-page:has(#questionText) .cbt-letter{background:linear-gradient(145deg,#8b1426,#4b0712);color:#ffdf8b;border-radius:50%}
 .cbt-page:has(#questionText) .cbt-side{padding:16px}
-.cbt-page:has(#questionText) .cbt-side b{color:#193653}
-.cbt-page:has(#questionText) .cbt-palette{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
-.cbt-page:has(#questionText) .cbt-palette button{height:36px;border-radius:4px;border:1px solid #d6e1ee;background:#f8fafc;color:#34485f}
-.cbt-page:has(#questionText) .cbt-palette button.answered{background:#e5f5ed;border-color:#8bc7a8;color:#17633e}
-.cbt-page:has(#questionText) .cbt-palette button.marked{background:#fff5dc;border-color:#e4c16b;color:#805b0d}
-.cbt-page:has(#questionText) .cbt-palette button.current{outline:2px solid #2874bd;outline-offset:1px}
-.cbt-page:has(#questionText) .btn{border-radius:5px;box-shadow:none}
-.cbt-page:has(#questionText) .btn-primary{background:#1d5f9e;border-color:#1d5f9e}
-.cbt-page:has(#questionText) .btn-ghost{background:#f7f9fc;border:1px solid #cbd8e6;color:#244563}
-.cbt-page:has(#questionText) .cbt-clock{font-size:22px;color:#fff}
-@media(max-width:760px){.cbt-page:has(#questionText) .cbt-layout{grid-template-columns:1fr}.cbt-page:has(#questionText) .cbt-side{order:0}.cbt-page:has(#questionText) .cbt-question{padding:17px;min-height:0}.cbt-page:has(#questionText) .cbt-palette{grid-template-columns:repeat(8,minmax(0,1fr))}.cbt-page:has(#questionText) .between:first-child{padding:12px}}
+.cbt-page:has(#questionText) .cbt-side b{color:#4b0b15}
+.cbt-page:has(#questionText) .cbt-palette{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.cbt-page:has(#questionText) .cbt-palette button{height:38px;border-radius:9px;border:1px solid #e4d5bd;background:#fff;color:#40121a}
+.cbt-page:has(#questionText) .cbt-palette button.answered{background:#287b4c;border-color:#287b4c;color:white}
+.cbt-page:has(#questionText) .cbt-palette button.skipped{background:#dc2626;border-color:#dc2626;color:white}
+.cbt-page:has(#questionText) .cbt-palette button.marked{box-shadow:inset 0 -3px #e4b64c}
+.cbt-page:has(#questionText) .cbt-palette button.current{outline:2px solid #d4a63e;outline-offset:2px}
+.cbt-page:has(#questionText) .btn{border-radius:24px;box-shadow:none}
+.cbt-page:has(#questionText) .btn-primary{background:linear-gradient(110deg,#4b0712,#8d1428);border:1px solid #e4bd62;color:#fff8e8;box-shadow:0 0 12px #d7a84340}
+.cbt-page:has(#questionText) .btn-ghost{background:#fff;border:1px solid #d6b86e;color:#651020}
+.cbt-page:has(#questionText) .cbt-sections{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 14px}
+.cbt-page:has(#questionText) .cbt-section{border:1px solid #dfcda9;background:#fff;border-radius:13px;padding:13px 16px;color:#4a1119;font-weight:800;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.cbt-page:has(#questionText) .cbt-section.active{background:linear-gradient(120deg,#4b0712,#8c1428);color:#fff4d4;border-color:#e6bd61;box-shadow:0 0 15px #d8ad5345}
+.cbt-page:has(#questionText) .cbt-section small{font-size:11px;opacity:.8}
+.cbt-page:has(#questionText) .cbt-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:13px}
+.cbt-page:has(#questionText) .cbt-summary div{background:#fff9ee;border:1px solid #efdfc0;border-radius:9px;padding:9px 5px;text-align:center}
+.cbt-page:has(#questionText) .cbt-summary strong{display:block;font-size:20px;color:#4b0712}
+.cbt-page:has(#questionText) .cbt-summary span{font-size:10px;color:#765c51}
+.cbt-page:has(#questionText) .cbt-legend{color:#654c45}
+.cbt-page:has(#questionText) .cbt-dot{border-radius:50%}
+@media(max-width:760px){.cbt-page:has(#questionText) .cbt-layout{grid-template-columns:1fr}.cbt-page:has(#questionText) .cbt-side{order:0}.cbt-page:has(#questionText) .cbt-question{padding:17px;min-height:0}.cbt-page:has(#questionText) .cbt-palette{grid-template-columns:repeat(8,minmax(0,1fr))}.cbt-page:has(#questionText) .cbt-sections{gap:6px}.cbt-page:has(#questionText) .cbt-section{padding:11px 7px;display:block;text-align:center;font-size:12px}.cbt-page:has(#questionText) .cbt-section small{display:block}}
 </style>
 <main class="page cbt-page" style="padding-top:20px"><div class="wrap">
 <?php if (!$attempt): ?>
@@ -172,6 +182,11 @@ require __DIR__ . '/../partials/header.php';
       <div><div class="eyebrow">CBT 2.0 · <?= strtoupper(e($attempt['mode'])) ?></div><h1><?= e($examTitle) ?></h1><p class="muted">Attempt #<?= (int) $attemptId ?> · Answers save automatically to your account.</p></div>
       <div class="cbt-card" style="min-width:150px;padding:14px 18px"><div class="tiny muted">TIME REMAINING</div><div class="cbt-clock" id="cbtClock"><?= $attempt['deadline_at'] ? '...' : 'PRACTICE' ?></div></div>
     </div>
+    <nav class="cbt-sections" aria-label="Subject sections">
+      <button type="button" class="cbt-section active" data-section="A"><span>⚛ Physics <small>(A)</small></span><small id="sectionCountA"></small></button>
+      <button type="button" class="cbt-section" data-section="B"><span>⚗ Chemistry <small>(B)</small></span><small id="sectionCountB"></small></button>
+      <button type="button" class="cbt-section" data-section="C"><span>❧ Biology <small>(C)</small></span><small id="sectionCountC"></small></button>
+    </nav>
     <div class="cbt-layout mt-m">
       <section>
         <div class="cbt-question">
@@ -187,7 +202,8 @@ require __DIR__ . '/../partials/header.php';
       <aside class="cbt-card cbt-side">
         <div class="between"><b>Question palette</b><span class="tiny muted" id="answeredCount"></span></div>
         <div class="cbt-palette mt-m" id="palette"></div>
-        <div class="cbt-legend mt-m"><span><i class="cbt-dot" style="background:#e7f6ef"></i>Answered</span><span><i class="cbt-dot" style="background:#fff4d8"></i>Review</span><span><i class="cbt-dot" style="background:#f1f2f5"></i>Not answered</span></div>
+        <div class="cbt-legend mt-m"><span><i class="cbt-dot" style="background:#287b4c"></i>Attempted</span><span><i class="cbt-dot" style="background:#dc2626"></i>Skipped</span><span><i class="cbt-dot" style="background:#d4a63e"></i>Review</span><span><i class="cbt-dot" style="background:#d8d4ce"></i>Not visited</span></div>
+        <div class="cbt-summary"><div><strong id="attemptedCount">0</strong><span>Attempted</span></div><div><strong id="skippedCount">0</strong><span>Skipped</span></div><div><strong id="remainingCount">0</strong><span>Remaining</span></div></div>
         <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
         <p class="tiny muted">Your answers are saved on the server as you select them. Reconnecting will restore the last confirmed answers.</p>
         <button class="btn btn-primary btn-block mt-m" type="button" id="submitBtn">Submit examination</button>
@@ -199,7 +215,7 @@ require __DIR__ . '/../partials/header.php';
       const attemptId = <?= (int) $attemptId ?>, csrf = <?= json_encode(csrf_token()) ?>;
       const questions = <?= json_encode($questions, JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT) ?>;
       const deadline = <?= $attempt['deadline_at'] ? json_encode(strtotime($attempt['deadline_at'])*1000) : 'null' ?>;
-      let current = 0, busy = false;
+      let current = 0, busy = false, activeSection = 'A'; const visited = new Set([0]);
       const $ = id => document.getElementById(id);
       const post = async (action, data={}) => {
         const body = new URLSearchParams({csrf, action, attempt_id:String(attemptId), ...data});
@@ -218,9 +234,14 @@ require __DIR__ . '/../partials/header.php';
         return j;
       };
       const answered = q => q.chosen >= 0;
+      const sectionOf = q => { const n=(q.subject_name||'').toLowerCase(); return n.includes('phys')?'A':(n.includes('chem')?'B':(n.includes('bio')?'C':'A')); };
+      const sectionIndexes = key => questions.map((q,i)=>sectionOf(q)===key?i:-1).filter(i=>i>=0);
+      function counts(){const attempted=questions.filter(answered).length, skipped=questions.filter((q,i)=>!answered(q)&&visited.has(i)).length;return {attempted,skipped,remaining:questions.length-attempted-skipped};}
       function draw(){
         const q=questions[current]; $('qLabel').textContent='Question '+(current+1)+' / '+questions.length;
         $('questionText').textContent=q.question;
+        document.querySelectorAll('.cbt-section').forEach(b=>b.classList.toggle('active',b.dataset.section===activeSection));
+        ['A','B','C'].forEach(k=>{const el=$('sectionCount'+k);if(el){const ids=sectionIndexes(k);el.textContent=ids.filter(i=>answered(questions[i])).length+'/'+ids.length;}});
         $('optionList').innerHTML='';
         q.options.forEach((opt,i)=>{
           const b=document.createElement('button'); b.type='button'; b.className='cbt-option'+(q.chosen===i?' selected':'');
@@ -229,9 +250,11 @@ require __DIR__ . '/../partials/header.php';
         });
         $('markBtn').textContent=q.marked?'★ Marked for review':'☆ Mark for review';
         $('prevBtn').disabled=current===0; $('nextBtn').textContent=current===questions.length-1?'Review answers →':'Save & next →';
-        $('answeredCount').textContent=questions.filter(answered).length+' / '+questions.length+' answered';
+        const c=counts(); $('answeredCount').textContent=c.attempted+' / '+questions.length+' attempted';
+        $('attemptedCount').textContent=c.attempted;$('skippedCount').textContent=c.skipped;$('remainingCount').textContent=c.remaining;
         $('palette').innerHTML='';
-        questions.forEach((item,i)=>{const b=document.createElement('button');b.textContent=i+1;b.className=(answered(item)?'answered ':'')+(item.marked?'marked ':'')+(i===current?'current':'');b.addEventListener('click',()=>{current=i;draw()});$('palette').appendChild(b)});
+        const ids=sectionIndexes(activeSection);
+        ids.forEach(i=>{const item=questions[i],b=document.createElement('button');b.textContent=i+1;b.className=(answered(item)?'answered ':(visited.has(i)?'skipped ':''))+(item.marked?'marked ':'')+(i===current?'current':'');b.addEventListener('click',()=>{if(current!==i&&!answered(questions[current]))visited.add(current);current=i;visited.add(i);draw()});$('palette').appendChild(b)});
       }
       async function choose(i){
         if(busy)return; const q=questions[current],old=q.chosen; q.chosen=i; busy=true; $('saveState').textContent='Saving…'; draw();
@@ -240,8 +263,9 @@ require __DIR__ . '/../partials/header.php';
         finally{busy=false;draw()}
       }
       $('markBtn').addEventListener('click',async()=>{const q=questions[current];try{const j=await post('mark_review',{question_id:String(q.id)});q.marked=j.marked;draw()}catch(e){alert('Could not update review marker.')}});
-      $('prevBtn').addEventListener('click',()=>{current=Math.max(0,current-1);draw()});
-      $('nextBtn').addEventListener('click',()=>{current=Math.min(questions.length-1,current+1);draw()});
+      document.querySelectorAll('.cbt-section').forEach(b=>b.addEventListener('click',()=>{if(current>=0&&!answered(questions[current]))visited.add(current);activeSection=b.dataset.section;const ids=sectionIndexes(activeSection);if(ids.length){current=ids[0];visited.add(current)}draw()}));
+      $('prevBtn').addEventListener('click',()=>{if(!answered(questions[current]))visited.add(current);current=Math.max(0,current-1);visited.add(current);draw()});
+      $('nextBtn').addEventListener('click',()=>{if(!answered(questions[current]))visited.add(current);current=Math.min(questions.length-1,current+1);visited.add(current);activeSection=sectionOf(questions[current]);draw()});
       async function submit(){if(busy)return;const missing=questions.filter(q=>!answered(q)).length;if(!confirm('Submit this test now? '+missing+' question(s) are unanswered.'))return;busy=true;$('submitBtn').disabled=true;try{await post('submit');location.href=<?= json_encode(url('portal/cbt.php?attempt='.(int)$attemptId)) ?>}catch(e){alert('Submission failed. Please retry; your saved answers remain on the server.');$('submitBtn').disabled=false;busy=false}}
       $('submitBtn').addEventListener('click',submit);
       document.addEventListener('visibilitychange',()=>{if(document.hidden)post('event',{event:'tab_hidden'}).catch(()=>{})});
