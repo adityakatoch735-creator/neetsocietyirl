@@ -154,11 +154,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && (string) ($_POST['guardian_action']
         $raw = false;
         $httpCode = 0;
         $curlError = '';
+        $curlErrno = 0;
         $retryableHttpCodes = [500, 502, 503, 504];
         for ($attempt = 0; $attempt <= 2; $attempt++) {
             $raw = curl_exec($ch);
             $httpCode = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
             $curlError = curl_error($ch);
+            $curlErrno = curl_errno($ch);
             $transportFailed = !is_string($raw) || $raw === '';
             $serverFailed = in_array($httpCode, $retryableHttpCodes, true);
             if ((!$transportFailed && !$serverFailed) || $attempt === 2) {
@@ -168,8 +170,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && (string) ($_POST['guardian_action']
         }
         curl_close($ch);
         if (!is_string($raw) || $raw === '') {
-            error_log('AI Guardian Gemini request failed at transport layer.');
-            $aiError = 'Gemini could not be reached. ' . ($curlError !== '' ? 'Please check server connectivity and try again.' : 'Please try again later.');
+            // Log only the numeric cURL code and a fixed category; never log raw errors,
+            // request data, provider response bodies or credentials.
+            $curlCategories = [
+                6 => 'DNS host resolution failed',
+                7 => 'connection to provider failed',
+                28 => 'request timed out',
+                35 => 'TLS handshake failed',
+                60 => 'TLS certificate verification failed',
+            ];
+            $curlCategory = $curlCategories[$curlErrno] ?? 'network or TLS transport failure';
+            error_log('AI Guardian Gemini transport failure (cURL ' . $curlErrno . '): ' . $curlCategory . '.');
+            $aiError = 'Gemini connection failed (cURL ' . $curlErrno . ': ' . $curlCategory . '). Check the Render service network/TLS connectivity and try again.';
         } elseif ($httpCode < 200 || $httpCode >= 300) {
             // Do not write provider response bodies or credentials to logs.
             error_log('AI Guardian Gemini API returned HTTP ' . $httpCode . '.');
