@@ -381,6 +381,266 @@
       "description": "NEET Society short notes for Class XI Chemistry Chapter 4: Chemical Bonding and Molecular Structure.",
       "file": "NEET_Society_Chemistry_Chapter4_Short_Notes.pdf",
       "sort_order": 20
+    },
+    {
+      "subject_slug": "chemistry",
+      "chapter_key": "che-u04-thermo-basics",
+      "category": "study_material",
+      "resource_type": "complete_notes",
+      "title": "Thermodynamics — Complete Study Pack",
+      "description": "NEET Society complete study pack for Class XI Chemistry: Thermodynamics.",
+      "file": "chemistry/che-u01-matter-atomic-theory/NEET_Society_Chemistry_Chapter5_Complete_Study_Pack.pdf",
+      "sort_order": 10
+    },
+    {
+      "subject_slug": "chemistry",
+      "chapter_key": "che-u04-enthalpy-spontaneity",
+      "category": "study_material",
+      "resource_type": "complete_notes",
+      "title": "Thermodynamics — Complete Study Pack",
+      "description": "NEET Society complete study pack for Class XI Chemistry: Thermodynamics.",
+      "file": "chemistry/che-u01-matter-atomic-theory/NEET_Society_Chemistry_Chapter5_Complete_Study_Pack.pdf",
+      "sort_order": 10
+    },
+    {
+      "subject_slug": "chemistry",
+      "chapter_key": "che-u04-thermo-basics",
+      "category": "study_material",
+      "resource_type": "short_notes",
+      "title": "Thermodynamics — Short Notes",
+      "description": "NEET Society short notes for Class XI Chemistry: Thermodynamics.",
+      "file": "chemistry/che-u01-matter-atomic-theory/NEET_Society_Chemistry_Chapter5_Short_Notes.pdf",
+      "sort_order": 20
+    },
+    {
+      "subject_slug": "chemistry",
+      "chapter_key": "che-u04-enthalpy-spontaneity",
+      "category": "study_material",
+      "resource_type": "short_notes",
+      "title": "Thermodynamics — Short Notes",
+      "description": "NEET Society short notes for Class XI Chemistry: Thermodynamics.",
+      "file": "chemistry/che-u01-matter-atomic-theory/NEET_Society_Chemistry_Chapter5_Short_Notes.pdf",
+      "sort_order": 20
+    },
+    {
+      "subject_slug": "chemistry",
+      "chapter_key": "che-u06-physical-equilibrium",
+      "category": "study_material",
+      "resource_type": "complete_notes",
+      "title": "Equilibrium — Complete Study Pack",
+      "description": "NEET Society complete study pack for Class XI Chemistry: Equilibrium.",
+      "file": "chemistry/che-u01-matter-atomic-theory/NEET Society Chemistry Chapter 6 Equilibrium - Complete Study Pack.pdf",
+      "sort_order": 10
+    },
+    {
+      "subject_slug": "chemistry",
+      "chapter_key": "che-u06-chemical-equilibrium",
+      "category": "study_material",
+      "resource_type": "complete_notes",
+      "title": "Equilibrium — Complete Study Pack",
+      "description": "NEET Society complete study pack for Class XI Chemistry: Equilibrium.",
+      "file": "chemistry/che-u01-matter-atomic-theory/NEET Society Chemistry Chapter 6 Equilibrium - Complete Study Pack.pdf",
+      "sort_order": 10
+    },
+    {
+      "subject_slug": "chemistry",
+      "chapter_key": "che-u06-ionic-equilibrium",
+      "category": "study_material",
+      "resource_type": "complete_notes",
+      "title": "Equilibrium — Complete Study Pack",
+      "description": "NEET Society complete study pack for Class XI Chemistry: Equilibrium.",
+      "file": "chemistry/che-u01-matter-atomic-theory/NEET Society Chemistry Chapter 6 Equilibrium - Complete Study Pack.pdf",
+      "sort_order": 10
+    },
+    {
+      "subject_slug": "chemistry",
+      "chapter_key": "che-u06-physical-equilibrium",
+      "category": "study_material",
+      "resource_type": "short_notes",
+      "title": "Equilibrium — Short Notes",
+      "description": "NEET Society short notes for Class XI Chemistry: Equilibrium.",
+      "file": "chemistry/che-u01-matter-atomic-theory/NEET Society Chemistry Chapter 6 Equilibrium - Short Notes.pdf",
+      "sort_order": 20
+    },
+    {
+      "subject_slug": "chemistry",
+      "chapter_key": "che-u06-chemical-equilibrium",
+      "category": "study_material",
+      "resource_type": "short_notes",
+      "title": "Equilibrium — Short Notes",
+      "description": "NEET Society short notes for Class XI Chemistry: Equilibrium.",
+      "file": "chemistry/che-u01-matter-atomic-theory/NEET Society Chemistry Chapter 6 Equilibrium - Short Notes.pdf",
+      "sort_order": 20
+    },
+    {
+      "subject_slug": "chemistry",
+      "chapter_key": "che-u06-ionic-equilibrium",
+      "category": "study_material",
+      "resource_type": "short_notes",
+      "title": "Equilibrium — Short Notes",
+      "description": "NEET Society short notes for Class XI Chemistry: Equilibrium.",
+      "file": "chemistry/che-u01-matter-atomic-theory/NEET Society Chemistry Chapter 6 Equilibrium - Short Notes.pdf",
+      "sort_order": 20
+    },
+    {
+      "subject_slug": "chemistry",
+      "chapter_key": "che-u07-redox",
+      "category": "study_material",
+      "resource_type": "complete_notes",
+      "title": "Redox Reactions — Complete Study Pack",
+      "description": "NEET Society complete study pack for Class XI Chemistry: Redox Reactions.",
+      "file": "chemistry/che-u01-matter-atomic-theory/NEET Society Chemistry Chapter 7 Redox Reactions - Complete Study Pack.pdf",
+      "sort_order": 10
+    },
+    {
+      "subject_slug": "chemistry",
+      "chapter_key": "che-u07-redox",
+      "category": "study_material",
+      "resource_type": "short_notes",
+      "title": "Redox Reactions — Short Notes",
+      "description": "NEET Society short notes for Class XI Chemistry: Redox Reactions.",
+      "file": "chemistry/che-u01-matter-atomic-theory/NEET Society Chemistry Chapter 7 Redox Reactions - Short Notes.pdf",
+      "sort_order": 20
+    },
+    {
+      "subject_slug": "chemistry",
+      "chapter_key": "che-u13-purification",
+      "category": "study_material",
+      "resource_type": "complete_notes",
+      "title": "Organic Chemistry: Some Basic Principles and Techniques — Complete Study Pack",
+      "description": "NEET Society complete study pack for Class XI Chemistry: Organic Chemistry: Some Basic Principles and Techniques.",
+      "file": "chemistry/che-u01-matter-atomic-theory/NEET Society Chemistry Chapter 8 Organic Chemistry GOC - Complete Study Pack.pdf",
+      "sort_order": 10
+    },
+    {
+      "subject_slug": "chemistry",
+      "chapter_key": "che-u13-analysis",
+      "category": "study_material",
+      "resource_type": "complete_notes",
+      "title": "Organic Chemistry: Some Basic Principles and Techniques — Complete Study Pack",
+      "description": "NEET Society complete study pack for Class XI Chemistry: Organic Chemistry: Some Basic Principles and Techniques.",
+      "file": "chemistry/che-u01-matter-atomic-theory/NEET Society Chemistry Chapter 8 Organic Chemistry GOC - Complete Study Pack.pdf",
+      "sort_order": 10
+    },
+    {
+      "subject_slug": "chemistry",
+      "chapter_key": "che-u14-structure-nomenclature",
+      "category": "study_material",
+      "resource_type": "complete_notes",
+      "title": "Organic Chemistry: Some Basic Principles and Techniques — Complete Study Pack",
+      "description": "NEET Society complete study pack for Class XI Chemistry: Organic Chemistry: Some Basic Principles and Techniques.",
+      "file": "chemistry/che-u01-matter-atomic-theory/NEET Society Chemistry Chapter 8 Organic Chemistry GOC - Complete Study Pack.pdf",
+      "sort_order": 10
+    },
+    {
+      "subject_slug": "chemistry",
+      "chapter_key": "che-u14-reaction-mechanisms",
+      "category": "study_material",
+      "resource_type": "complete_notes",
+      "title": "Organic Chemistry: Some Basic Principles and Techniques — Complete Study Pack",
+      "description": "NEET Society complete study pack for Class XI Chemistry: Organic Chemistry: Some Basic Principles and Techniques.",
+      "file": "chemistry/che-u01-matter-atomic-theory/NEET Society Chemistry Chapter 8 Organic Chemistry GOC - Complete Study Pack.pdf",
+      "sort_order": 10
+    },
+    {
+      "subject_slug": "chemistry",
+      "chapter_key": "che-u13-purification",
+      "category": "study_material",
+      "resource_type": "short_notes",
+      "title": "Organic Chemistry: Some Basic Principles and Techniques — Short Notes",
+      "description": "NEET Society short notes for Class XI Chemistry: Organic Chemistry: Some Basic Principles and Techniques.",
+      "file": "chemistry/che-u01-matter-atomic-theory/NEET Society Chemistry Chapter 8 Organic Chemistry GOC - Short Notes.pdf",
+      "sort_order": 20
+    },
+    {
+      "subject_slug": "chemistry",
+      "chapter_key": "che-u13-analysis",
+      "category": "study_material",
+      "resource_type": "short_notes",
+      "title": "Organic Chemistry: Some Basic Principles and Techniques — Short Notes",
+      "description": "NEET Society short notes for Class XI Chemistry: Organic Chemistry: Some Basic Principles and Techniques.",
+      "file": "chemistry/che-u01-matter-atomic-theory/NEET Society Chemistry Chapter 8 Organic Chemistry GOC - Short Notes.pdf",
+      "sort_order": 20
+    },
+    {
+      "subject_slug": "chemistry",
+      "chapter_key": "che-u14-structure-nomenclature",
+      "category": "study_material",
+      "resource_type": "short_notes",
+      "title": "Organic Chemistry: Some Basic Principles and Techniques — Short Notes",
+      "description": "NEET Society short notes for Class XI Chemistry: Organic Chemistry: Some Basic Principles and Techniques.",
+      "file": "chemistry/che-u01-matter-atomic-theory/NEET Society Chemistry Chapter 8 Organic Chemistry GOC - Short Notes.pdf",
+      "sort_order": 20
+    },
+    {
+      "subject_slug": "chemistry",
+      "chapter_key": "che-u14-reaction-mechanisms",
+      "category": "study_material",
+      "resource_type": "short_notes",
+      "title": "Organic Chemistry: Some Basic Principles and Techniques — Short Notes",
+      "description": "NEET Society short notes for Class XI Chemistry: Organic Chemistry: Some Basic Principles and Techniques.",
+      "file": "chemistry/che-u01-matter-atomic-theory/NEET Society Chemistry Chapter 8 Organic Chemistry GOC - Short Notes.pdf",
+      "sort_order": 20
+    },
+    {
+      "subject_slug": "chemistry",
+      "chapter_key": "che-u15-alkanes",
+      "category": "study_material",
+      "resource_type": "complete_notes",
+      "title": "Hydrocarbons — Complete Study Pack",
+      "description": "NEET Society complete study pack for Class XI Chemistry: Hydrocarbons.",
+      "file": "chemistry/che-u01-matter-atomic-theory/NEET Society Chemistry Chapter 9 Hydrocarbons - Complete Study Pack.pdf",
+      "sort_order": 10
+    },
+    {
+      "subject_slug": "chemistry",
+      "chapter_key": "che-u15-alkenes-alkynes",
+      "category": "study_material",
+      "resource_type": "complete_notes",
+      "title": "Hydrocarbons — Complete Study Pack",
+      "description": "NEET Society complete study pack for Class XI Chemistry: Hydrocarbons.",
+      "file": "chemistry/che-u01-matter-atomic-theory/NEET Society Chemistry Chapter 9 Hydrocarbons - Complete Study Pack.pdf",
+      "sort_order": 10
+    },
+    {
+      "subject_slug": "chemistry",
+      "chapter_key": "che-u15-aromatics",
+      "category": "study_material",
+      "resource_type": "complete_notes",
+      "title": "Hydrocarbons — Complete Study Pack",
+      "description": "NEET Society complete study pack for Class XI Chemistry: Hydrocarbons.",
+      "file": "chemistry/che-u01-matter-atomic-theory/NEET Society Chemistry Chapter 9 Hydrocarbons - Complete Study Pack.pdf",
+      "sort_order": 10
+    },
+    {
+      "subject_slug": "chemistry",
+      "chapter_key": "che-u15-alkanes",
+      "category": "study_material",
+      "resource_type": "short_notes",
+      "title": "Hydrocarbons — Short Notes",
+      "description": "NEET Society short notes for Class XI Chemistry: Hydrocarbons.",
+      "file": "chemistry/che-u01-matter-atomic-theory/NEET Society Chemistry Chapter 9 Hydrocarbons - Short Notes.pdf",
+      "sort_order": 20
+    },
+    {
+      "subject_slug": "chemistry",
+      "chapter_key": "che-u15-alkenes-alkynes",
+      "category": "study_material",
+      "resource_type": "short_notes",
+      "title": "Hydrocarbons — Short Notes",
+      "description": "NEET Society short notes for Class XI Chemistry: Hydrocarbons.",
+      "file": "chemistry/che-u01-matter-atomic-theory/NEET Society Chemistry Chapter 9 Hydrocarbons - Short Notes.pdf",
+      "sort_order": 20
+    },
+    {
+      "subject_slug": "chemistry",
+      "chapter_key": "che-u15-aromatics",
+      "category": "study_material",
+      "resource_type": "short_notes",
+      "title": "Hydrocarbons — Short Notes",
+      "description": "NEET Society short notes for Class XI Chemistry: Hydrocarbons.",
+      "file": "chemistry/che-u01-matter-atomic-theory/NEET Society Chemistry Chapter 9 Hydrocarbons - Short Notes.pdf",
+      "sort_order": 20
     }
   ]
 }
