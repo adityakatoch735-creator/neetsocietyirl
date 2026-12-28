@@ -31,139 +31,209 @@ $subjects = get_subjects();
 $exams = q_all("SELECT e.*, COALESCE(s.name, 'Full NEET · Mixed') AS subject_name, s.slug AS subject_slug
                 FROM cbt_exams e LEFT JOIN subjects s ON s.id = e.subject_id
                 WHERE e.is_active = 1 ORDER BY e.created_at DESC, e.id DESC");
-$PAGE_TITLE = 'CBT 2.0';
+$isExamRunning = (bool) ($attempt && $attempt['status'] === 'in_progress');
+$BODY_CLASS = $isExamRunning ? 'cbt-exam-body' : 'app-body';
+$PAGE_TITLE = $isExamRunning ? ($examTitle . ' · Examination') : 'CBT 2.0';
 require __DIR__ . '/../partials/head.php';
-require __DIR__ . '/../partials/header.php';
+if (!$isExamRunning) require __DIR__ . '/../partials/header.php';
 ?>
 <style>
-.cbt-hero{background:linear-gradient(130deg,#151d31,#29243b);color:#fff;border-radius:24px;padding:26px;margin:8px 0 22px;position:relative;overflow:hidden}
-.cbt-hero:after{content:"";position:absolute;width:220px;height:220px;border:1px solid #ffffff20;border-radius:50%;right:-50px;top:-100px;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff06}
+:root{--ns-maroon:#4b0712;--ns-maroon-2:#701426;--ns-gold:#d8b15c;--ns-gold-pale:#f4e7c8;--ns-ink:#271319;--ns-muted:#74646a;--ns-line:#e9e0d6;--ns-paper:#fff;--ns-green:#247a4b;--ns-red:#c8323c;--ns-purple:#7352a1}
+.cbt-page{padding:22px 0 54px;background:radial-gradient(ellipse at top,#fff9ee 0%,#fff 58%,#faf5ed 100%);color:var(--ns-ink);min-height:70vh}
+.cbt-page .wrap{max-width:1220px}
+.cbt-hero{background:linear-gradient(118deg,#350610 0%,#741226 58%,#3e0711 100%);color:#fff;border:1px solid var(--ns-gold);border-radius:22px;padding:clamp(24px,4vw,38px);margin:8px 0 24px;box-shadow:0 14px 34px #5b0c1b20}
+.cbt-hero .eyebrow{color:#f1dca8!important;letter-spacing:.15em}
+.cbt-hero h1{color:#fff}
+.cbt-hero p{color:#f5e8dc!important;max-width:680px}
 .cbt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.cbt-card{background:var(--paper,#fff);border:1px solid var(--line);border-radius:18px;padding:20px}
-.cbt-card h3{margin:4px 0 8px}
-.cbt-meta{display:flex;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:12px}
-.cbt-exam{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.cbt-layout{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:18px}
-.cbt-question{background:var(--paper,#fff);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,30px);min-height:300px}
-.cbt-option{width:100%;display:flex;align-items:flex-start;gap:12px;text-align:left;padding:14px;border:1px solid var(--line);background:#fff;border-radius:13px;margin-top:10px;color:var(--ink);cursor:pointer}
-.cbt-option.selected{border-color:#b42336;background:#fff5f5;box-shadow:0 0 0 2px #b4233610}
-.cbt-option.correct{border-color:#16865b;background:#edfff6}.cbt-option.incorrect{border-color:#b42336;background:#fff1f1}
-.cbt-letter{width:28px;height:28px;flex:0 0 28px;border-radius:9px;background:#f1f2f5;display:grid;place-items:center;font-weight:800}
-.cbt-palette{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
-.cbt-palette button{height:40px;border:1px solid var(--line);background:#fff;border-radius:10px;font-weight:700;color:var(--ink)}
-.cbt-palette button.answered{background:#e7f6ef;border-color:#83c8a8}.cbt-palette button.marked{background:#fff4d8;border-color:#e4bd58}.cbt-palette button.current{outline:2px solid #b42336;outline-offset:1px}
-.cbt-status{font-size:12px;color:var(--muted);min-height:18px}
-.cbt-clock{font-variant-numeric:tabular-nums;font-weight:850;font-size:23px;letter-spacing:.04em}
-.cbt-result{background:#172033;color:white;border-radius:22px;padding:26px}
-.cbt-result .score{font-size:clamp(42px,8vw,64px);font-weight:900;line-height:1.1}
-.cbt-review-row{padding:18px;border:1px solid var(--line);border-radius:16px;margin-top:14px;background:#fff}
-.cbt-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--muted)}
-.cbt-dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px}
-@media(max-width:760px){.cbt-grid,.cbt-layout{grid-template-columns:1fr}.cbt-side{order:-1}.cbt-palette{grid-template-columns:repeat(8,1fr)}}
+.cbt-card{background:#fff;border:1px solid #ead9b9;border-radius:17px;padding:22px;box-shadow:0 5px 18px #5d1a1510;color:var(--ns-ink)}
+.cbt-card h3,.cbt-card h2{margin:4px 0 9px;color:var(--ns-maroon)}
+.cbt-meta{display:flex;gap:8px;flex-wrap:wrap;color:#69545a;font-size:12px}
+.cbt-exam{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;transition:transform .16s ease,box-shadow .16s ease}
+.cbt-exam:hover{transform:translateY(-2px);box-shadow:0 9px 24px #5d1a1518}
+.cbt-result{background:linear-gradient(125deg,#390710,#781327 62%,#430811);color:#fff;border:1px solid var(--ns-gold);border-radius:22px;padding:28px;box-shadow:0 12px 28px #5d10201c}
+.cbt-result .score{font-size:clamp(42px,8vw,64px);font-weight:900;line-height:1.1;color:#ffe6a5}
+.cbt-review-row{padding:20px;border:1px solid #ead9b9;border-radius:16px;margin-top:14px;background:#fff;box-shadow:0 4px 14px #5d1a150a}
+.cbt-option{width:100%;display:flex;align-items:flex-start;gap:13px;text-align:left;padding:15px;border:1px solid #e9dfd3;background:#fff;border-radius:13px;margin-top:11px;color:#291017;cursor:pointer;transition:border-color .15s,background .15s,box-shadow .15s;min-height:54px}
+.cbt-option:hover{border-color:#c99b3c;background:#fffaf0}
+.cbt-option.selected{border:2px solid #86152a;background:#fff2ef!important;box-shadow:inset 4px 0 #86152a}
+.cbt-option.correct{border-color:#16865b;background:#edfff6}
+.cbt-option.incorrect{border-color:#b42336;background:#fff1f1}
+.cbt-letter{width:30px;height:30px;flex:0 0 30px;border-radius:50%;background:linear-gradient(145deg,#8b1426,#4b0712);color:#ffdf8b;display:grid;place-items:center;font-weight:850}
+.cbt-option.correct .cbt-letter{background:#16865b;color:#fff}
+.cbt-option.incorrect .cbt-letter{background:#b42336;color:#fff}
+.cbt-option span:last-child{line-height:1.55;padding-top:3px}
+.cbt-page .btn{border-radius:12px;box-shadow:none;font-weight:750;min-height:42px}
+.cbt-page .btn-primary{background:linear-gradient(110deg,#4b0712,#8d1428);border:1px solid #e4bd62;color:#fff8e8}
+.cbt-page .btn-ghost{background:#fff;border:1px solid #d6b86e;color:#651020}
+.cbt-page .btn:focus-visible,.cbt-page a:focus-visible{outline:3px solid #b78321!important;outline-offset:3px!important}
 
-/* NEET Society premium CBT: maroon, pure gold and warm white */
-.cbt-page:has(#questionText){background:radial-gradient(ellipse at 50% 0%,#fff9ed 0%,#fff 55%,#fff7e8 100%);color:#321016;min-height:calc(100vh - 70px)}
-.cbt-page:has(#questionText) .wrap{max-width:1480px}
-.cbt-page:has(#questionText) .between:first-child{background:linear-gradient(110deg,#3b0710,#720d1c 58%,#3c0710);color:#fff;padding:17px 22px;border:1px solid #d6a94b;border-radius:15px;margin-bottom:14px;box-shadow:0 5px 20px #8b5b2630}
-.cbt-page:has(#questionText) .between:first-child h1{color:#fff;font-size:24px;margin:3px 0}
-.cbt-page:has(#questionText) .between:first-child .eyebrow,.cbt-page:has(#questionText) .between:first-child .muted{color:#f5dfad}
-.cbt-page:has(#questionText) .cbt-clock{color:#ffdf80;text-shadow:0 0 12px #ffd45a88}
-.cbt-page:has(#questionText) .cbt-layout{grid-template-columns:minmax(0,1fr) 300px;gap:15px;align-items:start}
-.cbt-page:has(#questionText) .cbt-question,.cbt-page:has(#questionText) .cbt-side{background:#fff;border:1px solid #ead9b9;border-radius:15px;box-shadow:0 5px 18px #5d1a1510}
-.cbt-page:has(#questionText) .cbt-question{padding:24px;min-height:410px}
-.cbt-page:has(#questionText) #qLabel{background:#f8eadb;color:#781626;border:1px solid #e8c77d;border-radius:20px;padding:7px 13px}
-.cbt-page:has(#questionText) #questionText{color:#321016;font-size:clamp(19px,2.4vw,24px)!important;line-height:1.55;margin:24px 0}
-.cbt-page:has(#questionText) .cbt-option{border:1px solid #eadfcf;border-radius:12px;padding:14px 15px;background:#fff;color:#321016;margin-top:10px;transition:.15s}
-.cbt-page:has(#questionText) .cbt-option:hover{border-color:#c99b3c;background:#fffaf0}
-.cbt-page:has(#questionText) .cbt-option.selected{border:1.5px solid #8c1426;background:#fff3f0;box-shadow:inset 4px 0 #8c1426}
-.cbt-page:has(#questionText) .cbt-letter{background:linear-gradient(145deg,#8b1426,#4b0712);color:#ffdf8b;border-radius:50%}
-.cbt-page:has(#questionText) .cbt-side{padding:16px}
-.cbt-page:has(#questionText) .cbt-side b{color:#4b0b15}
-.cbt-page:has(#questionText) .cbt-palette{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
-.cbt-page:has(#questionText) .cbt-palette button{height:38px;border-radius:9px;border:1px solid #e4d5bd;background:#fff;color:#40121a}
-.cbt-page:has(#questionText) .cbt-palette button.answered{background:#287b4c;border-color:#287b4c;color:white}
-.cbt-page:has(#questionText) .cbt-palette button.skipped{background:#dc2626;border-color:#dc2626;color:white}
-.cbt-page:has(#questionText) .cbt-palette button.marked{box-shadow:inset 0 -3px #e4b64c}
-.cbt-page:has(#questionText) .cbt-palette button.current{outline:2px solid #d4a63e;outline-offset:2px}
-.cbt-page:has(#questionText) .btn{border-radius:24px;box-shadow:none}
-.cbt-page:has(#questionText) .btn-primary{background:linear-gradient(110deg,#4b0712,#8d1428);border:1px solid #e4bd62;color:#fff8e8;box-shadow:0 0 12px #d7a84340}
-.cbt-page:has(#questionText) .btn-ghost{background:#fff;border:1px solid #d6b86e;color:#651020}
-.cbt-page:has(#questionText) .cbt-sections{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 14px}
-.cbt-page:has(#questionText) .cbt-section{border:1px solid #dfcda9;background:#fff;border-radius:13px;padding:13px 16px;color:#4a1119;font-weight:800;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
-.cbt-page:has(#questionText) .cbt-section.active{background:linear-gradient(120deg,#4b0712,#8c1428);color:#fff4d4;border-color:#e6bd61;box-shadow:0 0 15px #d8ad5345}
-.cbt-page:has(#questionText) .cbt-section small{font-size:11px;opacity:.8}
-.cbt-page:has(#questionText) .cbt-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:13px}
-.cbt-page:has(#questionText) .cbt-summary div{background:#fff9ee;border:1px solid #efdfc0;border-radius:9px;padding:9px 5px;text-align:center}
-.cbt-page:has(#questionText) .cbt-summary strong{display:block;font-size:20px;color:#4b0712}
-.cbt-page:has(#questionText) .cbt-summary span{font-size:10px;color:#765c51}
-.cbt-page:has(#questionText) .cbt-legend{color:#654c45}
-.cbt-page:has(#questionText) .cbt-dot{border-radius:50%}
-/* CBT readability and exam timer refinements */
-.cbt-page:has(#questionText) .cbt-question,
-.cbt-page:has(#questionText) .cbt-side{color:#291017}
-.cbt-page:has(#questionText) .cbt-question h2,
-.cbt-page:has(#questionText) .cbt-side h2,
-.cbt-page:has(#questionText) .cbt-side b,
-.cbt-page:has(#questionText) #questionText{color:#291017!important}
-.cbt-page:has(#questionText) .muted,
-.cbt-page:has(#questionText) .tiny,
-.cbt-page:has(#questionText) .cbt-status{color:#66515a!important;opacity:1}
-.cbt-page:has(#questionText) #saveState{font-weight:700;color:#5b2632!important}
-.cbt-page:has(#questionText) .cbt-option{color:#291017!important;background:#fff!important}
-.cbt-page:has(#questionText) .cbt-option .cbt-letter{color:#fff!important}
-.cbt-page:has(#questionText) .cbt-option.selected{background:#fff1f1!important;color:#291017!important}
-.cbt-page:has(#questionText) .cbt-section small{color:inherit!important}
-.cbt-page:has(#questionText) .cbt-summary span{color:#624c54!important}
-.cbt-page:has(#questionText) .cbt-legend{color:#59434b!important}
-.cbt-page:has(#questionText) .cbt-clock{color:#ffe7a3!important;text-shadow:0 0 14px #ffd45aaa}
-.cbt-page:has(#questionText) .cbt-side .btn{color:#fff!important}
-.cbt-page:has(#questionText) .cbt-side .btn-ghost{color:#651020!important}
-@media(max-width:760px){.cbt-page:has(#questionText) .cbt-layout{grid-template-columns:1fr}.cbt-page:has(#questionText) .cbt-side{order:0}.cbt-page:has(#questionText) .cbt-question{padding:17px;min-height:0}.cbt-page:has(#questionText) .cbt-palette{grid-template-columns:repeat(8,minmax(0,1fr))}.cbt-page:has(#questionText) .cbt-sections{gap:6px}.cbt-page:has(#questionText) .cbt-section{padding:11px 7px;display:block;text-align:center;font-size:12px}.cbt-page:has(#questionText) .cbt-section small{display:block}}
-
-
-/* Cohesive NEET Society exam experience */
-.cbt-page{background:radial-gradient(ellipse at 50% 0%,#fff9ed 0%,#fff 56%,#fff7e8 100%);color:#321016;min-height:calc(100vh - 70px)}
-.cbt-page .cbt-hero{background:linear-gradient(118deg,#350610 0%,#741226 58%,#3e0711 100%);border:1px solid #d6b15d;border-radius:22px;padding:clamp(22px,4vw,34px);box-shadow:0 14px 34px #5b0c1b20}
-.cbt-page .cbt-card{background:#fff;border:1px solid #ead9b9;border-radius:17px;box-shadow:0 5px 18px #5d1a1510;color:#321016}
-.cbt-page .cbt-card h3,.cbt-page .cbt-card h2{color:#4b0712}
-.cbt-page .cbt-meta{color:#69545a}
-.cbt-page .cbt-exam{transition:transform .16s ease,box-shadow .16s ease}
-.cbt-page .cbt-exam:hover{transform:translateY(-2px);box-shadow:0 9px 24px #5d1a1518}
-.cbt-page .cbt-result{background:linear-gradient(125deg,#390710,#781327 62%,#430811);border:1px solid #d8b15c;box-shadow:0 12px 28px #5d10201c}
-.cbt-page .cbt-result .score{color:#ffe6a5}
-.cbt-page .cbt-review-row{border-color:#ead9b9;box-shadow:0 4px 14px #5d1a150a}
-.cbt-page .cbt-question{background:#fff;border-color:#ead9b9;box-shadow:0 8px 28px #5d1a1510}
-.cbt-page .cbt-side{position:sticky;top:14px}
-.cbt-page .cbt-tools{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin:0 0 12px;color:#59434b;font-size:13px}
-.cbt-page .cbt-tools button{min-width:42px;min-height:40px;border:1px solid #d6bd84;border-radius:10px;background:#fff;color:#57101c;font-weight:800;padding:7px 12px;cursor:pointer}
-.cbt-page .cbt-tools button[aria-pressed=true]{background:#4b0712;color:#fff4d8;border-color:#d6b15d}
-.cbt-page .cbt-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:24px}
-.cbt-page .cbt-palette button{min-width:38px;min-height:40px;cursor:pointer;transition:transform .12s ease,outline .12s ease}
-.cbt-page .cbt-palette button:hover{transform:translateY(-1px)}
-.cbt-page .cbt-palette button.not-visited{background:#f0eeea;border-color:#d5d0c8;color:#4a4240}
-.cbt-page .cbt-palette button.skipped{background:#c92835;border-color:#a91523;color:#fff}
-.cbt-page .cbt-palette button.marked{background:#f0d58a;border-color:#bf8b25;color:#4b0712;box-shadow:inset 0 -3px #b17c18}
-.cbt-page .cbt-palette button.answered-marked{background:#287b4c;border-color:#1d633a;color:#fff;box-shadow:inset 0 -4px #e8bd58}
-.cbt-page .cbt-palette button.answered{background:#287b4c;border-color:#1d633a;color:#fff}
-.cbt-page .cbt-palette button.current{outline:3px solid #d2a43e;outline-offset:2px;z-index:1}
-.cbt-page .cbt-legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 12px;font-size:12px;color:#4f3d42}
-.cbt-page .cbt-legend span{display:flex;align-items:center}
-.cbt-page .cbt-dot{width:11px;height:11px;flex:0 0 11px;border-radius:3px}
-.cbt-page .cbt-summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.cbt-page .cbt-summary div{background:#fff9ee;border:1px solid #ead9b9;border-radius:10px;padding:10px 6px}
-.cbt-page .cbt-summary strong{font-size:21px;color:#4b0712}
-.cbt-page .cbt-summary span{font-size:11px;color:#634d53}
-.cbt-page button:focus-visible,.cbt-page a:focus-visible,.cbt-page select:focus-visible{outline:3px solid #b78321!important;outline-offset:3px!important}
-.cbt-page .cbt-option{min-height:54px}
-.cbt-page .cbt-option.selected{border:2px solid #86152a;background:#fff2ef!important;box-shadow:inset 4px 0 #86152a}
-.cbt-page .cbt-clock{font-size:clamp(18px,2vw,23px);white-space:nowrap}
-.cbt-page.cbt-high-contrast{background:#fff;color:#1b0a0e}
-.cbt-page.cbt-high-contrast .cbt-question,.cbt-page.cbt-high-contrast .cbt-side,.cbt-page.cbt-high-contrast .cbt-card{border:2px solid #4b0712;box-shadow:none}
-.cbt-page.cbt-high-contrast #questionText,.cbt-page.cbt-high-contrast .cbt-question,.cbt-page.cbt-high-contrast .cbt-side{color:#16070a!important}
-@media(max-width:760px){.cbt-page .cbt-side{position:static}.cbt-page .cbt-layout{grid-template-columns:1fr}.cbt-page .cbt-palette{grid-template-columns:repeat(6,minmax(0,1fr))}.cbt-page .cbt-tools{justify-content:flex-start}.cbt-page .cbt-actions{align-items:stretch}.cbt-page .cbt-actions>button,.cbt-page .cbt-actions .row,.cbt-page .cbt-actions .row button{flex:1}.cbt-page .cbt-legend{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:420px){.cbt-page .cbt-palette{grid-template-columns:repeat(5,minmax(0,1fr))}.cbt-page .cbt-clock{font-size:17px}.cbt-page .cbt-summary strong{font-size:18px}}
+/* Full-screen exam layout follows the NTA CBT information architecture. */
+.cbt-exam-body{margin:0!important;padding:0!important;background:#f2f0ed!important;color:var(--ns-ink)}
+.cbt-page.cbt-exam-host{padding:0!important;min-height:100vh;background:#f2f0ed!important}
+.cbt-page .cbt-exam-wrap{max-width:none!important;width:100%;padding:0!important;margin:0!important}
+.cbt-exam-screen{min-height:100vh;background:#f3f1ee;color:var(--ns-ink);font-family:Inter,Arial,sans-serif}
+.exam-topbar{min-height:86px;background:linear-gradient(105deg,#390710,#681122 60%,#3f0812);color:#fff;display:grid;grid-template-columns:auto minmax(180px,1fr) auto auto;align-items:center;gap:24px;padding:14px clamp(18px,3vw,42px);border-bottom:2px solid var(--ns-gold);box-shadow:0 4px 18px #31040d22}
+.exam-brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;white-space:nowrap}
+.exam-brand-mark{width:42px;height:42px;border:1px solid #e4c36f;border-radius:12px;display:grid;place-items:center;background:#ffffff0c;color:#ffe5a0;font-weight:900;font-size:16px;letter-spacing:-.06em}
+.exam-brand-text{font-weight:900;letter-spacing:.04em;font-size:14px;line-height:1.15}
+.exam-brand-text span{display:block;color:#f2d89a;font-size:10px;letter-spacing:.19em;margin-top:3px}
+.exam-title-block{min-width:0;border-left:1px solid #ffffff35;padding-left:22px}
+.exam-kicker{display:block;color:#f2d89a;font-weight:800;font-size:10px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:4px}
+.exam-title-block h1{font-size:clamp(16px,1.65vw,21px);font-weight:800;color:#fff;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.exam-title-meta{font-size:11px;color:#f0dfca;margin-top:4px}
+.exam-candidate{display:flex;align-items:center;gap:9px;color:#fff;font-size:12px;font-weight:700;white-space:nowrap}
+.exam-candidate-avatar{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#f0dfbd;color:#4b0712;font-weight:900}
+.exam-timer{min-width:205px;padding:9px 14px;border:1px solid #d8b15c;border-radius:12px;background:#25060c55;text-align:right}
+.exam-timer span{display:block;color:#f2dca8;font-size:9px;font-weight:850;letter-spacing:.16em;text-transform:uppercase;margin-bottom:3px}
+.exam-timer strong{display:block;color:#ffe6a5;font-size:clamp(16px,1.65vw,21px);font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+.exam-toolbar{display:flex;align-items:stretch;justify-content:space-between;gap:16px;padding:14px clamp(18px,3vw,42px);background:#fff;border-bottom:1px solid #ded6cd}
+.exam-section-tabs{display:flex;align-items:stretch;gap:9px;min-width:0;flex:1}
+.exam-section-tab{display:flex;align-items:center;gap:11px;min-width:178px;padding:10px 14px;border:1px solid #e4d8c9;border-radius:12px;background:#fff;color:#4b1821;text-align:left;cursor:pointer;transition:.15s}
+.exam-section-tab:hover{border-color:#c7a45a;background:#fffaf1}
+.exam-section-tab.active{background:linear-gradient(120deg,#4b0712,#81162b);color:#fff4d9;border-color:#d8b15c;box-shadow:0 4px 12px #4b07121c}
+.exam-section-tab[hidden]{display:none!important}
+.exam-section-letter{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:#f4e7ce;color:#4b0712;font-weight:900}
+.exam-section-tab.active .exam-section-letter{background:#f2d58f;color:#4b0712}
+.exam-section-name{display:block;font-size:13px;font-weight:850}
+.exam-section-detail{display:block;font-size:10px;opacity:.75;margin-top:3px}
+.exam-section-count{margin-left:auto;font-size:11px;font-weight:850;white-space:nowrap}
+.exam-display-controls{display:flex;align-items:center;justify-content:flex-end;gap:7px;white-space:nowrap}
+.exam-display-controls span{font-size:11px;color:#6b555b;font-weight:700;margin-right:3px}
+.exam-display-controls button{min-width:38px;min-height:38px;border:1px solid #dfd2c2;border-radius:9px;background:#fff;color:#57101c;font-weight:850;cursor:pointer}
+.exam-display-controls button[aria-pressed=true]{background:#4b0712;color:#fff2d3;border-color:#d8b15c}
+.exam-stage{max-width:1600px;margin:0 auto;padding:18px clamp(18px,3vw,42px) 22px;display:grid;grid-template-columns:minmax(0,1fr) 322px;gap:18px;align-items:start}
+.exam-question-area{min-width:0}
+.exam-question-card{min-height:560px;background:#fff;border:1px solid #e2d9cf;border-radius:15px;box-shadow:0 6px 22px #2410140b;display:flex;flex-direction:column;overflow:hidden}
+.exam-question-head{padding:20px 24px 17px;border-bottom:1px solid #eee7df;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.exam-question-heading{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.exam-question-number{display:inline-flex;align-items:center;gap:8px;color:#4b0712;background:#f6ecda;border:1px solid #e7d2a3;border-radius:8px;padding:7px 11px;font-size:12px;font-weight:900}
+.exam-question-subject{color:#766168;font-size:11px;font-weight:750;letter-spacing:.05em;text-transform:uppercase}
+.exam-save-state{font-size:11px;color:#66515a;font-weight:750;display:flex;align-items:center;gap:7px}
+.exam-save-dot{width:8px;height:8px;border-radius:50%;background:#27945d;box-shadow:0 0 0 3px #27945d1d}
+.exam-question-content{padding:28px clamp(20px,3.2vw,42px) 24px;flex:1}
+.exam-question-content h2{font-size:clamp(19px,2vw,25px);line-height:1.55;font-weight:650;color:#211015;margin:0 0 26px;white-space:pre-wrap;overflow-wrap:anywhere}
+.exam-options{display:grid;grid-template-columns:1fr;gap:0;max-width:980px}
+.exam-options .cbt-option{margin-top:0;margin-bottom:12px;padding:15px 17px;border-radius:12px;font-size:15px}
+.exam-bottom-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:15px 22px;background:#fcfaf7;border-top:1px solid #eee6dd}
+.exam-action-group{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.exam-action-btn{min-height:43px;padding:9px 15px;border-radius:10px;border:1px solid #d8c8b3;background:#fff;color:#4b1420;font-weight:800;font-size:12px;cursor:pointer}
+.exam-action-btn:hover{border-color:#b68c39;background:#fffaf0}
+.exam-action-btn:disabled{opacity:.45;cursor:not-allowed}
+.exam-action-btn.primary{background:linear-gradient(110deg,#4b0712,#86172b);color:#fff5df;border-color:#d8b15c}
+.exam-action-btn.review{background:#fff8e9;color:#5b3b09;border-color:#d8b15c}
+.exam-sidebar{min-width:0;background:#fff;border:1px solid #e2d9cf;border-radius:15px;box-shadow:0 6px 22px #2410140b;position:sticky;top:14px;overflow:hidden}
+.exam-sidebar-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:17px 17px 13px;border-bottom:1px solid #eee7df}
+.exam-sidebar-head h2{font-size:15px;color:#3e1019;margin:0;font-weight:900}
+.exam-sidebar-head button{border:0;background:transparent;color:#7a5a3b;font-size:11px;font-weight:850;cursor:pointer;padding:6px}
+.exam-palette-info{font-size:11px;color:#765f65;padding:12px 17px 0;font-weight:700}
+.cbt-palette{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;padding:13px 17px 18px;max-height:340px;overflow:auto;overscroll-behavior:contain}
+.cbt-palette button{min-height:42px;border:1px solid #ddd5cc;border-radius:9px;background:#f0eeea;color:#4a4240;font-weight:850;font-size:12px;cursor:pointer;position:relative;transition:transform .12s,border-color .12s}
+.cbt-palette button:hover{transform:translateY(-1px);border-color:#a98a56}
+.cbt-palette button.not-visited{background:#efede9;border-color:#d9d4cd;color:#4a4240}
+.cbt-palette button.skipped{background:#c8323c;border-color:#b12530;color:#fff}
+.cbt-palette button.answered{background:#247a4b;border-color:#1b633d;color:#fff}
+.cbt-palette button.marked{background:#7352a1;border-color:#64448e;color:#fff}
+.cbt-palette button.answered-marked{background:#247a4b;border-color:#7352a1;color:#fff;box-shadow:inset 0 -4px #d8b15c}
+.cbt-palette button.answered-marked:after{content:"★";position:absolute;right:3px;top:1px;color:#ffe6a5;font-size:9px}
+.cbt-palette button.current{outline:3px solid #d5ab52;outline-offset:2px;z-index:1}
+.exam-legend{display:grid;grid-template-columns:1fr 1fr;gap:10px 9px;padding:14px 17px;border-top:1px solid #eee7df;border-bottom:1px solid #eee7df}
+.exam-legend-item{display:flex;align-items:center;gap:7px;color:#58474c;font-size:10px;font-weight:700;line-height:1.3}
+.exam-legend-swatch{width:13px;height:13px;flex:0 0 13px;border-radius:4px;border:1px solid #00000013}
+.exam-legend-swatch.not-visited{background:#efede9}
+.exam-legend-swatch.skipped{background:#c8323c}
+.exam-legend-swatch.answered{background:#247a4b}
+.exam-legend-swatch.marked{background:#7352a1}
+.exam-legend-swatch.answered-marked{background:#247a4b;border:2px solid #d8b15c}
+.exam-stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:14px 17px}
+.exam-stat{background:#fbf8f2;border:1px solid #eee4d6;border-radius:9px;padding:9px 10px}
+.exam-stat strong{display:block;font-size:20px;font-weight:900;color:#4b0712;font-variant-numeric:tabular-nums}
+.exam-stat span{display:block;color:#766168;font-size:10px;font-weight:700;margin-top:2px}
+.exam-submit-area{padding:0 17px 16px}
+.exam-submit-btn{width:100%;min-height:46px;background:linear-gradient(110deg,#4b0712,#85162a);color:#fff5df;border:1px solid #d8b15c;border-radius:11px;font-size:13px;font-weight:900;cursor:pointer;box-shadow:0 5px 14px #4b07121c}
+.exam-submit-btn:hover{filter:brightness(1.08)}
+.exam-integrity-note{font-size:10px;line-height:1.5;color:#8a777c;margin:10px 17px 16px}
+.exam-bottomline{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1600px;margin:0 auto;padding:0 clamp(18px,3vw,42px) 20px;color:#8a777c;font-size:10px}
+.exam-bottomline strong{color:#287b4c}
+.palette-collapsed{grid-template-columns:minmax(0,1fr) 64px}
+.palette-collapsed .exam-sidebar-content{display:none}
+.palette-collapsed .exam-sidebar{min-height:64px}
+.palette-collapsed .exam-sidebar-head{justify-content:center;padding:12px 7px}
+.palette-collapsed .exam-sidebar-head h2{display:none}
+.palette-collapsed #paletteToggle{font-size:0}
+.palette-collapsed #paletteToggle:after{content:"‹";font-size:22px}
+.cbt-high-contrast .exam-question-card,.cbt-high-contrast .exam-sidebar{border:2px solid #321016;box-shadow:none}
+.cbt-high-contrast .exam-question-content h2,.cbt-high-contrast .cbt-option{color:#13080b!important}
+.exam-modal{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:20px}
+.exam-modal.open{display:flex}
+.exam-modal-backdrop{position:absolute;inset:0;background:#1a080dcc;backdrop-filter:blur(4px)}
+.exam-modal-card{position:relative;width:min(560px,100%);max-height:min(85vh,760px);overflow:auto;background:#fff;border:1px solid #d7b66e;border-radius:18px;box-shadow:0 24px 80px #16050c66;padding:24px}
+.exam-modal-card h2{font-size:21px;color:#4b0712;margin:0 0 5px}
+.exam-modal-card>p{font-size:12px;color:#77636a;margin:0 0 17px}
+.exam-review-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:16px 0}
+.exam-review-stat{background:#fbf7ef;border:1px solid #e9dfd2;border-radius:10px;padding:12px;text-align:center}
+.exam-review-stat strong{display:block;font-size:22px;color:#4b0712}
+.exam-review-stat span{font-size:10px;color:#77636a;font-weight:750}
+.exam-review-subjects{display:grid;gap:8px;margin:12px 0 18px}
+.exam-review-subject{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border:1px solid #eee4d8;border-radius:9px;font-size:12px}
+.exam-modal-actions{display:flex;justify-content:flex-end;gap:9px;flex-wrap:wrap;margin-top:18px}
+.exam-modal-actions button{min-height:42px;border-radius:10px;padding:9px 15px;font-weight:850;cursor:pointer}
+.exam-modal-actions .cancel{background:#fff;border:1px solid #d6c7b7;color:#4b1420}
+.exam-modal-actions .confirm{background:#4b0712;border:1px solid #d8b15c;color:#fff3d7}
+.cbt-page button:focus-visible,.cbt-exam-screen button:focus-visible,.cbt-exam-screen a:focus-visible{outline:3px solid #b78321!important;outline-offset:3px!important}
+@media(max-width:1050px){
+ .exam-topbar{grid-template-columns:auto minmax(0,1fr) auto;gap:14px}
+ .exam-candidate{display:none}
+ .exam-timer{min-width:190px}
+ .exam-stage{grid-template-columns:minmax(0,1fr) 290px}
+ .exam-section-tab{min-width:150px}
+}
+@media(max-width:760px){
+ .cbt-grid{grid-template-columns:1fr}
+ .exam-topbar{grid-template-columns:auto minmax(0,1fr);gap:10px;padding:12px 14px}
+ .exam-brand-text{font-size:12px}
+ .exam-title-block{border:0;padding-left:0}
+ .exam-title-block h1{font-size:15px}
+ .exam-title-meta{font-size:10px}
+ .exam-timer{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;text-align:left;min-width:0;padding:8px 12px}
+ .exam-timer span{margin:0}
+ .exam-timer strong{font-size:17px}
+ .exam-toolbar{display:block;padding:10px 12px}
+ .exam-section-tabs{overflow:auto;padding:2px 1px 8px}
+ .exam-section-tab{min-width:146px;padding:9px 10px}
+ .exam-display-controls{justify-content:flex-end;padding:2px 0}
+ .exam-stage{grid-template-columns:1fr;padding:12px;gap:12px}
+ .exam-question-card{min-height:0}
+ .exam-question-head{padding:15px}
+ .exam-question-content{padding:20px 16px}
+ .exam-question-content h2{font-size:19px}
+ .exam-options .cbt-option{font-size:14px;padding:13px}
+ .exam-bottom-actions{padding:12px;align-items:stretch}
+ .exam-action-group{width:100%;display:grid;grid-template-columns:1fr 1fr}
+ .exam-action-group:last-child{grid-template-columns:1fr 1fr}
+ .exam-action-btn{padding:9px 8px;font-size:11px}
+ .exam-sidebar{position:static}
+ .cbt-palette{grid-template-columns:repeat(6,minmax(0,1fr));max-height:240px;padding:12px}
+ .exam-legend{grid-template-columns:repeat(2,minmax(0,1fr));padding:12px}
+ .exam-bottomline{padding:0 12px 14px}
+ .palette-collapsed{grid-template-columns:1fr}
+ .palette-collapsed .exam-sidebar{min-height:0}
+ .palette-collapsed .exam-sidebar-head{justify-content:space-between}
+ .palette-collapsed .exam-sidebar-head h2{display:block}
+ .palette-collapsed .exam-sidebar-content{display:none}
+ .palette-collapsed #paletteToggle{font-size:11px}
+ .palette-collapsed #paletteToggle:after{content:""}
+}
+@media(max-width:420px){
+ .exam-section-tab{min-width:132px}
+ .exam-section-name{font-size:12px}
+ .exam-section-detail{font-size:9px}
+ .cbt-palette{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .exam-review-stats{grid-template-columns:1fr 1fr}
+ .exam-review-stats .exam-review-stat:last-child{grid-column:1/-1}
+}
 </style>
-<main class="page cbt-page" style="padding-top:20px"><div class="wrap">
+<main class="page cbt-page<?= $isExamRunning ? " cbt-exam-host" : "" ?>" style="padding-top:20px"><div class="wrap<?= $isExamRunning ? " cbt-exam-wrap" : "" ?>">
 <?php if (!$attempt): ?>
   <section class="cbt-hero">
     <div class="eyebrow" style="color:#f4c9a0">NEET SOCIETY · CBT 2.0</div>
@@ -241,242 +311,463 @@ require __DIR__ . '/../partials/header.php';
       </article>
     <?php endforeach; ?>
   <?php else: ?>
-    <div class="between" style="align-items:flex-start;gap:16px;flex-wrap:wrap">
-      <div><div class="eyebrow">CBT 2.0 · <?= strtoupper(e($attempt['mode'])) ?></div><h1><?= e($examTitle) ?></h1><p class="muted">Attempt #<?= (int) $attemptId ?> · Answers save automatically to your account.</p></div>
-      <div class="cbt-card" style="min-width:150px;padding:14px 18px"><div class="tiny muted">TIME REMAINING</div><div class="cbt-clock" id="cbtClock"><?= $attempt['deadline_at'] ? '...' : 'PRACTICE' ?></div></div>
-    </div>
-    <nav class="cbt-sections" aria-label="Subject sections">
-      <button type="button" class="cbt-section active" data-section="A"><span>⚛ Physics <small>(A)</small></span><small id="sectionCountA"></small></button>
-      <button type="button" class="cbt-section" data-section="B"><span>⚗ Chemistry <small>(B)</small></span><small id="sectionCountB"></small></button>
-      <button type="button" class="cbt-section" data-section="C"><span>❧ Biology <small>(C)</small></span><small id="sectionCountC"></small></button>
-    </nav>
-    <div class="cbt-tools" role="toolbar" aria-label="Question display controls">
-      <span>Display size</span><button type="button" id="fontDown" aria-label="Decrease question text size">A−</button><button type="button" id="fontUp" aria-label="Increase question text size">A+</button><button type="button" id="contrastBtn" aria-pressed="false">High contrast</button>
-    </div>
-    <div class="cbt-layout mt-m">
-      <section>
-        <div class="cbt-question">
-          <div class="between"><span class="pill pill-grey" id="qLabel">Question 1 / <?= count($questions) ?></span><span class="tiny muted" id="saveState">All changes saved</span></div>
-          <h2 id="questionText" style="font-size:clamp(19px,3vw,25px);margin:22px 0"></h2>
-          <div id="optionList"></div>
-          <div class="between mt-l" style="flex-wrap:wrap;gap:10px">
-            <div class="cbt-actions">
-              <div class="row gap-s" style="flex-wrap:wrap"><button class="btn btn-ghost" type="button" id="clearBtn">Clear response</button><button class="btn btn-ghost" type="button" id="markBtn">Mark for Review &amp; Next</button></div>
-              <div class="row gap-s"><button class="btn btn-ghost" type="button" id="prevBtn">← Previous</button><button class="btn btn-primary" type="button" id="nextBtn">Save &amp; Next →</button></div>
+    <div class="cbt-exam-screen">
+      <header class="exam-topbar">
+        <a class="exam-brand" href="<?= e(url('portal/cbt.php')) ?>" aria-label="NEET Society CBT home">
+          <span class="exam-brand-mark">NS</span>
+          <span class="exam-brand-text">NEET SOCIETY<span>EXAM CONSOLE</span></span>
+        </a>
+        <div class="exam-title-block">
+          <span class="exam-kicker">Computer-based practice · <?= strtoupper(e($attempt['mode'])) ?> MODE</span>
+          <h1><?= e($examTitle) ?></h1>
+          <div class="exam-title-meta">Attempt #<?= (int) $attemptId ?> · <?= count($questions) ?> questions · Answers save to your account</div>
+        </div>
+        <div class="exam-timer">
+          <span><?= $attempt['deadline_at'] ? 'Time remaining' : 'Practice session' ?></span>
+          <strong id="cbtClock"><?= $attempt['deadline_at'] ? 'Loading timer…' : 'UNTIMED PRACTICE' ?></strong>
+        </div>
+        <div class="exam-candidate">
+          <span class="exam-candidate-avatar">S</span>
+          <span><?= e($U['name'] ?? 'Student') ?></span>
+        </div>
+      </header>
+
+      <div class="exam-toolbar">
+        <nav class="exam-section-tabs" aria-label="Subject sections">
+          <button type="button" class="exam-section-tab active" data-section="A">
+            <span class="exam-section-letter">A</span>
+            <span><span class="exam-section-name">Physics</span><span class="exam-section-detail">Section A</span></span>
+            <span class="exam-section-count" id="sectionCountA"></span>
+          </button>
+          <button type="button" class="exam-section-tab" data-section="B">
+            <span class="exam-section-letter">B</span>
+            <span><span class="exam-section-name">Chemistry</span><span class="exam-section-detail">Section B</span></span>
+            <span class="exam-section-count" id="sectionCountB"></span>
+          </button>
+          <button type="button" class="exam-section-tab" data-section="C">
+            <span class="exam-section-letter">C</span>
+            <span><span class="exam-section-name">Biology</span><span class="exam-section-detail">Section C</span></span>
+            <span class="exam-section-count" id="sectionCountC"></span>
+          </button>
+        </nav>
+        <div class="exam-display-controls" role="toolbar" aria-label="Question display controls">
+          <span>Text size</span>
+          <button type="button" id="fontDown" aria-label="Decrease question text size">A−</button>
+          <button type="button" id="fontUp" aria-label="Increase question text size">A+</button>
+          <button type="button" id="contrastBtn" aria-pressed="false">High contrast</button>
+        </div>
+      </div>
+
+      <div class="exam-stage" id="examStage">
+        <section class="exam-question-area" aria-label="Question panel">
+          <article class="exam-question-card">
+            <header class="exam-question-head">
+              <div class="exam-question-heading">
+                <span class="exam-question-number" id="qLabel">Question 1 / <?= count($questions) ?></span>
+                <span class="exam-question-subject" id="qSubject">Physics · Section A</span>
+              </div>
+              <span class="exam-save-state" id="saveState"><i class="exam-save-dot"></i>All changes saved</span>
+            </header>
+            <div class="exam-question-content">
+              <h2 id="questionText"></h2>
+              <div class="exam-options" id="optionList"></div>
             </div>
+            <footer class="exam-bottom-actions">
+              <div class="exam-action-group">
+                <button class="exam-action-btn" type="button" id="clearBtn">Clear Response</button>
+                <button class="exam-action-btn review" type="button" id="markBtn">Mark for Review &amp; Next</button>
+              </div>
+              <div class="exam-action-group">
+                <button class="exam-action-btn" type="button" id="prevBtn">← Previous</button>
+                <button class="exam-action-btn primary" type="button" id="nextBtn">Save &amp; Next →</button>
+              </div>
+            </footer>
+          </article>
+        </section>
+
+        <aside class="exam-sidebar" id="examSidebar" aria-label="Question palette and progress">
+          <header class="exam-sidebar-head">
+            <h2>Question Palette</h2>
+            <button type="button" id="paletteToggle" aria-expanded="true">Collapse ‹</button>
+          </header>
+          <div class="exam-sidebar-content" id="examSidebarContent">
+            <div class="exam-palette-info" id="paletteInfo">Physics · Questions in this section</div>
+            <div class="cbt-palette" id="palette"></div>
+            <div class="exam-legend" aria-label="Question status legend">
+              <div class="exam-legend-item"><i class="exam-legend-swatch not-visited"></i>Not Visited</div>
+              <div class="exam-legend-item"><i class="exam-legend-swatch skipped"></i>Not Answered</div>
+              <div class="exam-legend-item"><i class="exam-legend-swatch answered"></i>Answered</div>
+              <div class="exam-legend-item"><i class="exam-legend-swatch marked"></i>Marked for Review</div>
+              <div class="exam-legend-item"><i class="exam-legend-swatch answered-marked"></i>Answered &amp; Marked</div>
+            </div>
+            <div class="exam-stat-grid">
+              <div class="exam-stat"><strong id="attemptedCount">0</strong><span>Answered</span></div>
+              <div class="exam-stat"><strong id="skippedCount">0</strong><span>Not answered</span></div>
+              <div class="exam-stat"><strong id="notVisitedCount">0</strong><span>Not visited</span></div>
+              <div class="exam-stat"><strong id="markedCount">0</strong><span>Marked for review</span></div>
+            </div>
+            <div class="exam-submit-area">
+              <button class="exam-submit-btn" type="button" id="submitBtn">Review &amp; Submit Examination</button>
+            </div>
+            <p class="exam-integrity-note">Your answers are saved to your account. Changing tabs may be recorded as an integrity signal; it is not proof of cheating.</p>
           </div>
+        </aside>
+      </div>
+      <div class="exam-bottomline">
+        <span>Autosave status: <strong id="saveStateBottom">Connected</strong></span>
+        <span>NEET Society · Independent practice platform</span>
+      </div>
+    </div>
+
+    <div class="exam-modal" id="submitModal" aria-hidden="true">
+      <div class="exam-modal-backdrop" id="closeSubmitModal"></div>
+      <section class="exam-modal-card" role="dialog" aria-modal="true" aria-labelledby="submitModalTitle">
+        <h2 id="submitModalTitle">Review your examination</h2>
+        <p>Check your progress before submitting. You cannot change answers after submission.</p>
+        <div class="exam-review-stats">
+          <div class="exam-review-stat"><strong id="reviewAnswered">0</strong><span>Answered</span></div>
+          <div class="exam-review-stat"><strong id="reviewUnanswered">0</strong><span>Not answered</span></div>
+          <div class="exam-review-stat"><strong id="reviewMarked">0</strong><span>Marked for review</span></div>
+        </div>
+        <div class="exam-review-subjects" id="reviewSubjects"></div>
+        <div class="exam-modal-actions">
+          <button class="cancel" type="button" id="cancelSubmit">Continue Exam</button>
+          <button class="confirm" type="button" id="confirmSubmit">Submit Examination</button>
         </div>
       </section>
-      <aside class="cbt-card cbt-side">
-        <div class="between"><b>Question palette</b><span class="tiny muted" id="answeredCount"></span></div>
-        <div class="cbt-palette mt-m" id="palette"></div>
-        <div class="cbt-legend mt-m" aria-label="Question status legend">
-          <span><i class="cbt-dot" style="background:#287b4c"></i>Answered</span>
-          <span><i class="cbt-dot" style="background:#c92835"></i>Not answered</span>
-          <span><i class="cbt-dot" style="background:#f0d58a"></i>Marked for review</span>
-          <span><i class="cbt-dot" style="background:#287b4c;border:2px solid #d2a43e"></i>Answered &amp; marked</span>
-          <span><i class="cbt-dot" style="background:#d8d4ce"></i>Not visited</span>
-        </div>
-        <div class="cbt-summary">
-          <div><strong id="attemptedCount">0</strong><span>Attempted</span></div>
-          <div><strong id="skippedCount">0</strong><span>Not answered</span></div>
-          <div><strong id="notVisitedCount">0</strong><span>Not visited</span></div>
-          <div><strong id="markedCount">0</strong><span>For review</span></div>
-        </div>
-        <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
-        <p class="tiny muted">Your answers are saved on the server as you select them. Reconnecting will restore the last confirmed answers.</p>
-        <button class="btn btn-primary btn-block mt-m" type="button" id="submitBtn">Submit examination</button>
-        <p class="tiny muted mt-s">Switching tabs may be recorded as an integrity signal. It is not proof of cheating.</p>
-      </aside>
     </div>
     <script>
     (() => {
-      const attemptId = <?= (int) $attemptId ?>, csrf = <?= json_encode(csrf_token()) ?>;
+      const attemptId = <?= (int) $attemptId ?>;
+      const csrf = <?= json_encode(csrf_token()) ?>;
       const questions = <?= json_encode($questions, JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT) ?>;
       const deadline = <?= $attempt['deadline_at'] ? json_encode(strtotime($attempt['deadline_at'])*1000) : 'null' ?>;
-      let current = 0, busy = false, submitting = false, activeSection = 'A', fontSize = 24, autoSubmitStarted = false;
+      const serverNow = <?= (int) round(microtime(true)*1000) ?>;
+      const serverOffset = serverNow - Date.now();
+      const sectionOrder = ['A','B','C'];
+      const sectionNames = {A:'Physics',B:'Chemistry',C:'Biology'};
+      let current = 0, busy = false, submitting = false, activeSection = 'A';
+      let fontSize = 24, autoSubmitStarted = false;
       const $ = id => document.getElementById(id);
+
       const post = async (action, data={}) => {
         const body = new URLSearchParams({csrf, action, attempt_id:String(attemptId), ...data});
-        const r = await fetch(<?= json_encode(url('portal/cbt-api.php')) ?>,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/x-www-form-urlencoded','Accept':'application/json'},body});
-        const raw = await r.text(); let j;
-        try { j = JSON.parse(raw); }
+        const response = await fetch(<?= json_encode(url('portal/cbt-api.php')) ?>,{
+          method:'POST',credentials:'same-origin',
+          headers:{'Content-Type':'application/x-www-form-urlencoded','Accept':'application/json'},
+          body
+        });
+        const raw = await response.text();
+        let json;
+        try { json = JSON.parse(raw); }
         catch (_) {
-          const type = r.headers.get('content-type') || '';
+          const type = response.headers.get('content-type') || '';
           const detail = type.includes('text/html') || /^\s*</.test(raw)
-            ? 'The server returned an HTML page instead of CBT data. Your session may have expired, or the CBT service may have an internal error.'
+            ? 'The server returned a web page instead of CBT data. Refresh the examination and try again.'
             : 'The CBT server returned an unreadable response.';
-          throw new Error(detail + ' (HTTP ' + r.status + ')');
+          throw new Error(detail+' (HTTP '+response.status+')');
         }
-        if (!r.ok) {
-          if (j.redirect) location.href=j.redirect;
-          throw new Error(j.message || j.error || 'Request failed');
+        if (!response.ok) {
+          if (json.redirect) location.href=json.redirect;
+          throw new Error(json.message || json.error || 'The request could not be completed.');
         }
-        return j;
+        return json;
       };
+
       const answered = q => Number(q.chosen) >= 0;
       const sectionOf = q => {
-        const n=(q.subject_name||'').toLowerCase();
-        return n.includes('phys')?'A':(n.includes('chem')?'B':(n.includes('bio')?'C':'A'));
+        const name=(q.subject_name||'').toLowerCase();
+        if(name.includes('phys')) return 'A';
+        if(name.includes('chem')) return 'B';
+        if(name.includes('bio') || name.includes('bot') || name.includes('zoo')) return 'C';
+        return 'A';
       };
-      const sectionIndexes = key => questions.map((q,i)=>sectionOf(q)===key?i:-1).filter(i=>i>=0);
-      const stateOf = q => answered(q) ? (q.marked ? 'answered-marked' : 'answered') : (q.marked ? 'marked' : (q.visited ? 'skipped' : 'not-visited'));
-      function counts() {
+      const sectionIndexes = section => questions.map((q,i)=>sectionOf(q)===section?i:-1).filter(i=>i>=0);
+      const stateOf = q => answered(q)
+        ? (q.marked ? 'answered-marked' : 'answered')
+        : (q.marked ? 'marked' : (q.visited ? 'skipped' : 'not-visited'));
+
+      function countsFor(indices) {
         return {
-          attempted:questions.filter(answered).length,
-          skipped:questions.filter(q=>!answered(q)&&q.visited&&!q.marked).length,
-          notVisited:questions.filter(q=>!q.visited).length,
-          marked:questions.filter(q=>q.marked).length
+          answered:indices.filter(i=>answered(questions[i])).length,
+          unanswered:indices.filter(i=>!answered(questions[i])&&questions[i].visited&&!questions[i].marked).length,
+          notVisited:indices.filter(i=>!questions[i].visited).length,
+          marked:indices.filter(i=>questions[i].marked).length,
+          answeredMarked:indices.filter(i=>answered(questions[i])&&questions[i].marked).length
         };
+      }
+      function counts() {
+        return countsFor(questions.map((_,i)=>i));
+      }
+      function setSaveState(message, connected=true) {
+        const label=connected?'Saved':'Needs attention';
+        const state=$('saveState');
+        if(state) state.innerHTML='<i class="exam-save-dot" style="background:'+(connected?'#27945d':'#c8323c')+'"></i>'+message;
+        const bottom=$('saveStateBottom');
+        if(bottom) {
+          bottom.textContent=label;
+          bottom.style.color=connected?'#287b4c':'#c8323c';
+        }
+      }
+      function nextInFlow(direction) {
+        const ids=sectionIndexes(activeSection);
+        const position=ids.indexOf(current);
+        if(direction>0 && position>=0 && position<ids.length-1) return ids[position+1];
+        if(direction<0 && position>0) return ids[position-1];
+        const sectionPosition=sectionOrder.indexOf(activeSection);
+        for(let step=1;step<=sectionOrder.length;step++) {
+          const targetPos=sectionPosition+(direction*step);
+          if(targetPos<0||targetPos>=sectionOrder.length) break;
+          const target=sectionOrder[targetPos],targetIds=sectionIndexes(target);
+          if(targetIds.length) return direction>0?targetIds[0]:targetIds[targetIds.length-1];
+        }
+        return -1;
       }
       function draw() {
         const q=questions[current];
-        if (!q) return;
+        if(!q) return;
         $('qLabel').textContent='Question '+(current+1)+' / '+questions.length;
+        $('qSubject').textContent=sectionNames[activeSection]+' · Section '+activeSection;
         $('questionText').textContent=q.question;
         $('questionText').style.fontSize=fontSize+'px';
-        document.querySelectorAll('.cbt-section').forEach(b=>{
-          const ids=sectionIndexes(b.dataset.section);
-          b.hidden=ids.length===0;
-          b.classList.toggle('active',b.dataset.section===activeSection);
-          const count=$('sectionCount'+b.dataset.section);
-          if(count) count.textContent=ids.filter(i=>answered(questions[i])).length+'/'+ids.length;
+
+        document.querySelectorAll('.exam-section-tab').forEach(button=>{
+          const section=button.dataset.section;
+          const ids=sectionIndexes(section);
+          button.hidden=ids.length===0;
+          button.classList.toggle('active',section===activeSection);
+          const count=$('sectionCount'+section);
+          if(count) count.textContent=countsFor(ids).answered+'/'+ids.length;
         });
+
         $('optionList').innerHTML='';
-        q.options.forEach((opt,i)=>{
-          const b=document.createElement('button'); b.type='button';
-          b.className='cbt-option'+(q.chosen===i?' selected':'');
-          b.setAttribute('aria-pressed',q.chosen===i?'true':'false');
-          b.setAttribute('aria-label','Option '+('ABCD'[i])+': '+opt);
-          const letter=document.createElement('span'); letter.className='cbt-letter'; letter.textContent='ABCD'[i];
-          const label=document.createElement('span'); label.textContent=opt;
-          b.appendChild(letter); b.appendChild(label);
-          b.addEventListener('click',()=>choose(i)); $('optionList').appendChild(b);
+        q.options.forEach((option,index)=>{
+          const button=document.createElement('button');
+          button.type='button';
+          button.className='cbt-option'+(q.chosen===index?' selected':'');
+          button.setAttribute('aria-pressed',q.chosen===index?'true':'false');
+          button.setAttribute('aria-label','Option '+('ABCD'[index])+': '+option);
+          const letter=document.createElement('span');
+          letter.className='cbt-letter'; letter.textContent='ABCD'[index];
+          const text=document.createElement('span'); text.textContent=option;
+          button.appendChild(letter); button.appendChild(text);
+          button.addEventListener('click',()=>choose(index));
+          $('optionList').appendChild(button);
         });
-        $('markBtn').textContent=q.marked?'Unmark & Next':'Mark for Review & Next';
+
+        $('markBtn').textContent=q.marked?'Unmark Review & Next':'Mark for Review & Next';
         $('clearBtn').disabled=!answered(q);
-        $('prevBtn').disabled=current===0;
-        $('nextBtn').textContent=current===questions.length-1?'Review answers →':'Save & Next →';
-        const c=counts();
-        $('answeredCount').textContent=c.attempted+' / '+questions.length+' attempted';
-        $('attemptedCount').textContent=c.attempted;
-        $('skippedCount').textContent=c.skipped;
-        $('notVisitedCount').textContent=c.notVisited;
-        $('markedCount').textContent=c.marked;
+        $('prevBtn').disabled=nextInFlow(-1)<0;
+        $('nextBtn').textContent=nextInFlow(1)<0?'Review & Submit →':'Save & Next →';
+
+        const all=counts();
+        $('attemptedCount').textContent=all.answered;
+        $('skippedCount').textContent=all.unanswered;
+        $('notVisitedCount').textContent=all.notVisited;
+        $('markedCount').textContent=all.marked;
+        $('answeredCount')?.remove();
+        $('paletteInfo').textContent=sectionNames[activeSection]+' · '+sectionIndexes(activeSection).length+' questions · '+countsFor(sectionIndexes(activeSection)).answered+' answered';
+
         $('palette').innerHTML='';
-        const ids=sectionIndexes(activeSection);
-        ids.forEach(i=>{
-          const item=questions[i],b=document.createElement('button'),state=stateOf(item);
-          b.type='button'; b.textContent=i+1; b.className=state+(i===current?' current':'');
-          b.title='Question '+(i+1)+': '+({answered:'Answered',skipped:'Not answered',marked:'Marked for review','answered-marked':'Answered and marked for review','not-visited':'Not visited'}[state]);
-          b.setAttribute('aria-label',b.title);
-          if(i===current)b.setAttribute('aria-current','step');
-          b.addEventListener('click',()=>openQuestion(i));
-          $('palette').appendChild(b);
+        sectionIndexes(activeSection).forEach(index=>{
+          const item=questions[index],state=stateOf(item);
+          const button=document.createElement('button');
+          button.type='button';
+          button.textContent=String(index+1);
+          button.className=state+(index===current?' current':'');
+          const labels={
+            'not-visited':'Not visited',
+            skipped:'Not answered',
+            answered:'Answered',
+            marked:'Marked for review',
+            'answered-marked':'Answered and marked for review'
+          };
+          button.title='Question '+(index+1)+' · '+labels[state];
+          button.setAttribute('aria-label',button.title);
+          if(index===current) button.setAttribute('aria-current','step');
+          button.addEventListener('click',()=>openQuestion(index));
+          $('palette').appendChild(button);
         });
       }
+
       async function openQuestion(index) {
-        if(index<0||index>=questions.length) return;
+        if(index<0||index>=questions.length||submitting) return;
         current=index; activeSection=sectionOf(questions[index]); draw();
         const q=questions[index];
         if(!q.visited) {
-          $('saveState').textContent='Saving question visit…';
+          q.visited=1; draw(); setSaveState('Saving question visit…');
           try {
             await post('visit_question',{question_id:String(q.id)});
-            q.visited=1; $('saveState').textContent='Saved on server';
-          } catch(e) {
-            $('saveState').textContent='Visit not synced — check connection';
+            setSaveState('Question visit saved');
+          } catch(error) {
+            q.visited=0; draw(); setSaveState('Question visit not synced',false);
           }
-          draw();
         }
       }
-      async function choose(i) {
-        if(busy||submitting)return;
-        const q=questions[current],old=q.chosen;
-        q.chosen=i; q.visited=1; busy=true; $('saveState').textContent='Saving answer…'; draw();
+
+      async function choose(index) {
+        if(busy||submitting) return;
+        const q=questions[current];
+        if(q.chosen===index) return clearResponse();
+        const old=q.chosen;
+        q.chosen=index; q.visited=1; busy=true; draw(); setSaveState('Saving answer…');
         try {
-          await post('save_answer',{question_id:String(q.id),choice:String(i)});
-          $('saveState').textContent='Answer saved securely';
-        } catch(e) {
-          q.chosen=old; $('saveState').textContent='Answer not saved — retry';
-          draw(); alert('Answer could not be saved. Please check your connection and select it again.');
+          await post('save_answer',{question_id:String(q.id),choice:String(index)});
+          setSaveState('Answer saved securely');
+        } catch(error) {
+          q.chosen=old; draw(); setSaveState('Answer not saved — retry',false);
+          alert('Your answer could not be saved. Please check the connection and select it again.');
         } finally { busy=false; draw(); }
       }
+
       async function clearResponse() {
-        if(busy||submitting)return;
-        const q=questions[current]; if(!answered(q))return;
-        const old=q.chosen; q.chosen=-1; q.visited=1; busy=true;
-        $('saveState').textContent='Clearing response…'; draw();
+        if(busy||submitting) return;
+        const q=questions[current];
+        if(!answered(q)) return;
+        const old=q.chosen;
+        q.chosen=-1; q.visited=1; busy=true; draw(); setSaveState('Clearing response…');
         try {
           await post('clear_answer',{question_id:String(q.id)});
-          $('saveState').textContent='Response cleared';
-        } catch(e) {
-          q.chosen=old; $('saveState').textContent='Could not clear — retry';
-          alert('Your response could not be cleared. Please retry.');
+          setSaveState('Response cleared');
+        } catch(error) {
+          q.chosen=old; draw(); setSaveState('Response could not be cleared',false);
+          alert('The response could not be cleared. Please retry.');
         } finally { busy=false; draw(); }
       }
+
       async function markAndNext() {
-        if(busy||submitting)return;
-        const q=questions[current]; busy=true; $('saveState').textContent='Updating review status…';
+        if(busy||submitting) return;
+        const q=questions[current];
+        busy=true; setSaveState('Updating review status…');
         try {
-          const j=await post('mark_review',{question_id:String(q.id)});
-          q.marked=Number(j.marked); q.visited=1;
-          $('saveState').textContent=q.marked?'Marked for review':'Review mark removed';
-          const next=current<questions.length-1?current+1:current;
-          busy=false; await openQuestion(next);
-        } catch(e) {
-          $('saveState').textContent='Review status not saved';
+          const result=await post('mark_review',{question_id:String(q.id)});
+          q.marked=Number(result.marked); q.visited=1;
+          setSaveState(q.marked?'Marked for review':'Review mark removed');
+          const next=nextInFlow(1);
+          busy=false;
+          if(next>=0) await openQuestion(next);
+          else draw();
+        } catch(error) {
+          setSaveState('Review status not saved',false);
           alert('Could not update the review marker. Please retry.');
         } finally { busy=false; draw(); }
       }
-      async function submit(automatic=false) {
-        if(submitting)return;
+
+      async function saveAndNext() {
+        if(busy||submitting) return;
+        const q=questions[current];
+        if(!q.visited) {
+          q.visited=1;
+          try { await post('visit_question',{question_id:String(q.id)}); }
+          catch(error) { q.visited=0; setSaveState('Question status not synced',false); }
+        }
+        const next=nextInFlow(1);
+        if(next>=0) await openQuestion(next);
+        else openSubmitReview();
+      }
+
+      function openSubmitReview() {
+        const all=counts();
+        $('reviewAnswered').textContent=all.answered;
+        $('reviewUnanswered').textContent=all.unanswered+all.notVisited;
+        $('reviewMarked').textContent=all.marked;
+        $('reviewSubjects').innerHTML='';
+        sectionOrder.forEach(section=>{
+          const ids=sectionIndexes(section);
+          if(!ids.length) return;
+          const data=countsFor(ids);
+          const row=document.createElement('div');
+          row.className='exam-review-subject';
+          const name=document.createElement('strong');
+          name.textContent=sectionNames[section];
+          const detail=document.createElement('span');
+          detail.textContent=data.answered+'/'+ids.length+' answered · '+(data.unanswered+data.notVisited)+' pending · '+data.marked+' review';
+          row.appendChild(name); row.appendChild(detail);
+          $('reviewSubjects').appendChild(row);
+        });
+        $('submitModal').classList.add('open');
+        $('submitModal').setAttribute('aria-hidden','false');
+        $('cancelSubmit').focus();
+      }
+      function closeSubmitReview() {
+        $('submitModal').classList.remove('open');
+        $('submitModal').setAttribute('aria-hidden','true');
+        $('submitBtn').focus();
+      }
+
+      async function submitExam(automatic=false) {
+        if(submitting) return;
         if(busy) {
-          if(automatic) setTimeout(()=>submit(true),750);
+          if(automatic) setTimeout(()=>submitExam(true),500);
           return;
         }
-        const missing=questions.filter(q=>!answered(q)).length;
-        if(!automatic&&!confirm('Submit this test now? '+missing+' question(s) are unanswered.'))return;
-        submitting=true; $('submitBtn').disabled=true;
-        if(automatic) $('saveState').textContent='Time expired — submitting examination…';
+        submitting=true;
+        $('submitBtn').disabled=true;
+        $('confirmSubmit').disabled=true;
+        closeSubmitReview();
+        setSaveState(automatic?'Time ended — submitting examination…':'Submitting examination…');
         try {
           await post('submit');
           location.href=<?= json_encode(url('portal/cbt.php?attempt='.(int)$attemptId)) ?>;
-        } catch(e) {
-          submitting=false; $('submitBtn').disabled=false;
-          $('saveState').textContent=automatic?'Auto-submit could not connect. Retrying…':'Submission failed — please retry';
-          if(automatic) setTimeout(()=>submit(true),2000);
-          else alert('Submission failed. Your saved answers remain on the server. Please retry.');
+        } catch(error) {
+          submitting=false;
+          $('submitBtn').disabled=false;
+          $('confirmSubmit').disabled=false;
+          setSaveState(automatic?'Auto-submit retrying…':'Submission failed — please retry',false);
+          if(automatic) setTimeout(()=>submitExam(true),1500);
+          else {
+            alert('Submission failed. Your saved answers remain on the server. Please retry.');
+            openSubmitReview();
+          }
         }
       }
+
       $('clearBtn').addEventListener('click',clearResponse);
       $('markBtn').addEventListener('click',markAndNext);
-      $('prevBtn').addEventListener('click',()=>openQuestion(current-1));
-      $('nextBtn').addEventListener('click',()=>openQuestion(Math.min(questions.length-1,current+1)));
-      $('submitBtn').addEventListener('click',()=>submit(false));
-      document.querySelectorAll('.cbt-section').forEach(b=>b.addEventListener('click',()=>{
-        const ids=sectionIndexes(b.dataset.section);
-        if(ids.length)openQuestion(ids[0]);
-      }));
-      $('fontDown').addEventListener('click',()=>{fontSize=Math.max(18,fontSize-2);draw()});
-      $('fontUp').addEventListener('click',()=>{fontSize=Math.min(34,fontSize+2);draw()});
+      $('prevBtn').addEventListener('click',()=>{const index=nextInFlow(-1);if(index>=0)openQuestion(index);});
+      $('nextBtn').addEventListener('click',saveAndNext);
+      $('submitBtn').addEventListener('click',openSubmitReview);
+      $('confirmSubmit').addEventListener('click',()=>submitExam(false));
+      $('cancelSubmit').addEventListener('click',closeSubmitReview);
+      $('closeSubmitModal').addEventListener('click',closeSubmitReview);
+      $('paletteToggle').addEventListener('click',()=>{
+        const stage=$('examStage'),collapsed=stage.classList.toggle('palette-collapsed');
+        $('paletteToggle').setAttribute('aria-expanded',collapsed?'false':'true');
+        $('paletteToggle').textContent=collapsed?'Expand ›':'Collapse ‹';
+      });
+      document.querySelectorAll('.exam-section-tab').forEach(button=>{
+        button.addEventListener('click',()=>{
+          const ids=sectionIndexes(button.dataset.section);
+          if(ids.length) openQuestion(ids[0]);
+        });
+      });
+      $('fontDown').addEventListener('click',()=>{fontSize=Math.max(17,fontSize-2);draw();});
+      $('fontUp').addEventListener('click',()=>{fontSize=Math.min(34,fontSize+2);draw();});
       $('contrastBtn').addEventListener('click',()=>{
-        const on=document.querySelector('.cbt-page').classList.toggle('cbt-high-contrast');
+        const on=document.querySelector('.cbt-exam-screen').classList.toggle('cbt-high-contrast');
         $('contrastBtn').setAttribute('aria-pressed',on?'true':'false');
       });
-      document.addEventListener('visibilitychange',()=>{if(document.hidden)post('event',{event:'tab_hidden'}).catch(()=>{})});
+      document.addEventListener('keydown',event=>{
+        if(event.key==='Escape'&&$('submitModal').classList.contains('open')) closeSubmitReview();
+      });
+      document.addEventListener('visibilitychange',()=>{
+        if(document.hidden) post('event',{event:'tab_hidden'}).catch(()=>{});
+      });
       window.addEventListener('blur',()=>post('event',{event:'window_blur'}).catch(()=>{}));
+
       if(deadline) {
         const tick=()=>{
-          const left=Math.max(0,Math.floor((deadline-Date.now())/1000));
+          const serverTime=Date.now()+serverOffset;
+          const left=Math.max(0,Math.floor((deadline-serverTime)/1000));
           $('cbtClock').textContent=String(Math.floor(left/3600)).padStart(2,'0')+' hr '+String(Math.floor((left%3600)/60)).padStart(2,'0')+' min '+String(left%60).padStart(2,'0')+' sec';
           if(left<=0&&!autoSubmitStarted) {
             autoSubmitStarted=true;
-            submit(true);
+            submitExam(true);
           }
         };
         tick(); setInterval(tick,1000);
       }
+
       draw();
       openQuestion(0);
     })();
@@ -505,4 +796,10 @@ document.querySelectorAll('#practiceStart,.start-exam').forEach(form=>form.addEv
  catch(e){alert(e.message);btn.disabled=false;btn.textContent='Try again'}
 }));
 </script>
-<?php require __DIR__ . '/../partials/footer.php'; ?>
+<?php if (!$isExamRunning): ?>
+  <?php require __DIR__ . '/../partials/footer.php'; ?>
+<?php else: ?>
+  <script src="<?= e(url('assets/js/app.js')) ?>?v=4" defer></script>
+  </body>
+  </html>
+<?php endif; ?>
