@@ -13,8 +13,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $count = max(1, min(200, (int) ($_POST['question_count'] ?? 45)));
         $minutes = max(1, min(240, (int) ($_POST['duration_minutes'] ?? 60)));
         $attempts = max(1, min(5, (int) ($_POST['max_attempts'] ?? 1)));
-        $subject = q_one('SELECT id FROM subjects WHERE id = ?', [$subjectId]);
-        $available = (int) q_val('SELECT COUNT(*) FROM questions WHERE subject_id = ? AND is_active = 1', [$subjectId], 0);
+        $subject = $subjectId === 0 ? ['id' => 0] : q_one('SELECT id FROM subjects WHERE id = ?', [$subjectId]);
+        $available = $subjectId === 0 ? (int) q_val('SELECT COUNT(*) FROM questions WHERE is_active = 1', [], 0) : (int) q_val('SELECT COUNT(*) FROM questions WHERE subject_id = ? AND is_active = 1', [$subjectId], 0);
         if (mb_strlen($title) < 4) $error = 'Enter an examination title with at least 4 characters.';
         elseif (!$subject) $error = 'Choose a valid subject.';
         elseif ($available < $count) $error = 'This subject currently has only ' . $available . ' active questions; add more before publishing a ' . $count . '-question examination.';
@@ -37,7 +37,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 $subjects = get_subjects();
-$exams = q_all('SELECT e.*, s.name AS subject_name FROM cbt_exams e JOIN subjects s ON s.id = e.subject_id ORDER BY e.id DESC');
+$exams = q_all("SELECT e.*, COALESCE(s.name, 'Full NEET · Mixed') AS subject_name FROM cbt_exams e LEFT JOIN subjects s ON s.id = e.subject_id ORDER BY e.id DESC");
 $ADMIN = ['type' => 'cbt'];
 require __DIR__ . '/_top.php';
 ?>
@@ -55,10 +55,10 @@ require __DIR__ . '/_top.php';
     <form method="post" class="form">
       <?= csrf_field() ?><input type="hidden" name="action" value="create">
       <label>Examination title<input class="field" name="title" required minlength="4" maxlength="180" placeholder="e.g. NEET Biology Unit Test 01"></label>
-      <label>Subject<select class="field" name="subject_id" required><option value="">Choose subject</option><?php foreach ($subjects as $s): ?><option value="<?= (int) $s['id'] ?>"><?= e($s['name']) ?> · <?= (int) q_val('SELECT COUNT(*) FROM questions WHERE subject_id = ? AND is_active = 1', [(int) $s['id']], 0) ?> active questions</option><?php endforeach; ?></select></label>
+      <label>Subject<select class="field" name="subject_id" required><option value="">Choose subject</option><option value="0">Full NEET · All subjects</option><?php foreach ($subjects as $s): ?><option value="<?= (int) $s['id'] ?>"><?= e($s['name']) ?> · <?= (int) q_val('SELECT COUNT(*) FROM questions WHERE subject_id = ? AND is_active = 1', [(int) $s['id']], 0) ?> active questions</option><?php endforeach; ?></select></label>
       <div class="form-2">
-        <label>Questions<input class="field" type="number" name="question_count" value="45" min="1" max="200" required></label>
-        <label>Duration (minutes)<input class="field" type="number" name="duration_minutes" value="60" min="1" max="240" required></label>
+        <label>Questions<input class="field" type="number" name="question_count" value="180" min="1" max="200" required></label>
+        <label>Duration (minutes)<input class="field" type="number" name="duration_minutes" value="200" min="1" max="240" required></label>
       </div>
       <label>Allowed attempts<select class="field" name="max_attempts"><option value="1">1 attempt</option><option value="2">2 attempts</option><option value="3">3 attempts</option><option value="5">5 attempts</option></select></label>
       <div class="tiny muted">Marking is fixed at +4 / −1 / 0. The timer and grading are enforced by the server.</div>
