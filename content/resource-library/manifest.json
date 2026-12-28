@@ -281,6 +281,106 @@
       "description": "NEET Society short notes for NCERT Class XI Chemistry Chapter 2: Structure of Atom.",
       "file": "chemistry/che-u01-matter-atomic-theory/NEET_Society_Chemistry_Chapter2_Short_Notes.pdf",
       "sort_order": 20
+    },
+    {
+      "subject_slug": "chemistry",
+      "chapter_key": "che-u02-radiation-bohr",
+      "category": "study_material",
+      "resource_type": "complete_notes",
+      "title": "Structure of Atom — Complete Study Pack",
+      "description": "NEET Society complete study pack for Class XI Chemistry Chapter 2: Structure of Atom.",
+      "file": "NEET_Society_Chemistry_Chapter2_Complete_Study_Pack.pdf",
+      "sort_order": 10
+    },
+    {
+      "subject_slug": "chemistry",
+      "chapter_key": "che-u02-quantum-model",
+      "category": "study_material",
+      "resource_type": "complete_notes",
+      "title": "Structure of Atom — Complete Study Pack",
+      "description": "NEET Society complete study pack for Class XI Chemistry Chapter 2: Structure of Atom.",
+      "file": "NEET_Society_Chemistry_Chapter2_Complete_Study_Pack.pdf",
+      "sort_order": 10
+    },
+    {
+      "subject_slug": "chemistry",
+      "chapter_key": "che-u09-periodic-table",
+      "category": "study_material",
+      "resource_type": "complete_notes",
+      "title": "Periodicity — Complete Study Pack",
+      "description": "NEET Society complete study pack for Class XI Chemistry Chapter 3: Classification of Elements and Periodicity in Properties.",
+      "file": "NEET_Society_Chemistry_Chapter3_Complete_Study_Pack.pdf",
+      "sort_order": 10
+    },
+    {
+      "subject_slug": "chemistry",
+      "chapter_key": "che-u09-periodic-table",
+      "category": "study_material",
+      "resource_type": "short_notes",
+      "title": "Periodicity — Short Notes",
+      "description": "NEET Society short notes for Class XI Chemistry Chapter 3: Classification of Elements and Periodicity in Properties.",
+      "file": "NEET_Society_Chemistry_Chapter3_Short_Notes.pdf",
+      "sort_order": 20
+    },
+    {
+      "subject_slug": "chemistry",
+      "chapter_key": "che-u03-ionic-bonding",
+      "category": "study_material",
+      "resource_type": "complete_notes",
+      "title": "Chemical Bonding — Complete Study Pack",
+      "description": "NEET Society complete study pack for Class XI Chemistry Chapter 4: Chemical Bonding and Molecular Structure.",
+      "file": "NEET_Society_Chemistry_Chapter4_Complete_Study_Pack.pdf",
+      "sort_order": 10
+    },
+    {
+      "subject_slug": "chemistry",
+      "chapter_key": "che-u03-covalent-vbt",
+      "category": "study_material",
+      "resource_type": "complete_notes",
+      "title": "Chemical Bonding — Complete Study Pack",
+      "description": "NEET Society complete study pack for Class XI Chemistry Chapter 4: Chemical Bonding and Molecular Structure.",
+      "file": "NEET_Society_Chemistry_Chapter4_Complete_Study_Pack.pdf",
+      "sort_order": 10
+    },
+    {
+      "subject_slug": "chemistry",
+      "chapter_key": "che-u03-molecular-orbital",
+      "category": "study_material",
+      "resource_type": "complete_notes",
+      "title": "Chemical Bonding — Complete Study Pack",
+      "description": "NEET Society complete study pack for Class XI Chemistry Chapter 4: Chemical Bonding and Molecular Structure.",
+      "file": "NEET_Society_Chemistry_Chapter4_Complete_Study_Pack.pdf",
+      "sort_order": 10
+    },
+    {
+      "subject_slug": "chemistry",
+      "chapter_key": "che-u03-ionic-bonding",
+      "category": "study_material",
+      "resource_type": "short_notes",
+      "title": "Chemical Bonding — Short Notes",
+      "description": "NEET Society short notes for Class XI Chemistry Chapter 4: Chemical Bonding and Molecular Structure.",
+      "file": "NEET_Society_Chemistry_Chapter4_Short_Notes.pdf",
+      "sort_order": 20
+    },
+    {
+      "subject_slug": "chemistry",
+      "chapter_key": "che-u03-covalent-vbt",
+      "category": "study_material",
+      "resource_type": "short_notes",
+      "title": "Chemical Bonding — Short Notes",
+      "description": "NEET Society short notes for Class XI Chemistry Chapter 4: Chemical Bonding and Molecular Structure.",
+      "file": "NEET_Society_Chemistry_Chapter4_Short_Notes.pdf",
+      "sort_order": 20
+    },
+    {
+      "subject_slug": "chemistry",
+      "chapter_key": "che-u03-molecular-orbital",
+      "category": "study_material",
+      "resource_type": "short_notes",
+      "title": "Chemical Bonding — Short Notes",
+      "description": "NEET Society short notes for Class XI Chemistry Chapter 4: Chemical Bonding and Molecular Structure.",
+      "file": "NEET_Society_Chemistry_Chapter4_Short_Notes.pdf",
+      "sort_order": 20
     }
   ]
 }
