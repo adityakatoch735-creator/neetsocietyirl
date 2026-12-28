@@ -241,6 +241,46 @@
       "description": "Official NCERT Class XI Chemistry textbook chapter 9, hosted directly by NCERT.",
       "url": "https://ncert.nic.in/textbook/pdf/kech203.pdf",
       "sort_order": 30
+    },
+    {
+      "subject_slug": "chemistry",
+      "chapter_key": "che-u01-matter-atomic-theory",
+      "category": "study_material",
+      "resource_type": "complete_notes",
+      "title": "Chapter 1 — Complete Notes",
+      "description": "NEET Society complete notes for NCERT Class XI Chemistry Chapter 1: Some Basic Concepts of Chemistry.",
+      "file": "chemistry/che-u01-matter-atomic-theory/NEET_Society_Chemistry_Chapter1_Complete_Notes.pdf",
+      "sort_order": 10
+    },
+    {
+      "subject_slug": "chemistry",
+      "chapter_key": "che-u01-mole-stoichiometry",
+      "category": "study_material",
+      "resource_type": "complete_notes",
+      "title": "Chapter 1 — Complete Notes",
+      "description": "NEET Society complete notes for NCERT Class XI Chemistry Chapter 1: Some Basic Concepts of Chemistry.",
+      "file": "chemistry/che-u01-matter-atomic-theory/NEET_Society_Chemistry_Chapter1_Complete_Notes.pdf",
+      "sort_order": 10
+    },
+    {
+      "subject_slug": "chemistry",
+      "chapter_key": "che-u02-radiation-bohr",
+      "category": "study_material",
+      "resource_type": "short_notes",
+      "title": "Chapter 2 — Short Notes",
+      "description": "NEET Society short notes for NCERT Class XI Chemistry Chapter 2: Structure of Atom.",
+      "file": "chemistry/che-u01-matter-atomic-theory/NEET_Society_Chemistry_Chapter2_Short_Notes.pdf",
+      "sort_order": 20
+    },
+    {
+      "subject_slug": "chemistry",
+      "chapter_key": "che-u02-quantum-model",
+      "category": "study_material",
+      "resource_type": "short_notes",
+      "title": "Chapter 2 — Short Notes",
+      "description": "NEET Society short notes for NCERT Class XI Chemistry Chapter 2: Structure of Atom.",
+      "file": "chemistry/che-u01-matter-atomic-theory/NEET_Society_Chemistry_Chapter2_Short_Notes.pdf",
+      "sort_order": 20
     }
   ]
 }
