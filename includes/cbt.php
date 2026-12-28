@@ -108,7 +108,7 @@ function cbt_expired(array $attempt): bool
 
 function cbt_public_question(int $attemptId, array $row, bool $review = false): array
 {
-    $q = q_one('SELECT id, question, option_a, option_b, option_c, option_d, explanation, correct_option, difficulty, pyq_year FROM questions WHERE id = ?', [(int) $row['question_id']]);
+    $q = q_one('SELECT q.id, q.subject_id, s.name AS subject_name, q.question, q.option_a, q.option_b, q.option_c, q.option_d, q.explanation, q.correct_option, q.difficulty, q.pyq_year FROM questions q LEFT JOIN subjects s ON s.id = q.subject_id WHERE q.id = ?', [(int) $row['question_id']]);
     if (!$q) return [];
     $order = json_decode((string) $row['option_order'], true);
     if (!is_array($order) || count($order) !== 4) $order = [0,1,2,3];
@@ -116,7 +116,7 @@ function cbt_public_question(int $attemptId, array $row, bool $review = false): 
     $display = [];
     foreach ($order as $original) $display[] = $opts[(int) $original] ?? '';
     $out = [
-        'id' => (int) $q['id'], 'position' => (int) $row['position'],
+        'id' => (int) $q['id'], 'subject_id' => (int) $q['subject_id'], 'subject_name' => (string) ($q['subject_name'] ?? ''), 'position' => (int) $row['position'],
         'question' => $q['question'], 'options' => $display,
         'chosen' => (int) $row['chosen'], 'marked' => (int) $row['marked'],
         'difficulty' => $q['difficulty'], 'pyq_year' => $q['pyq_year'],
