@@ -45,7 +45,12 @@ function cbt_ensure_schema(): void
 
     // Additive migration: preserve existing attempts while persisting question visits.
     if (!cbt_column_exists('cbt_attempt_questions', 'visited')) {
-        db()->exec('ALTER TABLE ' . quote_ident('cbt_attempt_questions') . ' ADD COLUMN ' . quote_ident('visited') . ' ' . ($mysql ? 'INT' : 'INTEGER') . ' NOT NULL DEFAULT 0');
+        try {
+            db()->exec('ALTER TABLE ' . quote_ident('cbt_attempt_questions') . ' ADD COLUMN ' . quote_ident('visited') . ' ' . ($mysql ? 'INT' : 'INTEGER') . ' NOT NULL DEFAULT 0');
+        } catch (Throwable $e) {
+            // Another request may have completed this same first-run migration.
+            if (!cbt_column_exists('cbt_attempt_questions', 'visited')) throw $e;
+        }
     }
 }
 
