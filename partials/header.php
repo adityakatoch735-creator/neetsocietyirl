@@ -7,6 +7,7 @@ $NAV = [
     'curriculum' => ['portal/curriculum.php', '2027 Curriculum', 'book-open'],
     'dashboard' => ['portal/dashboard.php','My Progress','chart'],
     'practice'  => ['portal/practice.php', 'Practice',   'target'],
+    'flashcards' => ['portal/flashcards.php', 'Visual Flashcards', 'sparkles'],
     'notes'     => ['portal/notes.php',    'Notes',      'book'],
     'profile'   => ['portal/profile.php',  'Profile',    'user'],
 ];
