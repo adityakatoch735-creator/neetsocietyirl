@@ -33,7 +33,7 @@ require __DIR__ . '/../partials/head.php';
     <?= flash_out('ok') ?>
     <?= flash_out('info', 'tip') ?>
 
-    <form method="post" class="form">
+    <form method="post" class="form" id="authForm" data-auth-mode="signin">
       <?= csrf_field() ?>
       <label>Email<input class="field" type="email" name="email" required value="<?= e($email) ?>" autofocus></label>
       <label>Password<input class="field" type="password" name="password" required></label>
@@ -42,6 +42,7 @@ require __DIR__ . '/../partials/head.php';
         Forgot your password? <a href="<?= e(url('portal/forgot.php')) ?>"><b>Reset it</b></a>
       </p>
     </form>
+    <div id="firebaseStatus" class="alert tip" role="status" aria-live="polite" hidden></div>
 
     <?php if (cfg('google.client_id')): ?>
       <div class="divider">or</div>
@@ -55,4 +56,12 @@ require __DIR__ . '/../partials/head.php';
     <?php endif; ?>
   </div>
 </div>
-<?php require __DIR__ . '/../partials/footer.php'; ?>
+<?php
+require __DIR__ . '/../partials/footer.php';
+require_once __DIR__ . '/../includes/firebase.php';
+if (firebase_enabled()):
+  $firebaseClientConfig = firebase_client_config();
+?>
+<script>window.NEET_FIREBASE_CONFIG = <?= json_encode($firebaseClientConfig, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT) ?>;</script>
+<script type="module" src="<?= e(url('assets/js/firebase-auth.js')) ?>?v=1"></script>
+<?php endif; ?>
