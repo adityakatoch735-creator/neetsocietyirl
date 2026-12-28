@@ -23,6 +23,34 @@ $mins = total_minutes((int) $U['id']);
 $att = q_one('SELECT COUNT(*) n, AVG(score_pct) avg, SUM(correct) c, SUM(total) t FROM practice_attempts WHERE user_id = ?', [$U['id']]);
 $overallAcc = ($att && (int) $att['t']) ? (int) round($att['c'] / $att['t'] * 100) : 0;
 
+/* Flashcard mastery: use the newest saved status for each card for this student. */
+$flashcardRows = q_all("SELECT day, action, meta FROM study_log WHERE user_id = ? AND action LIKE 'flashcard:%' ORDER BY day DESC, id DESC", [(int) $U['id']]);
+$flashcardStatus = [];
+$flashcardToday = [];
+foreach ($flashcardRows as $flashRow) {
+    $flashMeta = json_decode((string) ($flashRow['meta'] ?? ''), true);
+    $flashId = (string) ($flashMeta['card_id'] ?? substr((string) $flashRow['action'], 10));
+    if ($flashId === '') continue;
+    $flashStatus = (string) ($flashMeta['status'] ?? 'seen');
+    if (!isset($flashcardStatus[$flashId])) $flashcardStatus[$flashId] = $flashStatus;
+    if (($flashRow['day'] ?? '') === today() && $flashStatus === 'known') $flashcardToday[$flashId] = true;
+}
+$flashMastered = count(array_filter($flashcardStatus, static fn($v) => $v === 'known'));
+$flashReview = count(array_filter($flashcardStatus, static fn($v) => $v === 'review'));
+$flashSeen = count($flashcardStatus);
+$flashTotal = 12; // Current published starter deck; this will follow the expanded bank when it is published.
+$flashPct = $flashTotal ? (int) round($flashMastered / $flashTotal * 100) : 0;
+$flashSubjectTotals = ['physics'=>0,'chemistry'=>0,'botany'=>0,'zoology'=>0];
+$flashSubjectMastered = $flashSubjectTotals;
+foreach ($flashcardStatus as $cardId => $status) {
+    $parts = explode('-', $cardId, 2); $subjectKey = $parts[0] ?? '';
+    if (isset($flashSubjectTotals[$subjectKey])) {
+        $flashSubjectTotals[$subjectKey]++;
+        if ($status === 'known') $flashSubjectMastered[$subjectKey]++;
+    }
+}
+
+
 /* last 14 days activity strip */
 $days = [];
 for ($i = 13; $i >= 0; $i--) { $days[] = date('Y-m-d', strtotime("-$i day")); }
@@ -65,6 +93,29 @@ require __DIR__ . '/../partials/header.php';
     </div>
 
     <div class="panel dashboard-glass lx-glass mt-m"><div class="eyebrow">Curriculum update</div><p class="muted">The 2027 syllabus map is available separately. This progress report still reflects chapter records currently stored in the legacy progress database; no student history has been remapped or reset.</p><a class="mini-link" href="<?= e(url('portal/curriculum.php')) ?>">Open updated curriculum <?= icon('arrow', 15) ?></a></div>
+
+    <section class="panel flash-progress-dashboard mt-m">
+      <div class="flash-progress-top">
+        <div><div class="eyebrow">VISUAL FLASHCARDS</div><h2>Your recall progress</h2><p>Based on cards you have marked as mastered or needing revision.</p></div>
+        <div class="flash-progress-score"><b><?= $flashPct ?>%</b><span>mastered</span></div>
+      </div>
+      <div class="flash-progress-track"><i style="width:<?= $flashPct ?>%"></i></div>
+      <div class="flash-progress-kpis">
+        <div><b><?= $flashMastered ?></b><span>Mastered</span></div>
+        <div><b><?= $flashReview ?></b><span>Revise again</span></div>
+        <div><b><?= max(0,$flashTotal-$flashMastered) ?></b><span>Still to master</span></div>
+        <div><b><?= min(10,count($flashcardToday)) ?>/10</b><span>Today's target</span></div>
+      </div>
+      <div class="flash-progress-subjects">
+        <?php foreach (['physics'=>'Physics','chemistry'=>'Chemistry','botany'=>'Botany','zoology'=>'Zoology'] as $fs=>$fn): $fden=max(1,$flashSubjectTotals[$fs]); $fpct=(int)round($flashSubjectMastered[$fs]/$fden*100); ?>
+          <div><div><span><?= e($fn) ?></span><b><?= $flashSubjectMastered[$fs] ?>/<?= $flashSubjectTotals[$fs] ?></b></div><i><b style="width:<?= $fpct ?>%"></b></i></div>
+        <?php endforeach; ?>
+      </div>
+      <div class="flash-progress-foot"><span><?= $flashSeen ?> cards have saved activity</span><a href="<?= e(url('portal/flashcards.php')) ?>">Continue flashcards <?= icon('arrow',15) ?></a></div>
+    </section>
+    <style>
+    .flash-progress-dashboard{padding:clamp(18px,3vw,28px);border-radius:24px;background:linear-gradient(135deg,#111b30,#202d49 70%,#342c4d);color:#f5f7ff;border:1px solid #ffffff12;box-shadow:0 22px 55px #11182720}.flash-progress-top{display:flex;justify-content:space-between;align-items:center;gap:18px}.flash-progress-top .eyebrow{color:#a99bf5;letter-spacing:.16em}.flash-progress-top h2{font-size:23px;margin:7px 0}.flash-progress-top p{color:#b7c2d8;font-size:12px;margin:0}.flash-progress-score{width:78px;height:78px;flex:0 0 78px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;border:4px solid #8b78ed;background:#19233a}.flash-progress-score b{font-size:21px}.flash-progress-score span{font-size:9px;color:#b9c4dc;text-transform:uppercase}.flash-progress-track{height:8px;background:#ffffff18;border-radius:99px;overflow:hidden;margin:20px 0 14px}.flash-progress-track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#8c7bff,#55d5c2)}.flash-progress-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.flash-progress-kpis>div{background:#ffffff0c;border:1px solid #ffffff0d;border-radius:13px;padding:12px;display:flex;flex-direction:column;gap:4px}.flash-progress-kpis b{font-size:22px}.flash-progress-kpis span,.flash-progress-subjects span{font-size:10px;color:#b7c2d8}.flash-progress-subjects{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}.flash-progress-subjects>div>div{display:flex;justify-content:space-between;gap:6px;margin-bottom:7px}.flash-progress-subjects>div>div b{font-size:10px;color:#dfe5f5}.flash-progress-subjects i{display:block;height:6px;background:#ffffff18;border-radius:99px;overflow:hidden}.flash-progress-subjects i b{display:block;height:100%;background:#9b8bff;border-radius:99px}.flash-progress-foot{display:flex;justify-content:space-between;gap:10px;align-items:center;border-top:1px solid #ffffff19;margin-top:18px;padding-top:14px;font-size:11px;color:#b7c2d8}.flash-progress-foot a{color:#d9d2ff;font-weight:800;text-decoration:none}@media(max-width:650px){.flash-progress-kpis{grid-template-columns:repeat(2,1fr)}.flash-progress-subjects{grid-template-columns:repeat(2,1fr)}.flash-progress-top h2{font-size:20px}}
+    </style>
 
     <div class="dash-grid">
       <div class="kpi lx-glass lx-raise">
