@@ -46,6 +46,17 @@ return [
         'redirect_uri'  => '',          // e.g. https://yourdomain.in/portal/auth/google-callback.php
     ],
 
+    // Firebase Authentication (email/password). All values are from Firebase Console
+    // -> Project settings -> General -> Your apps -> Web app. The API key is public.
+    // On Render set the equivalent NEET_FIREBASE_* environment variables.
+    'firebase' => [
+        'api_key' => '',
+        'auth_domain' => '',
+        'project_id' => '',
+        'app_id' => '',
+        'messaging_sender_id' => '',
+    ],
+
     // Free-for-everyone switch. Set false later if you ever want to gate content.
     'free_access'    => true,
 
