@@ -125,5 +125,6 @@ function admin_types(): array
                 'body' => ['label' => 'Message', 'type' => 'textarea', 'required' => 1],
             ],
         ],
+        'guardian' => ['title' => 'AI Website Guardian', 'desc' => 'Read-only checks for chapter coverage and resource-link quality.'],
     ];
 }
