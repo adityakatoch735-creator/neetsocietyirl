@@ -215,7 +215,7 @@ require __DIR__ . '/../partials/header.php';
       const attemptId = <?= (int) $attemptId ?>, csrf = <?= json_encode(csrf_token()) ?>;
       const questions = <?= json_encode($questions, JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT) ?>;
       const deadline = <?= $attempt['deadline_at'] ? json_encode(strtotime($attempt['deadline_at'])*1000) : 'null' ?>;
-      let current = 0, busy = false, activeSection = 'A'; const visited = new Set([0]);
+      let current = 0, busy = false, activeSection = 'A'; const visited = new Set();
       const $ = id => document.getElementById(id);
       const post = async (action, data={}) => {
         const body = new URLSearchParams({csrf, action, attempt_id:String(attemptId), ...data});
@@ -236,7 +236,7 @@ require __DIR__ . '/../partials/header.php';
       const answered = q => q.chosen >= 0;
       const sectionOf = q => { const n=(q.subject_name||'').toLowerCase(); return n.includes('phys')?'A':(n.includes('chem')?'B':(n.includes('bio')?'C':'A')); };
       const sectionIndexes = key => questions.map((q,i)=>sectionOf(q)===key?i:-1).filter(i=>i>=0);
-      function counts(){const attempted=questions.filter(answered).length, skipped=questions.filter((q,i)=>!answered(q)&&visited.has(i)).length;return {attempted,skipped,remaining:questions.length-attempted-skipped};}
+      function counts(){const attempted=questions.filter(answered).length, skipped=questions.filter((q,i)=>!answered(q)&&visited.has(i)&&i!==current).length;return {attempted,skipped,remaining:questions.length-attempted-skipped};}
       function draw(){
         const q=questions[current]; $('qLabel').textContent='Question '+(current+1)+' / '+questions.length;
         $('questionText').textContent=q.question;
@@ -254,7 +254,7 @@ require __DIR__ . '/../partials/header.php';
         $('attemptedCount').textContent=c.attempted;$('skippedCount').textContent=c.skipped;$('remainingCount').textContent=c.remaining;
         $('palette').innerHTML='';
         const ids=sectionIndexes(activeSection);
-        ids.forEach(i=>{const item=questions[i],b=document.createElement('button');b.textContent=i+1;b.className=(answered(item)?'answered ':(visited.has(i)?'skipped ':''))+(item.marked?'marked ':'')+(i===current?'current':'');b.addEventListener('click',()=>{if(current!==i&&!answered(questions[current]))visited.add(current);current=i;visited.add(i);draw()});$('palette').appendChild(b)});
+        ids.forEach(i=>{const item=questions[i],b=document.createElement('button');b.textContent=i+1;b.className=(answered(item)?'answered ':(visited.has(i)&&i!==current?'skipped ':''))+(item.marked?'marked ':'')+(i===current?'current':'');b.addEventListener('click',()=>{if(current!==i&&!answered(questions[current]))visited.add(current);current=i;visited.add(i);draw()});$('palette').appendChild(b)});
       }
       async function choose(i){
         if(busy)return; const q=questions[current],old=q.chosen; q.chosen=i; busy=true; $('saveState').textContent='Saving…'; draw();
@@ -264,7 +264,7 @@ require __DIR__ . '/../partials/header.php';
       }
       $('markBtn').addEventListener('click',async()=>{const q=questions[current];try{const j=await post('mark_review',{question_id:String(q.id)});q.marked=j.marked;draw()}catch(e){alert('Could not update review marker.')}});
       document.querySelectorAll('.cbt-section').forEach(b=>b.addEventListener('click',()=>{if(current>=0&&!answered(questions[current]))visited.add(current);activeSection=b.dataset.section;const ids=sectionIndexes(activeSection);if(ids.length){current=ids[0];visited.add(current)}draw()}));
-      $('prevBtn').addEventListener('click',()=>{if(!answered(questions[current]))visited.add(current);current=Math.max(0,current-1);visited.add(current);draw()});
+      $('prevBtn').addEventListener('click',()=>{if(!answered(questions[current]))visited.add(current);current=Math.max(0,current-1);activeSection=sectionOf(questions[current]);draw()});
       $('nextBtn').addEventListener('click',()=>{if(!answered(questions[current]))visited.add(current);current=Math.min(questions.length-1,current+1);visited.add(current);activeSection=sectionOf(questions[current]);draw()});
       async function submit(){if(busy)return;const missing=questions.filter(q=>!answered(q)).length;if(!confirm('Submit this test now? '+missing+' question(s) are unanswered.'))return;busy=true;$('submitBtn').disabled=true;try{await post('submit');location.href=<?= json_encode(url('portal/cbt.php?attempt='.(int)$attemptId)) ?>}catch(e){alert('Submission failed. Please retry; your saved answers remain on the server.');$('submitBtn').disabled=false;busy=false}}
       $('submitBtn').addEventListener('click',submit);
