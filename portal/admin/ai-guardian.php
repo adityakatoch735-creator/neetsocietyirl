@@ -133,9 +133,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && (string) ($_POST['guardian_action']
             'model' => 'openrouter/free',
             'messages' => [[
                 'role' => 'user',
-                'content' => 'Reply with exactly: OPENROUTER CONNECTION OK',
+                'content' => 'Say OK.',
             ]],
-            'max_tokens' => 32,
+            'max_tokens' => 128,
             'temperature' => 0.2,
             'stream' => false,
         ];
