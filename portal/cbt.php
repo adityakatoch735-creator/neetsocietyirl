@@ -98,6 +98,26 @@ require __DIR__ . '/../partials/header.php';
 .cbt-page:has(#questionText) .cbt-summary span{font-size:10px;color:#765c51}
 .cbt-page:has(#questionText) .cbt-legend{color:#654c45}
 .cbt-page:has(#questionText) .cbt-dot{border-radius:50%}
+/* CBT readability and exam timer refinements */
+.cbt-page:has(#questionText) .cbt-question,
+.cbt-page:has(#questionText) .cbt-side{color:#291017}
+.cbt-page:has(#questionText) .cbt-question h2,
+.cbt-page:has(#questionText) .cbt-side h2,
+.cbt-page:has(#questionText) .cbt-side b,
+.cbt-page:has(#questionText) #questionText{color:#291017!important}
+.cbt-page:has(#questionText) .muted,
+.cbt-page:has(#questionText) .tiny,
+.cbt-page:has(#questionText) .cbt-status{color:#66515a!important;opacity:1}
+.cbt-page:has(#questionText) #saveState{font-weight:700;color:#5b2632!important}
+.cbt-page:has(#questionText) .cbt-option{color:#291017!important;background:#fff!important}
+.cbt-page:has(#questionText) .cbt-option .cbt-letter{color:#fff!important}
+.cbt-page:has(#questionText) .cbt-option.selected{background:#fff1f1!important;color:#291017!important}
+.cbt-page:has(#questionText) .cbt-section small{color:inherit!important}
+.cbt-page:has(#questionText) .cbt-summary span{color:#624c54!important}
+.cbt-page:has(#questionText) .cbt-legend{color:#59434b!important}
+.cbt-page:has(#questionText) .cbt-clock{color:#ffe7a3!important;text-shadow:0 0 14px #ffd45aaa}
+.cbt-page:has(#questionText) .cbt-side .btn{color:#fff!important}
+.cbt-page:has(#questionText) .cbt-side .btn-ghost{color:#651020!important}
 @media(max-width:760px){.cbt-page:has(#questionText) .cbt-layout{grid-template-columns:1fr}.cbt-page:has(#questionText) .cbt-side{order:0}.cbt-page:has(#questionText) .cbt-question{padding:17px;min-height:0}.cbt-page:has(#questionText) .cbt-palette{grid-template-columns:repeat(8,minmax(0,1fr))}.cbt-page:has(#questionText) .cbt-sections{gap:6px}.cbt-page:has(#questionText) .cbt-section{padding:11px 7px;display:block;text-align:center;font-size:12px}.cbt-page:has(#questionText) .cbt-section small{display:block}}
 </style>
 <main class="page cbt-page" style="padding-top:20px"><div class="wrap">
@@ -270,7 +290,7 @@ require __DIR__ . '/../partials/header.php';
       $('submitBtn').addEventListener('click',submit);
       document.addEventListener('visibilitychange',()=>{if(document.hidden)post('event',{event:'tab_hidden'}).catch(()=>{})});
       window.addEventListener('blur',()=>post('event',{event:'window_blur'}).catch(()=>{}));
-      if(deadline){const tick=()=>{const left=Math.max(0,Math.floor((deadline-Date.now())/1000));$('cbtClock').textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');if(left<=0){$('cbtClock').textContent='00:00';submit()} };tick();setInterval(tick,1000)}
+      if(deadline){const tick=()=>{const left=Math.max(0,Math.floor((deadline-Date.now())/1000));$('cbtClock').textContent=String(Math.floor(left/3600)).padStart(2,'0')+' hr '+String(Math.floor((left%3600)/60)).padStart(2,'0')+' min '+String(left%60).padStart(2,'0')+' sec';if(left<=0){$('cbtClock').textContent='00:00';submit()} };tick();setInterval(tick,1000)}
       draw();
     })();
     </script>
