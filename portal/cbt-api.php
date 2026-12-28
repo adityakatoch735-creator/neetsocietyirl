@@ -1,9 +1,20 @@
 <?php
 require_once __DIR__ . '/../includes/cbt.php';
-$U = require_login();
-cbt_ensure_schema();
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') json_out(['error' => 'method_not_allowed'], 405);
-csrf_check();
+// Every API exit must be JSON, including expired sessions and schema/CSRF failures.
+header('Content-Type: application/json; charset=utf-8');
+try {
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST') json_out(['error' => 'method_not_allowed'], 405);
+    $U = current_user();
+    if (!$U) json_out(['error' => 'session_expired', 'redirect' => url('portal/login.php')], 401);
+    $sent = $_POST['csrf'] ?? '';
+    if (!is_string($sent) || !hash_equals(csrf_token(), $sent)) {
+        json_out(['error' => 'csrf_expired', 'message' => 'Security token expired. Refresh the CBT page and try again.'], 419);
+    }
+    cbt_ensure_schema();
+} catch (Throwable $e) {
+    error_log('CBT API bootstrap error: ' . $e->getMessage());
+    json_out(['error' => 'server_error', 'message' => 'The CBT service could not initialize. Please retry shortly.'], 500);
+}
 $uid = (int) $U['id'];
 $action = (string) ($_POST['action'] ?? '');
 
