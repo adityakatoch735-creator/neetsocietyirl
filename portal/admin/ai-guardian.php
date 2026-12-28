@@ -164,8 +164,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && (string) ($_POST['guardian_action']
         curl_setopt_array($ch, [
             CURLOPT_POST => true,
             CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_CONNECTTIMEOUT => 8,
-            CURLOPT_TIMEOUT => 25,
+            CURLOPT_CONNECTTIMEOUT => 12,
+            CURLOPT_TIMEOUT => 60,
             CURLOPT_HTTPHEADER => [
                 'Content-Type: application/json',
                 'x-goog-api-key: ' . $apiKey,
@@ -185,8 +185,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && (string) ($_POST['guardian_action']
             $curlError = curl_error($ch);
             $curlErrno = curl_errno($ch);
             $transportFailed = !is_string($raw) || $raw === '';
+            // A full response timeout should not trigger another long duplicate generation.
+            // Retry only connection-establishment failures, plus transient HTTP 5xx responses.
+            $retryableCurlErrors = [6, 7, 35, 60];
+            $retryableTransportFailure = $transportFailed && in_array($curlErrno, $retryableCurlErrors, true);
             $serverFailed = in_array($httpCode, $retryableHttpCodes, true);
-            if ((!$transportFailed && !$serverFailed) || $attempt === 2) {
+            if ((!$retryableTransportFailure && !$serverFailed) || $attempt === 2) {
                 break;
             }
             sleep($attempt + 1); // 1s, then 2s
