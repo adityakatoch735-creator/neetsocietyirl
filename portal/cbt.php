@@ -119,6 +119,49 @@ require __DIR__ . '/../partials/header.php';
 .cbt-page:has(#questionText) .cbt-side .btn{color:#fff!important}
 .cbt-page:has(#questionText) .cbt-side .btn-ghost{color:#651020!important}
 @media(max-width:760px){.cbt-page:has(#questionText) .cbt-layout{grid-template-columns:1fr}.cbt-page:has(#questionText) .cbt-side{order:0}.cbt-page:has(#questionText) .cbt-question{padding:17px;min-height:0}.cbt-page:has(#questionText) .cbt-palette{grid-template-columns:repeat(8,minmax(0,1fr))}.cbt-page:has(#questionText) .cbt-sections{gap:6px}.cbt-page:has(#questionText) .cbt-section{padding:11px 7px;display:block;text-align:center;font-size:12px}.cbt-page:has(#questionText) .cbt-section small{display:block}}
+
+
+/* Cohesive NEET Society exam experience */
+.cbt-page{background:radial-gradient(ellipse at 50% 0%,#fff9ed 0%,#fff 56%,#fff7e8 100%);color:#321016;min-height:calc(100vh - 70px)}
+.cbt-page .cbt-hero{background:linear-gradient(118deg,#350610 0%,#741226 58%,#3e0711 100%);border:1px solid #d6b15d;border-radius:22px;padding:clamp(22px,4vw,34px);box-shadow:0 14px 34px #5b0c1b20}
+.cbt-page .cbt-card{background:#fff;border:1px solid #ead9b9;border-radius:17px;box-shadow:0 5px 18px #5d1a1510;color:#321016}
+.cbt-page .cbt-card h3,.cbt-page .cbt-card h2{color:#4b0712}
+.cbt-page .cbt-meta{color:#69545a}
+.cbt-page .cbt-exam{transition:transform .16s ease,box-shadow .16s ease}
+.cbt-page .cbt-exam:hover{transform:translateY(-2px);box-shadow:0 9px 24px #5d1a1518}
+.cbt-page .cbt-result{background:linear-gradient(125deg,#390710,#781327 62%,#430811);border:1px solid #d8b15c;box-shadow:0 12px 28px #5d10201c}
+.cbt-page .cbt-result .score{color:#ffe6a5}
+.cbt-page .cbt-review-row{border-color:#ead9b9;box-shadow:0 4px 14px #5d1a150a}
+.cbt-page .cbt-question{background:#fff;border-color:#ead9b9;box-shadow:0 8px 28px #5d1a1510}
+.cbt-page .cbt-side{position:sticky;top:14px}
+.cbt-page .cbt-tools{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin:0 0 12px;color:#59434b;font-size:13px}
+.cbt-page .cbt-tools button{min-width:42px;min-height:40px;border:1px solid #d6bd84;border-radius:10px;background:#fff;color:#57101c;font-weight:800;padding:7px 12px;cursor:pointer}
+.cbt-page .cbt-tools button[aria-pressed=true]{background:#4b0712;color:#fff4d8;border-color:#d6b15d}
+.cbt-page .cbt-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:24px}
+.cbt-page .cbt-palette button{min-width:38px;min-height:40px;cursor:pointer;transition:transform .12s ease,outline .12s ease}
+.cbt-page .cbt-palette button:hover{transform:translateY(-1px)}
+.cbt-page .cbt-palette button.not-visited{background:#f0eeea;border-color:#d5d0c8;color:#4a4240}
+.cbt-page .cbt-palette button.skipped{background:#c92835;border-color:#a91523;color:#fff}
+.cbt-page .cbt-palette button.marked{background:#f0d58a;border-color:#bf8b25;color:#4b0712;box-shadow:inset 0 -3px #b17c18}
+.cbt-page .cbt-palette button.answered-marked{background:#287b4c;border-color:#1d633a;color:#fff;box-shadow:inset 0 -4px #e8bd58}
+.cbt-page .cbt-palette button.answered{background:#287b4c;border-color:#1d633a;color:#fff}
+.cbt-page .cbt-palette button.current{outline:3px solid #d2a43e;outline-offset:2px;z-index:1}
+.cbt-page .cbt-legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 12px;font-size:12px;color:#4f3d42}
+.cbt-page .cbt-legend span{display:flex;align-items:center}
+.cbt-page .cbt-dot{width:11px;height:11px;flex:0 0 11px;border-radius:3px}
+.cbt-page .cbt-summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.cbt-page .cbt-summary div{background:#fff9ee;border:1px solid #ead9b9;border-radius:10px;padding:10px 6px}
+.cbt-page .cbt-summary strong{font-size:21px;color:#4b0712}
+.cbt-page .cbt-summary span{font-size:11px;color:#634d53}
+.cbt-page button:focus-visible,.cbt-page a:focus-visible,.cbt-page select:focus-visible{outline:3px solid #b78321!important;outline-offset:3px!important}
+.cbt-page .cbt-option{min-height:54px}
+.cbt-page .cbt-option.selected{border:2px solid #86152a;background:#fff2ef!important;box-shadow:inset 4px 0 #86152a}
+.cbt-page .cbt-clock{font-size:clamp(18px,2vw,23px);white-space:nowrap}
+.cbt-page.cbt-high-contrast{background:#fff;color:#1b0a0e}
+.cbt-page.cbt-high-contrast .cbt-question,.cbt-page.cbt-high-contrast .cbt-side,.cbt-page.cbt-high-contrast .cbt-card{border:2px solid #4b0712;box-shadow:none}
+.cbt-page.cbt-high-contrast #questionText,.cbt-page.cbt-high-contrast .cbt-question,.cbt-page.cbt-high-contrast .cbt-side{color:#16070a!important}
+@media(max-width:760px){.cbt-page .cbt-side{position:static}.cbt-page .cbt-layout{grid-template-columns:1fr}.cbt-page .cbt-palette{grid-template-columns:repeat(6,minmax(0,1fr))}.cbt-page .cbt-tools{justify-content:flex-start}.cbt-page .cbt-actions{align-items:stretch}.cbt-page .cbt-actions>button,.cbt-page .cbt-actions .row,.cbt-page .cbt-actions .row button{flex:1}.cbt-page .cbt-legend{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.cbt-page .cbt-palette{grid-template-columns:repeat(5,minmax(0,1fr))}.cbt-page .cbt-clock{font-size:17px}.cbt-page .cbt-summary strong{font-size:18px}}
 </style>
 <main class="page cbt-page" style="padding-top:20px"><div class="wrap">
 <?php if (!$attempt): ?>
@@ -207,6 +250,9 @@ require __DIR__ . '/../partials/header.php';
       <button type="button" class="cbt-section" data-section="B"><span>⚗ Chemistry <small>(B)</small></span><small id="sectionCountB"></small></button>
       <button type="button" class="cbt-section" data-section="C"><span>❧ Biology <small>(C)</small></span><small id="sectionCountC"></small></button>
     </nav>
+    <div class="cbt-tools" role="toolbar" aria-label="Question display controls">
+      <span>Display size</span><button type="button" id="fontDown" aria-label="Decrease question text size">A−</button><button type="button" id="fontUp" aria-label="Increase question text size">A+</button><button type="button" id="contrastBtn" aria-pressed="false">High contrast</button>
+    </div>
     <div class="cbt-layout mt-m">
       <section>
         <div class="cbt-question">
@@ -214,16 +260,29 @@ require __DIR__ . '/../partials/header.php';
           <h2 id="questionText" style="font-size:clamp(19px,3vw,25px);margin:22px 0"></h2>
           <div id="optionList"></div>
           <div class="between mt-l" style="flex-wrap:wrap;gap:10px">
-            <button class="btn btn-ghost" type="button" id="markBtn">☆ Mark for review</button>
-            <div class="row gap-s"><button class="btn btn-ghost" type="button" id="prevBtn">← Previous</button><button class="btn btn-primary" type="button" id="nextBtn">Save &amp; next →</button></div>
+            <div class="cbt-actions">
+              <div class="row gap-s" style="flex-wrap:wrap"><button class="btn btn-ghost" type="button" id="clearBtn">Clear response</button><button class="btn btn-ghost" type="button" id="markBtn">Mark for Review &amp; Next</button></div>
+              <div class="row gap-s"><button class="btn btn-ghost" type="button" id="prevBtn">← Previous</button><button class="btn btn-primary" type="button" id="nextBtn">Save &amp; Next →</button></div>
+            </div>
           </div>
         </div>
       </section>
       <aside class="cbt-card cbt-side">
         <div class="between"><b>Question palette</b><span class="tiny muted" id="answeredCount"></span></div>
         <div class="cbt-palette mt-m" id="palette"></div>
-        <div class="cbt-legend mt-m"><span><i class="cbt-dot" style="background:#287b4c"></i>Attempted</span><span><i class="cbt-dot" style="background:#dc2626"></i>Skipped</span><span><i class="cbt-dot" style="background:#d4a63e"></i>Review</span><span><i class="cbt-dot" style="background:#d8d4ce"></i>Not visited</span></div>
-        <div class="cbt-summary"><div><strong id="attemptedCount">0</strong><span>Attempted</span></div><div><strong id="skippedCount">0</strong><span>Skipped</span></div><div><strong id="remainingCount">0</strong><span>Remaining</span></div></div>
+        <div class="cbt-legend mt-m" aria-label="Question status legend">
+          <span><i class="cbt-dot" style="background:#287b4c"></i>Answered</span>
+          <span><i class="cbt-dot" style="background:#c92835"></i>Not answered</span>
+          <span><i class="cbt-dot" style="background:#f0d58a"></i>Marked for review</span>
+          <span><i class="cbt-dot" style="background:#287b4c;border:2px solid #d2a43e"></i>Answered &amp; marked</span>
+          <span><i class="cbt-dot" style="background:#d8d4ce"></i>Not visited</span>
+        </div>
+        <div class="cbt-summary">
+          <div><strong id="attemptedCount">0</strong><span>Attempted</span></div>
+          <div><strong id="skippedCount">0</strong><span>Not answered</span></div>
+          <div><strong id="notVisitedCount">0</strong><span>Not visited</span></div>
+          <div><strong id="markedCount">0</strong><span>For review</span></div>
+        </div>
         <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
         <p class="tiny muted">Your answers are saved on the server as you select them. Reconnecting will restore the last confirmed answers.</p>
         <button class="btn btn-primary btn-block mt-m" type="button" id="submitBtn">Submit examination</button>
@@ -235,63 +294,191 @@ require __DIR__ . '/../partials/header.php';
       const attemptId = <?= (int) $attemptId ?>, csrf = <?= json_encode(csrf_token()) ?>;
       const questions = <?= json_encode($questions, JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT) ?>;
       const deadline = <?= $attempt['deadline_at'] ? json_encode(strtotime($attempt['deadline_at'])*1000) : 'null' ?>;
-      let current = 0, busy = false, activeSection = 'A'; const visited = new Set();
+      let current = 0, busy = false, submitting = false, activeSection = 'A', fontSize = 24, autoSubmitStarted = false;
       const $ = id => document.getElementById(id);
       const post = async (action, data={}) => {
         const body = new URLSearchParams({csrf, action, attempt_id:String(attemptId), ...data});
         const r = await fetch(<?= json_encode(url('portal/cbt-api.php')) ?>,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/x-www-form-urlencoded','Accept':'application/json'},body});
-        const raw = await r.text();
-        let j;
+        const raw = await r.text(); let j;
         try { j = JSON.parse(raw); }
         catch (_) {
           const type = r.headers.get('content-type') || '';
-          const detail = type.includes('text/html') || /^\\s*</.test(raw)
+          const detail = type.includes('text/html') || /^\s*</.test(raw)
             ? 'The server returned an HTML page instead of CBT data. Your session may have expired, or the CBT service may have an internal error.'
             : 'The CBT server returned an unreadable response.';
           throw new Error(detail + ' (HTTP ' + r.status + ')');
         }
-        if (!r.ok) { if (j.redirect) location.href=j.redirect; throw new Error(j.message || j.error || 'Request failed'); }
+        if (!r.ok) {
+          if (j.redirect) location.href=j.redirect;
+          throw new Error(j.message || j.error || 'Request failed');
+        }
         return j;
       };
-      const answered = q => q.chosen >= 0;
-      const sectionOf = q => { const n=(q.subject_name||'').toLowerCase(); return n.includes('phys')?'A':(n.includes('chem')?'B':(n.includes('bio')?'C':'A')); };
+      const answered = q => Number(q.chosen) >= 0;
+      const sectionOf = q => {
+        const n=(q.subject_name||'').toLowerCase();
+        return n.includes('phys')?'A':(n.includes('chem')?'B':(n.includes('bio')?'C':'A'));
+      };
       const sectionIndexes = key => questions.map((q,i)=>sectionOf(q)===key?i:-1).filter(i=>i>=0);
-      function counts(){const attempted=questions.filter(answered).length, skipped=questions.filter((q,i)=>!answered(q)&&visited.has(i)&&i!==current).length;return {attempted,skipped,remaining:questions.length-attempted-skipped};}
-      function draw(){
-        const q=questions[current]; $('qLabel').textContent='Question '+(current+1)+' / '+questions.length;
+      const stateOf = q => answered(q) ? (q.marked ? 'answered-marked' : 'answered') : (q.marked ? 'marked' : (q.visited ? 'skipped' : 'not-visited'));
+      function counts() {
+        return {
+          attempted:questions.filter(answered).length,
+          skipped:questions.filter(q=>!answered(q)&&q.visited&&!q.marked).length,
+          notVisited:questions.filter(q=>!q.visited).length,
+          marked:questions.filter(q=>q.marked).length
+        };
+      }
+      function draw() {
+        const q=questions[current];
+        if (!q) return;
+        $('qLabel').textContent='Question '+(current+1)+' / '+questions.length;
         $('questionText').textContent=q.question;
-        document.querySelectorAll('.cbt-section').forEach(b=>b.classList.toggle('active',b.dataset.section===activeSection));
-        ['A','B','C'].forEach(k=>{const el=$('sectionCount'+k);if(el){const ids=sectionIndexes(k);el.textContent=ids.filter(i=>answered(questions[i])).length+'/'+ids.length;}});
+        $('questionText').style.fontSize=fontSize+'px';
+        document.querySelectorAll('.cbt-section').forEach(b=>{
+          const ids=sectionIndexes(b.dataset.section);
+          b.hidden=ids.length===0;
+          b.classList.toggle('active',b.dataset.section===activeSection);
+          const count=$('sectionCount'+b.dataset.section);
+          if(count) count.textContent=ids.filter(i=>answered(questions[i])).length+'/'+ids.length;
+        });
         $('optionList').innerHTML='';
         q.options.forEach((opt,i)=>{
-          const b=document.createElement('button'); b.type='button'; b.className='cbt-option'+(q.chosen===i?' selected':'');
-          b.innerHTML='<span class="cbt-letter">'+('ABCD'[i])+'</span><span></span>'; b.querySelector('span:last-child').textContent=opt;
+          const b=document.createElement('button'); b.type='button';
+          b.className='cbt-option'+(q.chosen===i?' selected':'');
+          b.setAttribute('aria-pressed',q.chosen===i?'true':'false');
+          b.setAttribute('aria-label','Option '+('ABCD'[i])+': '+opt);
+          const letter=document.createElement('span'); letter.className='cbt-letter'; letter.textContent='ABCD'[i];
+          const label=document.createElement('span'); label.textContent=opt;
+          b.appendChild(letter); b.appendChild(label);
           b.addEventListener('click',()=>choose(i)); $('optionList').appendChild(b);
         });
-        $('markBtn').textContent=q.marked?'★ Marked for review':'☆ Mark for review';
-        $('prevBtn').disabled=current===0; $('nextBtn').textContent=current===questions.length-1?'Review answers →':'Save & next →';
-        const c=counts(); $('answeredCount').textContent=c.attempted+' / '+questions.length+' attempted';
-        $('attemptedCount').textContent=c.attempted;$('skippedCount').textContent=c.skipped;$('remainingCount').textContent=c.remaining;
+        $('markBtn').textContent=q.marked?'Unmark & Next':'Mark for Review & Next';
+        $('clearBtn').disabled=!answered(q);
+        $('prevBtn').disabled=current===0;
+        $('nextBtn').textContent=current===questions.length-1?'Review answers →':'Save & Next →';
+        const c=counts();
+        $('answeredCount').textContent=c.attempted+' / '+questions.length+' attempted';
+        $('attemptedCount').textContent=c.attempted;
+        $('skippedCount').textContent=c.skipped;
+        $('notVisitedCount').textContent=c.notVisited;
+        $('markedCount').textContent=c.marked;
         $('palette').innerHTML='';
         const ids=sectionIndexes(activeSection);
-        ids.forEach(i=>{const item=questions[i],b=document.createElement('button');b.textContent=i+1;b.className=(answered(item)?'answered ':(visited.has(i)&&i!==current?'skipped ':''))+(item.marked?'marked ':'')+(i===current?'current':'');b.addEventListener('click',()=>{if(current!==i&&!answered(questions[current]))visited.add(current);current=i;visited.add(i);draw()});$('palette').appendChild(b)});
+        ids.forEach(i=>{
+          const item=questions[i],b=document.createElement('button'),state=stateOf(item);
+          b.type='button'; b.textContent=i+1; b.className=state+(i===current?' current':'');
+          b.title='Question '+(i+1)+': '+({answered:'Answered',skipped:'Not answered',marked:'Marked for review','answered-marked':'Answered and marked for review','not-visited':'Not visited'}[state]);
+          b.setAttribute('aria-label',b.title);
+          if(i===current)b.setAttribute('aria-current','step');
+          b.addEventListener('click',()=>openQuestion(i));
+          $('palette').appendChild(b);
+        });
       }
-      async function choose(i){
-        if(busy)return; const q=questions[current],old=q.chosen; q.chosen=i; busy=true; $('saveState').textContent='Saving…'; draw();
-        try{await post('save_answer',{question_id:String(q.id),choice:String(i)});$('saveState').textContent='Saved securely';}
-        catch(e){q.chosen=old;$('saveState').textContent='Not saved — retry your answer';draw();alert('Answer could not be saved. Please check your connection and select it again.');}
-        finally{busy=false;draw()}
+      async function openQuestion(index) {
+        if(index<0||index>=questions.length) return;
+        current=index; activeSection=sectionOf(questions[index]); draw();
+        const q=questions[index];
+        if(!q.visited) {
+          $('saveState').textContent='Saving question visit…';
+          try {
+            await post('visit_question',{question_id:String(q.id)});
+            q.visited=1; $('saveState').textContent='Saved on server';
+          } catch(e) {
+            $('saveState').textContent='Visit not synced — check connection';
+          }
+          draw();
+        }
       }
-      $('markBtn').addEventListener('click',async()=>{const q=questions[current];try{const j=await post('mark_review',{question_id:String(q.id)});q.marked=j.marked;draw()}catch(e){alert('Could not update review marker.')}});
-      document.querySelectorAll('.cbt-section').forEach(b=>b.addEventListener('click',()=>{if(current>=0&&!answered(questions[current]))visited.add(current);activeSection=b.dataset.section;const ids=sectionIndexes(activeSection);if(ids.length){current=ids[0];visited.add(current)}draw()}));
-      $('prevBtn').addEventListener('click',()=>{if(!answered(questions[current]))visited.add(current);current=Math.max(0,current-1);activeSection=sectionOf(questions[current]);draw()});
-      $('nextBtn').addEventListener('click',()=>{if(!answered(questions[current]))visited.add(current);current=Math.min(questions.length-1,current+1);visited.add(current);activeSection=sectionOf(questions[current]);draw()});
-      async function submit(){if(busy)return;const missing=questions.filter(q=>!answered(q)).length;if(!confirm('Submit this test now? '+missing+' question(s) are unanswered.'))return;busy=true;$('submitBtn').disabled=true;try{await post('submit');location.href=<?= json_encode(url('portal/cbt.php?attempt='.(int)$attemptId)) ?>}catch(e){alert('Submission failed. Please retry; your saved answers remain on the server.');$('submitBtn').disabled=false;busy=false}}
-      $('submitBtn').addEventListener('click',submit);
+      async function choose(i) {
+        if(busy||submitting)return;
+        const q=questions[current],old=q.chosen;
+        q.chosen=i; q.visited=1; busy=true; $('saveState').textContent='Saving answer…'; draw();
+        try {
+          await post('save_answer',{question_id:String(q.id),choice:String(i)});
+          $('saveState').textContent='Answer saved securely';
+        } catch(e) {
+          q.chosen=old; $('saveState').textContent='Answer not saved — retry';
+          draw(); alert('Answer could not be saved. Please check your connection and select it again.');
+        } finally { busy=false; draw(); }
+      }
+      async function clearResponse() {
+        if(busy||submitting)return;
+        const q=questions[current]; if(!answered(q))return;
+        const old=q.chosen; q.chosen=-1; q.visited=1; busy=true;
+        $('saveState').textContent='Clearing response…'; draw();
+        try {
+          await post('clear_answer',{question_id:String(q.id)});
+          $('saveState').textContent='Response cleared';
+        } catch(e) {
+          q.chosen=old; $('saveState').textContent='Could not clear — retry';
+          alert('Your response could not be cleared. Please retry.');
+        } finally { busy=false; draw(); }
+      }
+      async function markAndNext() {
+        if(busy||submitting)return;
+        const q=questions[current]; busy=true; $('saveState').textContent='Updating review status…';
+        try {
+          const j=await post('mark_review',{question_id:String(q.id)});
+          q.marked=Number(j.marked); q.visited=1;
+          $('saveState').textContent=q.marked?'Marked for review':'Review mark removed';
+          const next=current<questions.length-1?current+1:current;
+          busy=false; await openQuestion(next);
+        } catch(e) {
+          $('saveState').textContent='Review status not saved';
+          alert('Could not update the review marker. Please retry.');
+        } finally { busy=false; draw(); }
+      }
+      async function submit(automatic=false) {
+        if(submitting)return;
+        if(busy) {
+          if(automatic) setTimeout(()=>submit(true),750);
+          return;
+        }
+        const missing=questions.filter(q=>!answered(q)).length;
+        if(!automatic&&!confirm('Submit this test now? '+missing+' question(s) are unanswered.'))return;
+        submitting=true; $('submitBtn').disabled=true;
+        if(automatic) $('saveState').textContent='Time expired — submitting examination…';
+        try {
+          await post('submit');
+          location.href=<?= json_encode(url('portal/cbt.php?attempt='.(int)$attemptId)) ?>;
+        } catch(e) {
+          submitting=false; $('submitBtn').disabled=false;
+          $('saveState').textContent=automatic?'Auto-submit could not connect. Retrying…':'Submission failed — please retry';
+          if(automatic) setTimeout(()=>submit(true),2000);
+          else alert('Submission failed. Your saved answers remain on the server. Please retry.');
+        }
+      }
+      $('clearBtn').addEventListener('click',clearResponse);
+      $('markBtn').addEventListener('click',markAndNext);
+      $('prevBtn').addEventListener('click',()=>openQuestion(current-1));
+      $('nextBtn').addEventListener('click',()=>openQuestion(Math.min(questions.length-1,current+1)));
+      $('submitBtn').addEventListener('click',()=>submit(false));
+      document.querySelectorAll('.cbt-section').forEach(b=>b.addEventListener('click',()=>{
+        const ids=sectionIndexes(b.dataset.section);
+        if(ids.length)openQuestion(ids[0]);
+      }));
+      $('fontDown').addEventListener('click',()=>{fontSize=Math.max(18,fontSize-2);draw()});
+      $('fontUp').addEventListener('click',()=>{fontSize=Math.min(34,fontSize+2);draw()});
+      $('contrastBtn').addEventListener('click',()=>{
+        const on=document.querySelector('.cbt-page').classList.toggle('cbt-high-contrast');
+        $('contrastBtn').setAttribute('aria-pressed',on?'true':'false');
+      });
       document.addEventListener('visibilitychange',()=>{if(document.hidden)post('event',{event:'tab_hidden'}).catch(()=>{})});
       window.addEventListener('blur',()=>post('event',{event:'window_blur'}).catch(()=>{}));
-      if(deadline){const tick=()=>{const left=Math.max(0,Math.floor((deadline-Date.now())/1000));$('cbtClock').textContent=String(Math.floor(left/3600)).padStart(2,'0')+' hr '+String(Math.floor((left%3600)/60)).padStart(2,'0')+' min '+String(left%60).padStart(2,'0')+' sec';if(left<=0){$('cbtClock').textContent='00:00';submit()} };tick();setInterval(tick,1000)}
+      if(deadline) {
+        const tick=()=>{
+          const left=Math.max(0,Math.floor((deadline-Date.now())/1000));
+          $('cbtClock').textContent=String(Math.floor(left/3600)).padStart(2,'0')+' hr '+String(Math.floor((left%3600)/60)).padStart(2,'0')+' min '+String(left%60).padStart(2,'0')+' sec';
+          if(left<=0&&!autoSubmitStarted) {
+            autoSubmitStarted=true;
+            submit(true);
+          }
+        };
+        tick(); setInterval(tick,1000);
+      }
       draw();
+      openQuestion(0);
     })();
     </script>
   <?php endif; ?>
