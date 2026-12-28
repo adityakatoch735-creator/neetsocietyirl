@@ -28,8 +28,8 @@ if ($attemptId) {
     }
 }
 $subjects = get_subjects();
-$exams = q_all('SELECT e.*, s.name AS subject_name, s.slug AS subject_slug
-                FROM cbt_exams e JOIN subjects s ON s.id = e.subject_id
+$exams = q_all('SELECT e.*, COALESCE(s.name, 'Full NEET · Mixed') AS subject_name, s.slug AS subject_slug
+                FROM cbt_exams e LEFT JOIN subjects s ON s.id = e.subject_id
                 WHERE e.is_active = 1 ORDER BY e.created_at DESC, e.id DESC');
 $PAGE_TITLE = 'CBT 2.0';
 require __DIR__ . '/../partials/head.php';
@@ -105,6 +105,20 @@ require __DIR__ . '/../partials/header.php';
         </form><?php else: ?><span class="pill pill-grey">ATTEMPTS USED</span><?php endif; ?>
       </article>
     <?php endforeach; ?></div>
+  <?php endif; ?>
+  <?php
+  $history = q_all("SELECT a.*, e.title AS exam_title FROM cbt_attempts a LEFT JOIN cbt_exams e ON e.id = a.exam_id WHERE a.user_id = ? ORDER BY a.id DESC LIMIT 8", [(int) $U['id']]);
+  ?>
+  <?php if ($history): ?>
+    <div class="between mt-l"><div><div class="eyebrow">YOUR RECORD</div><h2>Recent CBT attempts</h2></div></div>
+    <div class="list-tight mt-m">
+      <?php foreach ($history as $h): ?>
+        <a class="cbt-card cbt-exam" style="display:flex;text-decoration:none;color:inherit" href="<?= e(url('portal/cbt.php?attempt=' . (int) $h['id'])) ?>">
+          <div><b><?= e($h['exam_title'] ?: 'Daily Practice') ?></b><div class="cbt-meta"><?= e(ucfirst($h['mode'])) ?> · <?= e($h['started_at']) ?> · <?= (int) $h['total'] ?> questions</div></div>
+          <span class="pill <?= $h['status'] === 'submitted' ? 'pill-green' : 'pill-grey' ?>"><?= $h['status'] === 'submitted' ? ((int) $h['score'] . ' marks') : 'IN PROGRESS' ?></span>
+        </a>
+      <?php endforeach; ?>
+    </div>
   <?php endif; ?>
 <?php else: ?>
   <?php if ($attempt['status'] === 'submitted'): ?>
