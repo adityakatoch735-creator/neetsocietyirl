@@ -21,7 +21,7 @@ $BODY_CLASS = 'dark-canvas';
 require __DIR__ . '/../partials/head.php';
 ?>
 <div class="auth-shell">
-  <div class="auth-card">
+  <div class="auth-card auth-login-card">
     <a class="logo" href="<?= e(url('index.php')) ?>" style="font-size:21px;margin-bottom:18px">
       <span class="mark"><?= icon('heart', 22) ?></span>
       <span><b><?= e(cfg('brand.name')) ?></b><span><?= e(cfg('brand.suffix')) ?></span></span>
@@ -45,9 +45,9 @@ require __DIR__ . '/../partials/head.php';
     </form>
     <div id="firebaseStatus" class="alert tip" role="status" aria-live="polite" hidden></div>
 
-    <?php if (cfg('google.client_id')): ?>
+    <?php if (firebase_enabled()): ?>
       <div class="divider">or</div>
-      <a class="btn btn-ghost btn-block" href="<?= e(url('portal/auth/google-start.php')) ?>"><?= icon('google', 20) ?> Continue with Google</a>
+      <button class="btn btn-ghost btn-block" type="button" id="googleAuthButton"><?= icon('google', 20) ?> Continue with Google</button>
     <?php endif; ?>
 
     <?php if (registration_open()): ?>
@@ -63,6 +63,6 @@ if (firebase_enabled()):
   $firebaseClientConfig = firebase_client_config();
 ?>
 <script>window.NEET_FIREBASE_CONFIG = <?= json_encode($firebaseClientConfig, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT) ?>;</script>
-<script type="module" src="<?= e(url('assets/js/firebase-auth.js')) ?>?v=2"></script>
+<script type="module" src="<?= e(url('assets/js/firebase-auth.js')) ?>?v=3"></script>
 <?php endif; ?>
 <?php require __DIR__ . '/../partials/footer.php'; ?>
