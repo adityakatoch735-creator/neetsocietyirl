@@ -23,6 +23,8 @@ $NAV = [
     'database-agent' => ['database-agent.php', 'Database Agent', 'bot'],
     'settings' => ['settings.php', 'Settings', 'cog'],
 ];
+// Keep the admin tabs separate: partials/header.php defines its own student $NAV.
+$ADMIN_NAV = $NAV;
 $PAGE_TITLE = 'Admin · ' . ($TYPES[$T]['title'] ?? 'Overview');
 require dirname(__DIR__, 2) . '/partials/head.php';
 $ACTIVE = 'admin';
@@ -39,7 +41,7 @@ require dirname(__DIR__, 2) . '/partials/header.php';
       <a class="btn btn-ghost" href="<?= e(url('portal/roadmap.php')) ?>"><?= icon('external', 17) ?> View as student</a>
     </div>
     <div class="tabs">
-      <?php foreach ($NAV as $k => [$href, $label, $ic]): ?>
+      <?php foreach ($ADMIN_NAV as $k => [$href, $label, $ic]): ?>
         <a class="<?= $k === ($T ?: 'index') ? 'on' : '' ?>" href="<?= e(url('portal/admin/' . $href)) ?>"><?= e($label) ?></a>
       <?php endforeach; ?>
     </div>
