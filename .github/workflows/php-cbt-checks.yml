@@ -1,0 +1,24 @@
+name: PHP lint and CBT schema smoke test
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+jobs:
+  php-lint-and-cbt-schema:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_sqlite, mbstring, curl
+      - name: Lint PHP files
+        run: |
+          find . -type f -name '*.php' -not -path './vendor/*' -print0 | xargs -0 -n1 php -l
+      - name: Create isolated CBT schema in SQLite
+        env:
+          NEET_DRIVER: sqlite
+          NEET_SQLITE_PATH: /tmp/neet-cbt-smoke.sqlite
+        run: |
+          php -r 'require "includes/cbt.php"; cbt_ensure_schema(); foreach (["cbt_exams","cbt_attempts","cbt_attempt_questions","cbt_audit_logs"] as $t) { if (!table_exists($t)) { fwrite(STDERR, "Missing table: $t\n"); exit(1); } } echo "CBT additive schema OK\n";'
