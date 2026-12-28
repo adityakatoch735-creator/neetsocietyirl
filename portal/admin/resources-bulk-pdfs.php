@@ -9,13 +9,13 @@ $notice = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
  csrf_check(); $action = (string)($_POST['action'] ?? '');
  if ($action === 'hide_all') {
-  db_exec("UPDATE chapter_resources SET is_active = 0, updated_at = ? WHERE subject_slug IN ('chemistry','physics') AND is_active = 1 AND " . pdf_resource_where(), [now()]);
+  q("UPDATE chapter_resources SET is_active = 0, updated_at = ? WHERE subject_slug IN ('chemistry','physics') AND is_active = 1 AND " . pdf_resource_where(), [now()]);
   $notice = 'All active Chemistry and Physics PDF entries have been hidden.';
  } elseif ($action === 'restore_all') {
-  db_exec("UPDATE chapter_resources SET is_active = 1, updated_at = ? WHERE subject_slug IN ('chemistry','physics') AND " . pdf_resource_where(), [now()]);
+  q("UPDATE chapter_resources SET is_active = 1, updated_at = ? WHERE subject_slug IN ('chemistry','physics') AND " . pdf_resource_where(), [now()]);
   $notice = 'All Chemistry and Physics PDF entries have been restored.';
  } elseif ($action === 'delete_all') {
-  db_exec("DELETE FROM chapter_resources WHERE subject_slug IN ('chemistry','physics') AND " . pdf_resource_where());
+  q("DELETE FROM chapter_resources WHERE subject_slug IN ('chemistry','physics') AND " . pdf_resource_where());
   $notice = 'All Chemistry and Physics PDF entries have been deleted from the database. Stored B2 objects are not deleted.';
  }
 }
