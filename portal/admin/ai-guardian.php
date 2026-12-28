@@ -98,7 +98,30 @@ $aiProvider = 'Gemini';
 $aiConfigured = (string) (getenv('GEMINI_API_KEY') ?: '') !== '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && (string) ($_POST['guardian_action'] ?? '') === 'diagnose') {
     csrf_check();
-    if (!$aiConfigured) {
+
+    // Per-admin-session throttle: stay below the observed 5 RPM project limit.
+    // Allow at most four requests in a rolling minute, with 15 seconds between attempts.
+    $now = time();
+    if (!isset($_SESSION['guardian_gemini_request_times']) || !is_array($_SESSION['guardian_gemini_request_times'])) {
+        $_SESSION['guardian_gemini_request_times'] = [];
+    }
+    $_SESSION['guardian_gemini_request_times'] = array_values(array_filter(
+        $_SESSION['guardian_gemini_request_times'],
+        static function ($timestamp) use ($now) {
+            return is_numeric($timestamp) && (int) $timestamp > ($now - 60);
+        }
+    ));
+    $recentRequests = $_SESSION['guardian_gemini_request_times'];
+    $lastRequestAt = $recentRequests ? (int) end($recentRequests) : 0;
+    if (count($recentRequests) >= 4 || ($lastRequestAt > 0 && ($now - $lastRequestAt) < 15)) {
+        $aiError = 'Please wait before running another Gemini diagnosis. The Guardian limits this admin session to 4 requests per minute and at least 15 seconds between requests.';
+    } else {
+        $_SESSION['guardian_gemini_request_times'][] = $now;
+    }
+
+    if ($aiError !== '') {
+        // Throttled request: do not contact Gemini.
+    } elseif (!$aiConfigured) {
         $aiError = 'Gemini is not configured. Add GEMINI_API_KEY to the Render service environment (never to GitHub).';
     } elseif (!$tableReady || !$manifest || !$chapters) {
         $aiError = 'Run a successful Stage 1 scan before requesting a Gemini diagnosis.';
