@@ -38,6 +38,7 @@ require __DIR__ . '/../partials/head.php';
       <label>Email<input class="field" type="email" name="email" required value="<?= e($email) ?>" autofocus></label>
       <label>Password<input class="field" type="password" name="password" required></label>
       <button class="btn btn-primary btn-block btn-lg" type="submit">Sign in <?= icon('arrow', 19) ?></button>
+      <button class="btn btn-ghost btn-block" type="button" id="legacyLoginButton" style="margin-top:8px">Use my original NEET Society password</button>
       <p class="tiny muted center" style="margin-top:4px">
         Forgot your password? <a href="<?= e(url('portal/forgot.php')) ?>"><b>Reset it</b></a>
       </p>
@@ -62,6 +63,6 @@ if (firebase_enabled()):
   $firebaseClientConfig = firebase_client_config();
 ?>
 <script>window.NEET_FIREBASE_CONFIG = <?= json_encode($firebaseClientConfig, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT) ?>;</script>
-<script type="module" src="<?= e(url('assets/js/firebase-auth.js')) ?>?v=1"></script>
+<script type="module" src="<?= e(url('assets/js/firebase-auth.js')) ?>?v=2"></script>
 <?php endif; ?>
 <?php require __DIR__ . '/../partials/footer.php'; ?>
