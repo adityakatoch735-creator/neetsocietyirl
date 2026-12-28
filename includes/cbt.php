@@ -24,17 +24,17 @@ function cbt_ensure_schema(): void
             total $int NOT NULL DEFAULT 0, correct $int NOT NULL DEFAULT 0,
             wrong $int NOT NULL DEFAULT 0, skipped $int NOT NULL DEFAULT 0,
             score $int NOT NULL DEFAULT 0, max_score $int NOT NULL DEFAULT 0,
-            created_at $text
+            created_at $text" . ($mysql ? ", KEY ix_cbt_attempts_user_exam_status (user_id, exam_id, status), KEY ix_cbt_attempts_user_id (user_id)" : "") . "
         )" . ($mysql ? " ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci" : ""),
         'cbt_attempt_questions' => "CREATE TABLE IF NOT EXISTS cbt_attempt_questions (
             id $id, attempt_id $int NOT NULL, question_id $int NOT NULL,
             position $int NOT NULL, option_order $text NOT NULL,
             chosen $int NOT NULL DEFAULT -1, marked $int NOT NULL DEFAULT 0,
-            saved_at $text, UNIQUE (attempt_id, question_id)
+            saved_at $text, UNIQUE (attempt_id, question_id)" . ($mysql ? ", KEY ix_cbt_questions_attempt_position (attempt_id, position)" : "") . "
         )" . ($mysql ? " ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci" : ""),
         'cbt_audit_logs' => "CREATE TABLE IF NOT EXISTS cbt_audit_logs (
             id $id, attempt_id $int NOT NULL, user_id $int NOT NULL,
-            event $varchar NOT NULL, meta $text, created_at $text
+            event $varchar NOT NULL, meta $text, created_at $text" . ($mysql ? ", KEY ix_cbt_audit_attempt_event (attempt_id, event), KEY ix_cbt_audit_user (user_id)" : "") . "
         )" . ($mysql ? " ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci" : ""),
     ];
     foreach ($tables as $name => $sql) {
