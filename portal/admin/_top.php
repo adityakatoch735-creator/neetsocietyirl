@@ -17,6 +17,7 @@ $NAV = [
     'lectures' => ['manage.php?type=lectures', 'Lectures', 'play'],
     'notes' => ['manage.php?type=notes', 'Notes', 'doc'],
     'questions' => ['manage.php?type=questions', 'Questions', 'spark'],
+    'cbt' => ['cbt.php', 'CBT Exams', 'clipboard-check'],
     'announcements' => ['manage.php?type=announcements', 'Announcements', 'flag'],
     'users' => ['users.php', 'Students', 'users'],
     'database-agent' => ['database-agent.php', 'Database Agent', 'bot'],
