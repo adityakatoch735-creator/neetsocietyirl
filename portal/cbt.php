@@ -28,9 +28,9 @@ if ($attemptId) {
     }
 }
 $subjects = get_subjects();
-$exams = q_all('SELECT e.*, COALESCE(s.name, 'Full NEET · Mixed') AS subject_name, s.slug AS subject_slug
+$exams = q_all("SELECT e.*, COALESCE(s.name, 'Full NEET · Mixed') AS subject_name, s.slug AS subject_slug
                 FROM cbt_exams e LEFT JOIN subjects s ON s.id = e.subject_id
-                WHERE e.is_active = 1 ORDER BY e.created_at DESC, e.id DESC');
+                WHERE e.is_active = 1 ORDER BY e.created_at DESC, e.id DESC");
 $PAGE_TITLE = 'CBT 2.0';
 require __DIR__ . '/../partials/head.php';
 require __DIR__ . '/../partials/header.php';
