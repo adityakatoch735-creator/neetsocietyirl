@@ -196,11 +196,37 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && (string) ($_POST['guardian_action']
             }
         } else {
             $api = json_decode($raw, true);
-            $outputText = $api['choices'][0]['message']['content'] ?? '';
-            if (is_string($outputText) && $outputText !== '') {
-                $openRouterResult = 'OpenRouter connection test succeeded (HTTP ' . $httpCode . '). Model served: ' . (string) ($api['model'] ?? 'free router selected a model') . '.';
+            $jsonError = json_last_error();
+            $choice = is_array($api['choices'][0] ?? null) ? $api['choices'][0] : [];
+            $message = is_array($choice['message'] ?? null) ? $choice['message'] : [];
+            $content = $message['content'] ?? '';
+            $outputText = '';
+
+            // Some compatible endpoints may return text as content-part objects.
+            if (is_string($content)) {
+                $outputText = trim($content);
+            } elseif (is_array($content)) {
+                foreach ($content as $part) {
+                    if (is_array($part) && isset($part['text']) && is_string($part['text'])) {
+                        $outputText .= $part['text'];
+                    }
+                }
+                $outputText = trim($outputText);
+            }
+
+            $servedModel = (string) ($api['model'] ?? 'model not reported');
+            if ($outputText !== '') {
+                $openRouterResult = 'OpenRouter connection test succeeded (HTTP ' . $httpCode . '). Model served: ' . $servedModel . '.';
             } else {
-                $openRouterError = 'OpenRouter returned HTTP 200 but no text in the connection-test response.';
+                $finishReason = (string) ($choice['finish_reason'] ?? 'not reported');
+                $choiceCount = is_array($api['choices'] ?? null) ? count($api['choices']) : 0;
+                $errorCode = is_array($api['error'] ?? null) ? (string) ($api['error']['code'] ?? 'present') : 'none';
+                if ($jsonError !== JSON_ERROR_NONE) {
+                    $openRouterError = 'OpenRouter returned HTTP 200, but its response was not valid JSON (JSON error ' . $jsonError . ').';
+                } else {
+                    $openRouterError = 'OpenRouter returned HTTP 200 but no usable text. Safe diagnostics: model=' . $servedModel . '; finish_reason=' . $finishReason . '; choices=' . $choiceCount . '; api_error=' . $errorCode . '.';
+                }
+                error_log('AI Guardian OpenRouter returned HTTP 200 without usable text; model=' . $servedModel . '; finish_reason=' . $finishReason . '; choices=' . $choiceCount . '; api_error=' . $errorCode . '.');
             }
         }
     }
