@@ -126,6 +126,7 @@ require __DIR__ . '/_top.php';
   <div class="row gap-s">
     <a class="btn btn-primary" href="manage.php?type=chapters&new=1"><?= icon('plus', 17) ?> New chapter</a>
     <a class="btn btn-gold" href="resources-index.php"><?= icon('link', 17) ?> Manage resource links</a>
+    <a class="btn btn-gold" href="ai-guardian.php"><?= icon('spark', 17) ?> AI Website Guardian</a>
     <a class="btn btn-gold" href="bulk.php"><?= icon('spark', 17) ?> Bulk add MCQs</a>
     <a class="btn btn-ghost" href="manage.php?type=lectures&new=1"><?= icon('play', 17) ?> Pin a lecture</a>
     <a class="btn btn-ghost" href="manage.php?type=notes&new=1"><?= icon('doc', 17) ?> Write notes</a>
