@@ -127,6 +127,17 @@ if ($subjectSlug === 'chemistry') {
         : 'https://www.youtube.com/playlist?list=PLJz-qWiTZc9aG4kDkbXDg23SKPC7zGBpx';
     $lectureResources = ['playlist' => $chemistryPlaylist];
 }
+$notesChapterNumber = [
+ 'che-u01-matter-atomic-theory'=>1,'che-u01-mole-stoichiometry'=>1,
+ 'che-u02-radiation-bohr'=>2,'che-u02-quantum-model'=>2,'che-u09-periodic-table'=>3,
+ 'che-u03-ionic-bonding'=>4,'che-u03-covalent-vbt'=>4,'che-u03-molecular-orbital'=>4,
+ 'che-u04-thermo-basics'=>5,'che-u04-enthalpy-spontaneity'=>5,
+ 'che-u06-physical-equilibrium'=>6,'che-u06-chemical-equilibrium'=>6,'che-u06-ionic-equilibrium'=>6,
+ 'che-u07-redox'=>7,'che-u14-purification'=>8,'che-u14-analysis'=>8,
+ 'che-u14-structure-nomenclature'=>8,'che-u14-reaction-mechanisms'=>8,
+ 'che-u15-alkanes'=>9,'che-u15-alkenes-alkynes'=>9,'che-u15-aromatics'=>9
+][$key] ?? 0;
+$notesLibraryUrl = url('portal/notes.php?subject=' . rawurlencode($subjectSlug) . ($notesChapterNumber ? '&chapter=' . $notesChapterNumber : '&chapter_key=' . rawurlencode($key)));
 $resourceGroups = [];
 foreach ($chapterResourceRows as $resourceRow) {
     $storedResourceUrl = (string) ($resourceRow['resource_url'] ?? '');
@@ -184,11 +195,13 @@ $sections = [
   </div>
   <div class="sheet-body">
     <div class="chapter-library-intro">
-      <span class="pill pill-grey">Chapter learning library</span>
-      <p class="tiny muted">Choose a section to explore its study resources. New materials are published by the NEET Society admin.</p>
+      <span class="pill pill-grey">Chapter lecture workspace</span>
+      <p class="tiny muted">This chapter view is dedicated to lectures. Open the Notes library for chapter PDFs, complete notes and revision files.</p>
+      <a class="mini-link" href="<?= e($notesLibraryUrl) ?>"><?= icon('book', 15) ?> Open this chapter in Notes</a>
       <?php if (is_admin()): ?><a class="mini-link" href="<?= e(url('portal/admin/resources.php?resource_chapter_key=' . rawurlencode($key) . '&resource_subject=' . rawurlencode($subjectSlug))) ?>">Manage chapter resources <?= icon('edit', 14) ?></a><?php endif; ?>
     </div>
     <?php foreach ($sections as $sectionIndex => $section): ?>
+      <?php if ($sectionIndex !== 1) { continue; } // Keep chapter modal focused on lectures only. ?>
       <section class="chapter-section" aria-labelledby="curriculum-section-<?= $sectionIndex ?>">
         <div class="chapter-section-head">
           <div class="chapter-section-icon"><?= icon($section['icon'], 20) ?></div>
