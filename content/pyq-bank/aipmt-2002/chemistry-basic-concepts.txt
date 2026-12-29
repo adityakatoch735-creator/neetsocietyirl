@@ -1,0 +1,27 @@
+1. A 2.0 L sample of 0.60 M NaOH is mixed with 3.0 L of 0.20 M NaOH. Assuming additive volumes, what is the molarity of the final solution?
+(A) 0.24 M
+(B) 0.30 M
+(C) 0.36 M
+(D) 0.40 M
+Ans: C
+Why: Total moles = (2.0 × 0.60) + (3.0 × 0.20) = 1.8 mol. Total volume = 5.0 L, so M = 1.8/5.0 = 0.36 M.
+Src: AIPMT 2002, Chemistry Q1 (concept adapted)
+Code: Chemistry Q1
+Diff: Easy
+Importance: Standard
+Verify: Unverified
+URL: https://www.neet-ug.com/archive/aipmt-2002/
+
+2. Which sample contains the greatest number of molecules?
+(A) 4 g of H₂
+(B) 14 g of N₂
+(C) 16 g of O₂
+(D) 23 g of NO₂
+Ans: A
+Why: The respective amounts are 2 mol H₂, 0.5 mol N₂, 0.5 mol O₂ and 0.5 mol NO₂. Since molecule count is proportional to moles, 4 g of H₂ contains the most molecules.
+Src: AIPMT 2002, Chemistry Q3 (concept adapted)
+Code: Chemistry Q3
+Diff: Easy
+Importance: Standard
+Verify: Unverified
+URL: https://www.neet-ug.com/archive/aipmt-2002/
