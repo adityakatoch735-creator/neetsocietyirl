@@ -87,25 +87,37 @@ body.dark-canvas{background:#f5f0e5!important;color:#20231d}
 .auth-aside-bottom span:nth-child(2){color:#b18742!important}
 @media(max-width:900px){.auth-new-aside{display:none!important}}
 @media(prefers-reduced-motion:reduce){.auth-new-shell,.auth-new-shell *{animation:none!important;transition:none!important}}
-/* Full-screen success celebration: abstract kinetic objects, no red curtain */
-#ns-dashboard-handoff{position:fixed;inset:0;z-index:99999;overflow:hidden;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 48%,#203b31 0%,#101d1b 58%,#09110f 100%);color:#fff;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s ease,visibility .25s ease}
+/* Deep-ocean success animation inspired by the supplied reference */
+#ns-dashboard-handoff{position:fixed;inset:0;z-index:99999;overflow:hidden;display:grid;place-items:center;color:#fff;opacity:0;visibility:hidden;pointer-events:none;background:radial-gradient(ellipse at 50% 105%,#0756bd 0%,#07327f 48%,#061c50 100%);transition:opacity .3s ease,visibility .3s ease}
 #ns-dashboard-handoff.active{opacity:1;visibility:visible}
-.ns-handoff-scene{position:absolute;inset:0;overflow:hidden;perspective:900px}
-.ns-handoff-object{position:absolute;left:50%;top:50%;width:clamp(28px,5vw,74px);aspect-ratio:1;border:1px solid #d6b66c99;background:linear-gradient(145deg,#d8bd7b55,#2ab87822);box-shadow:0 0 35px #6ed8a522,inset 0 0 20px #fff2;backdrop-filter:blur(5px);animation:ns-object-flight 1.8s cubic-bezier(.16,.8,.25,1) both}
-.ns-handoff-object:nth-child(1){--x:-43vw;--y:-34vh;--r:210deg;animation-delay:0s;border-radius:18px}
-.ns-handoff-object:nth-child(2){--x:39vw;--y:-31vh;--r:-145deg;animation-delay:.06s;border-radius:50%}
-.ns-handoff-object:nth-child(3){--x:-38vw;--y:32vh;--r:125deg;animation-delay:.12s;clip-path:polygon(50% 0,100% 100%,0 100%)}
-.ns-handoff-object:nth-child(4){--x:42vw;--y:30vh;--r:-220deg;animation-delay:.08s;border-radius:12px}
-.ns-handoff-object:nth-child(5){--x:0;--y:-47vh;--r:90deg;animation-delay:.1s;width:22px;border-radius:50%}
-.ns-handoff-object:nth-child(6){--x:0;--y:45vh;--r:-90deg;animation-delay:.14s;width:18px;border-radius:50%}
-@keyframes ns-object-flight{0%{transform:translate(-50%,-50%) translate(var(--x),var(--y)) rotate(var(--r)) scale(.2);opacity:0}45%{opacity:1}100%{transform:translate(-50%,-50%) translate(0,0) rotate(0) scale(1);opacity:.8}}
-.ns-handoff-center{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;padding:30px;opacity:0;transform:translateY(18px) scale(.9);animation:ns-success-pop .65s .35s cubic-bezier(.16,1,.3,1) forwards}
-@keyframes ns-success-pop{to{opacity:1;transform:translateY(0) scale(1)}}
-.ns-handoff-check{width:clamp(76px,11vw,112px);height:clamp(76px,11vw,112px);display:grid;place-items:center;border-radius:50%;border:1px solid #d7bd7a;background:linear-gradient(145deg,#2eaa70,#12613e);box-shadow:0 0 0 12px #d8bd7b12,0 0 70px #38d68a44;font-size:clamp(38px,6vw,58px);color:#fff}
-.ns-handoff-center strong{margin-top:25px;font-size:clamp(30px,5vw,54px);font-weight:800;letter-spacing:-.055em}
-.ns-handoff-center span{margin-top:10px;color:#c5d8cb;font-size:clamp(12px,1.6vw,16px);letter-spacing:.13em;text-transform:uppercase}
-.ns-handoff-caption{margin-top:28px;color:#d5bd7c;font-size:11px;letter-spacing:.24em;text-transform:uppercase}
-@media(prefers-reduced-motion:reduce){.ns-handoff-object,.ns-handoff-center{animation:none!important;opacity:1;transform:none}}
+.ns-ocean-sky{position:absolute;inset:0;overflow:hidden;background:linear-gradient(180deg,#082052aa 0%,#073d9a55 62%,#1264d033 100%)}
+.ns-ocean-sky:before{content:"";position:absolute;inset:0;background-image:radial-gradient(1.4px 1.4px at 12% 18%,#fff 99%,transparent),radial-gradient(1px 1px at 26% 72%,#d6eaff 99%,transparent),radial-gradient(1.5px 1.5px at 43% 29%,#fff 99%,transparent),radial-gradient(1px 1px at 67% 13%,#fff 99%,transparent),radial-gradient(1.3px 1.3px at 82% 62%,#fff 99%,transparent),radial-gradient(1px 1px at 91% 31%,#d6eaff 99%,transparent);background-size:290px 220px;opacity:.75;animation:ns-star-drift 28s linear infinite}
+@keyframes ns-star-drift{to{background-position:290px 220px}}
+.ns-falling-star{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;box-shadow:0 0 8px 2px #b9e6ff;opacity:0;animation:ns-shooting-star 3.8s linear infinite}
+.ns-falling-star:after{content:"";position:absolute;right:1px;top:0;width:95px;height:1px;transform:translateY(-50%);transform-origin:right;background:linear-gradient(90deg,transparent,#c9edff,white);filter:drop-shadow(0 0 4px #8ad8ff)}
+.ns-falling-star:nth-child(1){top:15%;left:18%;animation-delay:.3s}.ns-falling-star:nth-child(2){top:27%;left:78%;animation-delay:1.7s;animation-duration:4.5s}.ns-falling-star:nth-child(3){top:62%;left:65%;animation-delay:2.6s;animation-duration:3.2s}.ns-falling-star:nth-child(4){top:8%;left:54%;animation-delay:3.4s;animation-duration:4.2s}
+@keyframes ns-shooting-star{0%{opacity:0;transform:translate(0,0) rotate(-28deg) scale(.5)}8%{opacity:1}30%{opacity:0;transform:translate(-190px,125px) rotate(-28deg) scale(1.2)}100%{opacity:0;transform:translate(-190px,125px) rotate(-28deg)}}
+.ns-jelly{position:absolute;width:clamp(76px,10vw,126px);height:130px;filter:drop-shadow(0 0 18px #38c8ff88);animation:ns-jelly-drift 8s ease-in-out infinite}
+.ns-jelly-one{left:10%;top:16%;animation-duration:10s}
+.ns-jelly-two{right:11%;top:24%;transform:scale(.78);animation-delay:-3s;animation-duration:12s}
+.ns-jelly-three{left:18%;bottom:12%;transform:scale(.58);animation-delay:-5s;animation-duration:13s}
+.ns-jelly-cap{position:absolute;left:8%;top:0;width:84%;height:58%;border-radius:58% 58% 25% 25% / 72% 72% 28% 28%;background:radial-gradient(ellipse at 35% 22%,#42d8ffdd 0%,#1388e9dd 48%,#3c42c9dd 100%);border:1px solid #5be4ffbb;box-shadow:inset 0 -7px 14px #ed62d788,inset 0 8px 16px #8ef4ff66,0 0 25px #32bfff88}
+.ns-jelly-cap:after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:10px;border-bottom:3px solid #e45bd6;border-radius:50%;filter:blur(1px)}
+.ns-jelly-tentacles{position:absolute;top:53%;left:18%;width:64%;height:65px;display:flex;justify-content:space-around}
+.ns-jelly-tentacles i{display:block;width:2px;height:60px;border-radius:50%;background:linear-gradient(#63dfff,#d85de5aa,transparent);transform-origin:top;animation:ns-tentacle-wave 1.8s ease-in-out infinite alternate}
+.ns-jelly-tentacles i:nth-child(2){height:76px;animation-delay:-.6s}.ns-jelly-tentacles i:nth-child(3){height:53px;animation-delay:-1s}.ns-jelly-tentacles i:nth-child(4){height:68px;animation-delay:-.3s}
+@keyframes ns-tentacle-wave{to{transform:rotate(18deg) scaleY(.78)}}
+@keyframes ns-jelly-drift{0%,100%{translate:0 0;rotate:-5deg}50%{translate:36px -28px;rotate:7deg}}
+.ns-handoff-center{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;text-align:center;padding:30px;opacity:0;transform:translateY(16px) scale(.92);animation:ns-ocean-success .7s .25s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes ns-ocean-success{to{opacity:1;transform:translateY(0) scale(1)}}
+.ns-handoff-check{width:clamp(76px,10vw,104px);height:clamp(76px,10vw,104px);display:grid;place-items:center;border-radius:50%;border:1px solid #b9edff;background:linear-gradient(145deg,#2b9df0,#1451b6);box-shadow:0 0 0 12px #9bdfff16,0 0 65px #42baff66;font-size:clamp(38px,6vw,56px);color:#fff}
+.ns-handoff-center strong{margin-top:24px;font-size:clamp(30px,5vw,54px);font-weight:800;letter-spacing:-.055em;text-shadow:0 3px 28px #061d52aa}
+.ns-handoff-center span{margin-top:10px;color:#d6eaff;font-size:clamp(12px,1.6vw,16px);letter-spacing:.13em;text-transform:uppercase}
+.ns-handoff-caption{margin-top:25px;color:#bdeaff;font-size:11px;letter-spacing:.24em;text-transform:uppercase}
+.ns-handoff-progress{width:180px;height:2px;margin-top:14px;background:#ffffff35;overflow:hidden}.ns-handoff-progress i{display:block;width:42%;height:100%;background:linear-gradient(90deg,#8deaff,#fff);animation:ns-ocean-progress 1.2s ease-in-out infinite alternate}
+@keyframes ns-ocean-progress{to{transform:translateX(140px)}}
+@media(max-width:600px){.ns-jelly-one{left:2%;top:12%}.ns-jelly-two{right:0;top:15%}.ns-jelly-three{left:4%;bottom:8%}}
+@media(prefers-reduced-motion:reduce){.ns-ocean-sky:before,.ns-falling-star,.ns-jelly,.ns-jelly-tentacles i,.ns-handoff-center,.ns-handoff-progress i{animation:none!important;opacity:1;transform:none}}
 </style>
 
 HTML;
@@ -203,7 +215,7 @@ if (firebase_enabled()):
     layer.id='ns-dashboard-handoff';
     layer.setAttribute('role','status');
     layer.setAttribute('aria-live','polite');
-    layer.innerHTML='<div class="ns-handoff-scene" aria-hidden="true"><i class="ns-handoff-object"></i><i class="ns-handoff-object"></i><i class="ns-handoff-object"></i><i class="ns-handoff-object"></i><i class="ns-handoff-object"></i><i class="ns-handoff-object"></i></div><div class="ns-handoff-center"><div class="ns-handoff-check">✓</div><strong>Login Successful</strong><span>Welcome to your NEET Society</span><div class="ns-handoff-caption">Preparing your dashboard</div></div>';
+    layer.innerHTML='<div class="ns-ocean-sky" aria-hidden="true"><i class="ns-falling-star"></i><i class="ns-falling-star"></i><i class="ns-falling-star"></i><i class="ns-falling-star"></i><div class="ns-jelly ns-jelly-one"><div class="ns-jelly-cap"></div><div class="ns-jelly-tentacles"><i></i><i></i><i></i><i></i></div></div><div class="ns-jelly ns-jelly-two"><div class="ns-jelly-cap"></div><div class="ns-jelly-tentacles"><i></i><i></i><i></i><i></i></div></div><div class="ns-jelly ns-jelly-three"><div class="ns-jelly-cap"></div><div class="ns-jelly-tentacles"><i></i><i></i><i></i><i></i></div></div></div><div class="ns-handoff-center"><div class="ns-handoff-check">✓</div><strong>Login Successful</strong><span>Welcome to your NEET Society</span><div class="ns-handoff-caption">Preparing your dashboard</div><div class="ns-handoff-progress"><i></i></div></div>';
     document.body.appendChild(layer);
     requestAnimationFrame(function(){layer.classList.add('active')});
   }
