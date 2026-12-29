@@ -15,5 +15,8 @@ This folder stores chapter-wise CBT-import batches. Each block follows the Admin
 - AIPMT 2002 Physics: Projectile Motion — 2 adapted concept questions
 - AIPMT 2002 Physics: Laws of Motion — 2 adapted concept questions
 - AIPMT 2002 Physics: Rotational Motion — 1 adapted concept question
+- AIPMT 2002 Physics: Thermodynamics & Waves — 2 adapted concept questions
+- AIPMT 2002 Chemistry: Basic Concepts / Mole Concept — 2 adapted concept questions
+- AIPMT 2002 Biology: Cell membrane & nucleolus — 2 adapted concept questions
 
 Reference index: https://www.neet-ug.com/archive/aipmt-2002/
