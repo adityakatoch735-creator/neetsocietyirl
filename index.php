@@ -103,6 +103,22 @@ body.visitor-home{margin:0;background:var(--v-paper);color:var(--v-ink);font-fam
 @media(prefers-reduced-motion:reduce){.visitor-home,.visitor-home *{animation:none!important;transition:none!important}.v-reveal-ready .v-feature,.v-reveal-ready .v-subject,.v-reveal-ready .v-step,.v-reveal-ready .v-section-head,.v-reveal-ready .v-cta,.v-reveal-ready .v-faq details{opacity:1;transform:none}}
 
 
+/* Soft premium portal transition — no red curtain */
+#ns-soft-transition{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;background:rgba(12,24,17,.18);backdrop-filter:blur(0);-webkit-backdrop-filter:blur(0);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .22s ease,backdrop-filter .35s ease,visibility .22s ease}
+#ns-soft-transition.ns-soft-active{opacity:1;visibility:visible;backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
+#ns-soft-transition:before{content:"";position:absolute;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,#b9edc9 0%,#5abf7c55 42%,transparent 72%);transform:scale(.35);opacity:0;transition:transform .65s cubic-bezier(.16,1,.3,1),opacity .25s}
+#ns-soft-transition.ns-soft-active:before{transform:scale(5.5);opacity:.9}
+.ns-soft-card{position:relative;display:flex;align-items:center;gap:13px;padding:15px 21px;border:1px solid #ffffffb8;border-radius:18px;background:#fffdf2ed;box-shadow:0 18px 60px #15291d30;transform:translateY(12px) scale(.96);opacity:0;transition:transform .38s cubic-bezier(.16,1,.3,1),opacity .25s}
+.ns-soft-active .ns-soft-card{transform:translateY(0) scale(1);opacity:1}
+.ns-soft-mark{width:39px;height:39px;border-radius:13px;display:grid;place-items:center;color:#fff;font-weight:900;font-size:18px;background:linear-gradient(145deg,#2eb66c,#12683d);box-shadow:0 6px 17px #16864d45;animation:ns-soft-pulse 1s ease-in-out infinite alternate}
+@keyframes ns-soft-pulse{to{transform:scale(1.08);box-shadow:0 8px 23px #16864d66}}
+.ns-soft-copy strong{display:block;color:#203326;font-size:13px;letter-spacing:-.02em}
+.ns-soft-copy span{display:block;color:#718074;font-size:10px;margin-top:3px}
+.ns-soft-line{height:2px;width:100%;position:absolute;bottom:0;left:0;overflow:hidden;border-radius:0 0 18px 18px;background:#e5eee5}
+.ns-soft-line:after{content:"";display:block;width:38%;height:100%;background:linear-gradient(90deg,#37b96f,#e1bb66);animation:ns-soft-load .75s ease-in-out infinite}
+@keyframes ns-soft-load{from{transform:translateX(-110%)}to{transform:translateX(290%)}}
+@media(prefers-reduced-motion:reduce){#ns-soft-transition,#ns-soft-transition:before,.ns-soft-card,.ns-soft-mark,.ns-soft-line:after{transition:none!important;animation:none!important}}
+
 </style>
 HTML;
 require __DIR__ . '/partials/head.php';
@@ -261,6 +277,27 @@ require __DIR__ . '/partials/head.php';
 </script>
 
 <script src="<?= e(url('assets/js/app.js')) ?>?v=6" defer></script>
+
+
+<script>
+(function(){
+  var overlay=document.createElement('div');
+  overlay.id='ns-soft-transition';
+  overlay.setAttribute('aria-hidden','true');
+  overlay.innerHTML='<div class="ns-soft-card"><div class="ns-soft-mark">N</div><div class="ns-soft-copy"><strong>Opening your study space</strong><span>Getting your next chapter ready…</span></div><div class="ns-soft-line"></div></div>';
+  document.body.appendChild(overlay);
+  document.querySelectorAll('a.v-btn[href*="/portal/"]').forEach(function(link){
+    link.addEventListener('click',function(event){
+      if(event.defaultPrevented||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||link.target==='_blank')return;
+      var dest=link.href;
+      if(!dest||dest.indexOf(location.origin)!==0)return;
+      event.preventDefault();
+      overlay.classList.add('ns-soft-active');
+      window.setTimeout(function(){location.assign(dest)},850);
+    });
+  });
+})();
+</script>
 
 </body>
 </html>
