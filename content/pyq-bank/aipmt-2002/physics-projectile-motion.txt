@@ -1,0 +1,27 @@
+1. Two balls start from the same balcony at the same instant. One is released from rest, while the other is launched horizontally. Neglecting air resistance, which statement is correct?
+(A) The released ball lands first
+(B) The horizontally launched ball lands first
+(C) Both reach the ground at the same time
+(D) Their landing speeds must be equal
+Ans: C
+Why: Their initial vertical velocities and vertical accelerations are identical. Horizontal motion does not affect the time taken to fall.
+Src: AIPMT 2002 (adapted)
+Code: Physics Q1
+Diff: Easy
+Importance: Standard
+Verify: Unverified
+URL: https://www.neet-ug.com/archive/aipmt-2002/
+
+2. A stone is projected horizontally from a cliff. At the instant it reaches the ground, which component of its velocity has changed due to gravity?
+(A) Horizontal component only
+(B) Vertical component only
+(C) Both components equally
+(D) Neither component
+Ans: B
+Why: With air resistance neglected, gravity acts vertically. The horizontal component remains constant while the downward vertical component increases.
+Src: AIPMT 2002 concept (adapted)
+Code: Physics related concept
+Diff: Easy
+Importance: Standard
+Verify: Unverified
+URL: https://www.neet-ug.com/archive/aipmt-2002/
