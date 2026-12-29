@@ -1,0 +1,27 @@
+1. According to the fluid-mosaic model, which arrangement is characteristic of a typical plasma membrane?
+(A) A phospholipid bilayer with proteins embedded in or associated with it
+(B) A continuous protein bilayer with phospholipids on the outside
+(C) A carbohydrate bilayer separating two protein sheets
+(D) A single phospholipid layer with all proteins restricted to the centre
+Ans: A
+Why: The membrane consists of a phospholipid bilayer. Proteins are embedded in the bilayer or associated with its surfaces, producing the fluid-mosaic arrangement.
+Src: AIPMT 2002, Biology Q1 (concept adapted)
+Code: Biology Q1
+Diff: Easy
+Importance: Standard
+Verify: Unverified
+URL: https://www.neet-ug.com/archive/aipmt-2002/
+
+2. In a eukaryotic cell, which structure is the main site where rRNA is transcribed and ribosomal subunits begin assembling?
+(A) Golgi apparatus
+(B) Nucleolus
+(C) Smooth endoplasmic reticulum
+(D) Centrosome
+Ans: B
+Why: The nucleolus is the major site of rRNA synthesis and early ribosomal-subunit assembly. Ribosomal proteins are made in the cytoplasm and imported into the nucleus.
+Src: AIPMT 2002, Biology Q2 (concept adapted)
+Code: Biology Q2
+Diff: Easy
+Importance: Standard
+Verify: Unverified
+URL: https://www.neet-ug.com/archive/aipmt-2002/
