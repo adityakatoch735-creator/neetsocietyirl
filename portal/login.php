@@ -19,6 +19,77 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 $PAGE_TITLE = 'Sign in to the portal';
 $BODY_CLASS = 'dark-canvas';
+$EXTRA_HEAD = <<<'HTML'
+
+<style>
+/* Match the public homepage: warm paper, living green and soft gold */
+body.dark-canvas{background:#f5f0e5!important;color:#20231d}
+.auth-new-shell{background:linear-gradient(125deg,#f7f2e8,#edf3e9 48%,#f5efe4);background-size:220% 220%;animation:login-page-wash 18s ease-in-out infinite}
+@keyframes login-page-wash{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+.auth-new-main{position:relative;isolation:isolate;background:transparent}
+.auth-new-main:before{content:"";position:absolute;z-index:-1;width:430px;height:430px;left:-230px;top:15%;border-radius:50%;background:radial-gradient(circle,#bce8c7a8,transparent 70%);filter:blur(8px);animation:login-orb 13s ease-in-out infinite alternate;pointer-events:none}
+@keyframes login-orb{to{transform:translate(45px,-25px) scale(1.12)}}
+.auth-new-logo .mark{background:linear-gradient(135deg,#1b9655,#11663d)!important;color:#fff!important;box-shadow:0 8px 20px #16864d26}
+.auth-new-logo b{color:#20231d!important}
+.auth-new-logo span:not(.mark){color:#16864d!important}
+.auth-back-link{color:#6d7168!important;transition:color .2s ease}
+.auth-back-link:hover{color:#16864d!important}
+.auth-kicker{color:#16864d!important}
+.auth-kicker i{background:#269e5b!important;box-shadow:0 0 0 4px #dcefe0!important}
+.auth-new-heading h1{color:#20231d!important}
+.auth-new-heading h1 em{background:linear-gradient(100deg,#13824a,#43b96f,#d59c43,#13824a);background-size:250% auto;background-clip:text;-webkit-background-clip:text;color:transparent!important;animation:login-text-flow 7s linear infinite}
+@keyframes login-text-flow{to{background-position:250% center}}
+.auth-new-heading>p{color:#6d7168!important}
+.auth-new-form-card{background:rgba(255,253,248,.88)!important;border:1px solid #e5dfd1!important;border-radius:24px!important;box-shadow:0 22px 65px #465b3914!important;backdrop-filter:blur(12px)}
+.auth-form-step{color:#16864d!important}
+.auth-form-heading h2{color:#20231d!important}
+.auth-secure-mark{background:#e8f2e7!important;color:#16864d!important}
+.auth-new-form label{color:#454b40!important}
+.auth-new-form .field{background:#fffdf8!important;border:1px solid #dedfd4!important;color:#20231d!important}
+.auth-new-form .field:focus{border-color:#249b59!important;box-shadow:0 0 0 3px #1d9a571a!important}
+.auth-new-form .field::placeholder{color:#9a9d91!important}
+.auth-form-meta{color:#777d70!important}
+.auth-check-dot{background:#269e5b!important}
+.auth-form-meta a,.auth-new-foot a{color:#16864d!important}
+.auth-new-form .auth-submit{background:linear-gradient(110deg,#16864d,#2eae68,#16864d)!important;background-size:200% 100%!important;box-shadow:0 10px 24px #16864d2b!important;border:0!important;transition:background-position .5s ease,transform .2s ease,box-shadow .3s ease!important}
+.auth-new-form .auth-submit:hover{background-position:100% 0!important;box-shadow:0 14px 28px #16864d38!important;transform:translateY(-2px)!important}
+.auth-new-divider{color:#8b9084!important}
+.auth-new-divider:before,.auth-new-divider:after{background:#e5dfd1!important}
+.auth-google-button{background:#fffdf8!important;border:1px solid #e5dfd1!important;color:#333b32!important;transition:background .2s ease,border-color .2s ease,transform .2s ease}
+.auth-google-button:hover{background:#edf5eb!important;border-color:#afd3b4!important;transform:translateY(-1px)}
+.auth-new-foot{color:#747b6e!important}
+.auth-privacy-note{color:#8b9084!important}
+.auth-new-bottom{color:#858b7e!important}
+.auth-new-aside{background:radial-gradient(ellipse at 78% 18%,#a7dcb44d,transparent 36%),linear-gradient(145deg,#e8f2e7 0%,#dcebd8 48%,#f0e8d7 100%)!important;color:#202b22!important;overflow:hidden}
+.auth-new-aside:before{opacity:.22!important;background-image:radial-gradient(#4d9d6c 0.7px,transparent .7px)!important}
+.auth-aside-orbit{border-color:#43895c30!important}
+.auth-orbit-one,.auth-orbit-two{animation:login-orbit 18s linear infinite}
+.auth-orbit-two{animation-direction:reverse}
+@keyframes login-orbit{to{transform:rotate(360deg)}}
+.auth-aside-top{color:#477b58!important}
+.auth-live-dot{background:#249b59!important;box-shadow:0 0 0 5px #249b591a!important;animation:login-pulse 2.5s ease-in-out infinite}
+@keyframes login-pulse{50%{box-shadow:0 0 0 9px #249b590c!important}}
+.auth-emblem{background:linear-gradient(145deg,#16864d,#105f39)!important;border:1px solid #ffffff9c!important;box-shadow:0 16px 38px #1d77432e!important}
+.auth-emblem span{color:#fff!important}
+.auth-emblem i{color:#d5edb9!important}
+.auth-aside-label{color:#16864d!important}
+.auth-aside-center h2{color:#202b22!important}
+.auth-aside-center h2 em{background:linear-gradient(100deg,#16864d,#4aaf70,#b78b43);background-size:200% auto;background-clip:text;-webkit-background-clip:text;color:transparent!important;animation:login-text-flow 8s linear infinite}
+.auth-aside-center>p{color:#5e6d60!important}
+.auth-feature-list{border-color:#a9c9ad!important}
+.auth-feature-list>div{border-color:#b7d1b8!important;transition:padding .25s ease,background .25s ease}
+.auth-feature-list>div:hover{padding-left:9px;padding-right:9px;background:#ffffff70;border-radius:12px}
+.auth-feature-icon{border-color:#9dc5a5!important;color:#16864d!important;background:#ffffff70}
+.auth-feature-list b{color:#263c2c!important}
+.auth-feature-list small{color:#68796a!important}
+.auth-feature-arrow{color:#16864d!important}
+.auth-aside-bottom{color:#5b8063!important}
+.auth-aside-bottom span:nth-child(2){color:#b18742!important}
+@media(max-width:900px){.auth-new-aside{display:none!important}}
+@media(prefers-reduced-motion:reduce){.auth-new-shell,.auth-new-shell *{animation:none!important;transition:none!important}}
+</style>
+
+HTML;
 require __DIR__ . '/../partials/head.php';
 ?>
 <main class="auth-shell auth-new-shell">
