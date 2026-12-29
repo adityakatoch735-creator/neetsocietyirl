@@ -18,6 +18,21 @@ $USER = require_admin();
 $chapters = q_all('SELECT c.id, c.code, c.name, s.name sname FROM chapters c JOIN subjects s ON s.id = c.subject_id ORDER BY s.sort_order, c.sort_order');
 $sel = (int) ($_POST['chapter_id'] ?? $_GET['chapter'] ?? 0);
 
+// Repository-backed PYQ batches. Only files inside content/pyq-bank are exposed;
+// the admin still chooses the destination chapter before importing.
+$bankRoot = dirname(__DIR__, 2) . '/content/pyq-bank';
+$batchFiles = glob($bankRoot . '/*/*.txt') ?: [];
+$batchOptions = [];
+$batchPayload = '';
+$batchFile = basename((string) ($_GET['batch'] ?? ''));
+foreach ($batchFiles as $path) {
+    $name = basename($path);
+    $batchOptions[$name] = substr($path, strlen($bankRoot) + 1);
+    if ($batchFile !== '' && $name === $batchFile && realpath($path) && str_starts_with(realpath($path), realpath($bankRoot) . DIRECTORY_SEPARATOR)) {
+        $batchPayload = (string) file_get_contents($path);
+    }
+}
+
 $parsed = [];
 $errors = [];
 $made = 0;
@@ -140,6 +155,21 @@ $ADMIN = ['type' => 'questions'];
 require __DIR__ . '/_top.php';
 ?>
 <div class="card-form">
+  <div class="panel-head"><h3>Load a committed PYQ batch</h3></div>
+  <form method="get" class="form" style="margin-bottom:18px">
+    <label>Batch file
+      <select class="field" name="batch" required>
+        <option value="">— choose a repository batch —</option>
+        <?php foreach ($batchOptions as $file => $relative): ?>
+          <option value="<?= e($file) ?>" <?= $batchFile === $file ? 'selected' : '' ?>><?= e($relative) ?></option>
+        <?php endforeach; ?>
+      </select>
+    </label>
+    <input type="hidden" name="chapter" value="<?= (int) $sel ?>">
+    <button class="btn btn-ghost" type="submit">Load batch into editor</button>
+    <div class="tiny muted">Loading only fills the editor. Nothing is added to the live question bank until you review the chapter and press “Parse and add”.</div>
+  </form>
+  <?php if ($batchPayload !== ''): ?><div class="alert ok">Batch loaded: <?= e($batchOptions[$batchFile] ?? $batchFile) ?>. Select the correct destination chapter below, review the questions, then import.</div><?php endif; ?>
   <form method="post" class="form">
     <?= csrf_field() ?>
     <div class="form-2">
@@ -161,7 +191,7 @@ require __DIR__ . '/_top.php';
       </label>
     </div>
     <label>Paste your questions
-      <textarea class="field" name="payload" rows="16" placeholder="<?= e($sample) ?>" style="min-height:320px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px"><?= e((string) ($_POST['payload'] ?? '')) ?></textarea>
+      <textarea class="field" name="payload" rows="16" placeholder="<?= e($sample) ?>" style="min-height:320px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px"><?= e((string) ($_POST['payload'] ?? $batchPayload)) ?></textarea>
     </label>
     <div class="tiny muted">
       Separate questions with a blank line. Lines starting <b>(A)…(D)</b> are options, <b>Ans:</b> is the key,
