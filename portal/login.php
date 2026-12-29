@@ -1,18 +1,18 @@
 <?php
 require_once __DIR__ . '/../includes/bootstrap.php';
 require_once __DIR__ . '/../includes/firebase.php';
-if (is_logged_in()) { redirect('portal/roadmap.php'); }
+$AUTH_REDIRECT = is_logged_in() ? url('portal/roadmap.php') : '';
 
 $ERR = '';
 $email = '';
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$AUTH_REDIRECT) {
     csrf_check();
     $email = (string) ($_POST['email'] ?? '');
     [$ok, $res] = attempt_login($email, (string) ($_POST['password'] ?? ''));
     if ($ok) {
         $to = $_SESSION['after_login'] ?? 'portal/roadmap.php';
         unset($_SESSION['after_login']);
-        redirect($to);
+        $AUTH_REDIRECT = url($to);
     }
     $ERR = $res;
 }
@@ -207,12 +207,15 @@ if (firebase_enabled()):
   window.neetShowDashboardHandoff=showHandoff;
   var form=document.getElementById('authForm');
   if(!form||window.NEET_FIREBASE_CONFIG)return;
-  form.addEventListener('submit',function(event){
-    if(!form.checkValidity())return;
-    event.preventDefault();
-    showHandoff();
-    window.setTimeout(function(){HTMLFormElement.prototype.submit.call(form)},850);
-  });
+  /* Legacy PHP login: the server renders this handoff only after credentials succeed. */
 })();
 </script>
+<?php if ($AUTH_REDIRECT): ?>
+<script>
+(function(){
+  window.neetShowDashboardHandoff?.();
+  window.setTimeout(function(){window.location.replace(<?= json_encode($AUTH_REDIRECT, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT) ?>)},850);
+})();
+</script>
+<?php endif; ?>
 <?php require __DIR__ . '/../partials/footer.php'; ?>
