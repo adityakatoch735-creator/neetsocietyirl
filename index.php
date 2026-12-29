@@ -72,6 +72,36 @@ body.visitor-home{margin:0;background:var(--v-paper);color:var(--v-ink);font-fam
 @media(max-width:900px){.v-navlinks{display:none}.v-hero{grid-template-columns:1fr;gap:20px;padding-top:58px}.v-showcase{min-height:390px}.v-feature-grid,.v-subject-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.v-wrap{width:min(100% - 30px,1180px)}.v-nav{height:68px}.v-brand{font-size:17px}.v-actions .v-btn-outline{display:none}.v-actions .v-btn{padding:10px 14px}.v-hero{padding:48px 0 35px}.v-hero h1{font-size:48px}.v-lead{font-size:14px}.v-showcase{min-height:340px}.v-orbit{width:280px;height:280px;right:0}.v-board{padding:19px;transform:none}.v-board h3{font-size:21px}.v-float{left:0;bottom:5px}.v-stats{grid-template-columns:repeat(2,1fr);row-gap:18px}.v-stat:nth-child(2){border:0}.v-stat:nth-child(3){padding-left:0}.v-section{padding:58px 0}.v-feature-grid,.v-subject-grid{grid-template-columns:1fr 1fr;gap:9px}.v-feature,.v-subject{padding:16px}.v-feature{min-height:190px}.v-feature h3{font-size:14px}.v-feature p{font-size:11px}.v-subject h3{font-size:14px}.v-steps{grid-template-columns:1fr;gap:3px}.v-cta{padding:29px 22px;display:block}.v-cta .v-btn{margin-top:8px}.v-footer-top{display:block}.v-footer-links{margin-top:20px}}
 @media(prefers-reduced-motion:reduce){.visitor-home *{scroll-behavior:auto!important;transition:none!important}}
+
+/* Living colour layer */
+.visitor-home{background:linear-gradient(125deg,#f7f2e8 0%,#f1f3e7 42%,#f5efe4 100%);background-size:220% 220%;animation:v-page-wash 18s ease-in-out infinite}
+@keyframes v-page-wash{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.v-hero{position:relative;isolation:isolate}
+.v-hero:before{content:"";position:absolute;z-index:-1;width:420px;height:420px;left:-210px;top:-90px;border-radius:50%;background:radial-gradient(circle,#bce8c7a6 0%,#bce8c700 70%);filter:blur(8px);animation:v-orb-drift 12s ease-in-out infinite alternate;pointer-events:none}
+.v-hero:after{content:"";position:absolute;z-index:-1;width:360px;height:360px;right:-100px;bottom:-100px;border-radius:50%;background:radial-gradient(circle,#f2d7a5a8 0%,#f2d7a500 70%);filter:blur(10px);animation:v-orb-drift 15s ease-in-out infinite alternate-reverse;pointer-events:none}
+@keyframes v-orb-drift{from{transform:translate3d(0,0,0) scale(.92)}to{transform:translate3d(35px,-22px,0) scale(1.12)}}
+.v-hero h1 em{background:linear-gradient(100deg,#13824a 0%,#43b96f 35%,#d59c43 68%,#13824a 100%);background-size:250% auto;background-clip:text;-webkit-background-clip:text;color:transparent;animation:v-text-flow 7s linear infinite}
+@keyframes v-text-flow{to{background-position:250% center}}
+.v-orbit{background:linear-gradient(135deg,#dcebd8 0%,#e9dfc6 48%,#d2e8d8 100%);background-size:200% 200%;animation:v-orbit-colour 10s ease-in-out infinite alternate}
+@keyframes v-orbit-colour{from{background-position:0% 50%}to{background-position:100% 50%}}
+.v-board{transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s ease}
+.v-board:hover{transform:translateY(-7px) rotate(0deg);box-shadow:0 34px 80px #3a39252b}
+.v-btn-green{background:linear-gradient(110deg,#16864d,#2eae68,#16864d);background-size:200% 100%;transition:background-position .5s ease,transform .2s ease,box-shadow .3s ease}
+.v-btn-green:hover{background-position:100% 0;box-shadow:0 10px 25px #1d9a5740}
+.v-feature,.v-subject{position:relative;overflow:hidden;transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease,background-color .28s ease}
+.v-feature:before,.v-subject:before{content:"";position:absolute;inset:0 100% 0 0;background:linear-gradient(110deg,#dff2df99,#f7e8c766);transition:inset .45s ease;pointer-events:none}
+.v-feature:hover:before,.v-subject:hover:before{inset:0}
+.v-feature:hover,.v-subject:hover{border-color:#a9d7b4;box-shadow:0 18px 36px #356a421c}
+.v-feature>* ,.v-subject>*{position:relative;z-index:1}
+.v-feature-icon,.v-subject-icon{transition:transform .3s ease,background-color .3s ease}
+.v-feature:hover .v-feature-icon,.v-subject:hover .v-subject-icon{transform:rotate(-7deg) scale(1.08)}
+.v-kicker:before{animation:v-kicker-pulse 2.8s ease-in-out infinite}
+@keyframes v-kicker-pulse{0%,100%{opacity:.55;transform:scaleX(.8);transform-origin:left}50%{opacity:1;transform:scaleX(1.35);transform-origin:left}}
+.v-stat b{background:linear-gradient(100deg,#20231d,#198b50,#b47b2e);background-size:220% auto;background-clip:text;-webkit-background-clip:text;color:transparent;animation:v-text-flow 12s linear infinite}
+.v-reveal-ready .v-feature,.v-reveal-ready .v-subject,.v-reveal-ready .v-step,.v-reveal-ready .v-section-head,.v-reveal-ready .v-cta,.v-reveal-ready .v-faq details{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.75,.2,1)}
+.v-reveal-ready .v-feature.v-visible,.v-reveal-ready .v-subject.v-visible,.v-reveal-ready .v-step.v-visible,.v-reveal-ready .v-section-head.v-visible,.v-reveal-ready .v-cta.v-visible,.v-reveal-ready .v-faq details.v-visible{opacity:1;transform:translateY(0)}
+@media(prefers-reduced-motion:reduce){.visitor-home,.visitor-home *{animation:none!important;transition:none!important}.v-reveal-ready .v-feature,.v-reveal-ready .v-subject,.v-reveal-ready .v-step,.v-reveal-ready .v-section-head,.v-reveal-ready .v-cta,.v-reveal-ready .v-faq details{opacity:1;transform:none}}
+
 </style>
 HTML;
 require __DIR__ . '/partials/head.php';
@@ -215,6 +245,20 @@ require __DIR__ . '/partials/head.php';
     <div class="v-footer-bottom">© <?= date('Y') ?> <?= e(cfg('brand.name') . cfg('brand.suffix')) ?> · Independent student initiative. Not affiliated with NTA. Syllabus weightage figures are approximate.</div>
   </div>
 </footer>
-<script src="<?= e(url('assets/js/app.js')) ?>?v=5" defer></script>
+
+<script>
+(function(){
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var items=document.querySelectorAll('.v-feature,.v-subject,.v-step,.v-section-head,.v-cta,.v-faq details');
+  if(!('IntersectionObserver' in window)){items.forEach(function(el){el.classList.add('v-visible')});return}
+  document.documentElement.classList.add('v-reveal-ready');
+  var observer=new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add('v-visible');observer.unobserve(entry.target)}});
+  },{threshold:.12,rootMargin:'0px 0px -35px 0px'});
+  items.forEach(function(el){observer.observe(el)});
+})();
+</script>
+
+<script src="<?= e(url('assets/js/app.js')) ?>?v=6" defer></script>
 </body>
 </html>
