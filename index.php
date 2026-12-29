@@ -103,51 +103,6 @@ body.visitor-home{margin:0;background:var(--v-paper);color:var(--v-ink);font-fam
 @media(prefers-reduced-motion:reduce){.visitor-home,.visitor-home *{animation:none!important;transition:none!important}.v-reveal-ready .v-feature,.v-reveal-ready .v-subject,.v-reveal-ready .v-step,.v-reveal-ready .v-section-head,.v-reveal-ready .v-cta,.v-reveal-ready .v-faq details{opacity:1;transform:none}}
 
 
-
-/* NEET Society — futuristic science direction */
-:root{--v-ink:#eef4ff;--v-muted:#a6b4cc;--v-paper:#070b18;--v-white:#101a30;--v-green:#69e7c0;--v-green-dark:#8bf3d2;--v-line:#263652;--v-soft:#132b3b}
-html{scroll-behavior:smooth}
-body.visitor-home{background:#070b18;color:#eef4ff;background-image:radial-gradient(ellipse at 12% 8%,#12334a 0,transparent 34%),radial-gradient(ellipse at 88% 28%,#251b50 0,transparent 33%),linear-gradient(180deg,#070b18 0%,#0a1122 55%,#080d1b 100%);background-attachment:fixed}
-.visitor-home:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.24;background-image:linear-gradient(#7890b018 1px,transparent 1px),linear-gradient(90deg,#7890b018 1px,transparent 1px);background-size:52px 52px;mask-image:linear-gradient(to bottom,black,transparent 82%)}
-.v-nav{border-color:#263652;background:#080e1dcc;backdrop-filter:blur(18px)}
-.v-brand{color:#f4f8ff}.v-brand-mark{background:linear-gradient(135deg,#65e8c2,#6c9eff);color:#07121e;box-shadow:0 0 28px #65e8c255}
-.v-navlinks{color:#aab9d0}.v-navlinks a:hover,.v-footer-links a:hover{color:#72ebc7}
-.v-btn{border-radius:12px}.v-btn-green{background:linear-gradient(110deg,#63e5bf,#7da9ff);color:#07121e;box-shadow:0 8px 30px #62e6c02b}.v-btn-green:hover{background:linear-gradient(110deg,#8cf5d6,#9dbdff);box-shadow:0 10px 35px #62e6c055}
-.v-btn-outline{border-color:#344765;color:#e8f0ff;background:#101a2b99}.v-btn-outline:hover{border-color:#70e9c7;background:#14263a}
-.v-hero{padding-top:92px;padding-bottom:72px;gap:40px}
-.v-kicker{color:#75eac8;letter-spacing:.16em}.v-kicker:before{background:#75eac8;box-shadow:0 0 14px #75eac8}
-.v-hero h1{color:#f4f7ff;font-size:clamp(50px,6.7vw,86px);letter-spacing:-.078em}
-.v-hero h1 em{background:linear-gradient(100deg,#6debc5,#78aaff 48%,#c39aff);background-size:200% auto;background-clip:text;-webkit-background-clip:text;color:transparent}
-.v-lead{color:#aab8cf}.v-note{color:#8092ad}
-.v-showcase{min-height:470px}
-.v-orbit{width:390px;height:390px;right:1%;top:4%;background:radial-gradient(circle at 35% 35%,#245d75 0,#172c50 45%,#171638 75%,#0d1429 100%);border:1px solid #6e9bd933;box-shadow:0 0 90px #3868b333,inset 0 0 70px #5c9ed022}
-.v-orbit:before,.v-orbit:after{content:"";position:absolute;inset:10%;border:1px solid #8bb9f333;border-radius:50%;transform:rotateX(68deg) rotateZ(-25deg)}.v-orbit:after{inset:0;transform:rotateX(68deg) rotateZ(35deg)}
-.v-board{background:linear-gradient(145deg,#15233bdf,#0d172bdc);border:1px solid #7899c044;border-radius:24px;box-shadow:0 30px 90px #0008,0 0 45px #4a91bd18;backdrop-filter:blur(18px);transform:rotate(1deg)}
-.v-board-top{color:#a5b7d2}.v-board-tag{background:#143d3b;color:#7af0cc;border:1px solid #4edbb333}
-.v-board h3{color:#f3f7ff}.v-board-sub{color:#9aabc5}.v-progress{background:#263752}.v-progress span{background:linear-gradient(90deg,#5ee4c0,#78aaff);box-shadow:0 0 18px #69e7c077}
-.v-task{border-color:#293b58}.v-task-icon{background:#1b3550;color:#86dfff;border:1px solid #4d82a333}.v-task strong{color:#e8f1ff}.v-task small{color:#91a4c0}.v-task .v-check{color:#72eac6}.v-board-foot{color:#9aabc5}.v-board-foot b{color:#73e9c6!important}
-.v-float{background:#101c31;border:1px solid #54749b66;color:#9fb1cb;box-shadow:0 18px 50px #0008}.v-float b{color:#72eac6}
-.v-stats{border-color:#263652}.v-stat{border-color:#263652}.v-stat b{color:#f0f5ff;background:none;-webkit-text-fill-color:initial}.v-stat span{color:#91a3be}
-.v-section{position:relative}.v-section-head h2{color:#f0f5ff}.v-section-head p{color:#9eafc8}
-.v-feature{background:linear-gradient(145deg,#14213a,#0d172a);border:1px solid #2a3d5c;border-radius:20px;box-shadow:0 16px 45px #0002}
-.v-feature-icon{background:#173b4a;color:#76eacb;border:1px solid #4fbea033}.v-feature h3{color:#f0f5ff}.v-feature p{color:#9aacc6}
-.v-feature:before,.v-subject:before{background:linear-gradient(110deg,#244b61aa,#302c5c77)}
-.v-feature:hover,.v-subject:hover{border-color:#65dcb9;box-shadow:0 18px 45px #0006,0 0 25px #5ce4bd14}
-.v-subject-section{background:linear-gradient(180deg,#0c1425,#0a1120);border-color:#263652}
-.v-subject{background:linear-gradient(145deg,#17243c,#101a2d);border-color:#2a3d5c;color:#eef4ff}
-.v-subject p{color:#9aacc6}.v-arrow{color:#70e9c7}
-.v-step{border-color:#2a3d5c}.v-step h3{color:#edf4ff}.v-step p{color:#9aacc6}
-.v-cta{background:radial-gradient(ellipse at 85% 10%,#234c65,#17213a 55%,#111a2e);border:1px solid #52769a66;box-shadow:0 24px 80px #0005}
-.v-cta p{color:#b0bfd4}.v-faq details{border-color:#293b58}.v-faq summary{color:#edf4ff}.v-faq p{color:#9aacc6}
-.v-footer{background:#060b16;border-top:1px solid #263652}.v-footer p{color:#9aacc6}.v-footer-links a{color:#c1cce0}.v-footer-bottom{border-color:#263652;color:#7f91ad}
-.v-section-head{position:relative}
-@keyframes v-nebula-drift{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(18px,-18px,0)}}
-.v-hero:before{background:radial-gradient(circle,#1c9c8b55 0%,transparent 70%);animation:v-nebula-drift 12s ease-in-out infinite}
-.v-hero:after{background:radial-gradient(circle,#6d5bc455 0%,transparent 70%);animation:v-nebula-drift 16s ease-in-out infinite reverse}
-.v-feature,.v-subject{transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
-@media(max-width:560px){.v-hero{padding-top:56px}.v-showcase{min-height:365px}.v-orbit{width:290px;height:290px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-
 </style>
 HTML;
 require __DIR__ . '/partials/head.php';
