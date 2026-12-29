@@ -6,7 +6,7 @@ $NAV = [
     'roadmap'   => ['portal/roadmap.php',  'Progress Roadmap',   'layers'],
     'curriculum' => ['portal/curriculum.php', '2027 Curriculum', 'book-open'],
     'notes'     => ['portal/notes.php',    'Notes',      'book'],
-    'dashboard' => ['portal/dashboard.php','My Progress','chart'],
+    'dashboard' => ['portal/dashboard.php','My Progress','chart'],\n    'mistakes' => ['portal/mistake-book.php','Mistake Book','book-marked'],
     'cbt'        => ['portal/cbt.php', 'CBT Examinations', 'clipboard-check'],
     'flashcards' => ['portal/flashcards.php', 'Visual Flashcards', 'spark'],
     'profile'   => ['portal/profile.php',  'Profile',    'user'],
