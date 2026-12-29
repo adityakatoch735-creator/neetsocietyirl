@@ -1,0 +1,27 @@
+1. A 12 kg crate rests on a horizontal floor. The coefficient of kinetic friction is 0.25. A horizontal force of 60 N pulls it, and take g = 10 m/s². What is its acceleration?
+(A) 1.0 m/s²
+(B) 2.5 m/s²
+(C) 3.5 m/s²
+(D) 5.0 m/s²
+Ans: B
+Why: Normal reaction = mg = 120 N. Kinetic friction = μN = 30 N. Net force = 60 − 30 = 30 N, so a = F/m = 30/12 = 2.5 m/s².
+Src: AIPMT 2002 (adapted)
+Code: Physics Q2
+Diff: Intermediate
+Importance: Standard
+Verify: Unverified
+URL: https://www.neet-ug.com/archive/aipmt-2002/
+
+2. An elevator carrying an 800 kg load accelerates upward at 1.5 m/s². Taking g = 10 m/s², what is the cable tension?
+(A) 6,800 N
+(B) 8,000 N
+(C) 9,200 N
+(D) 10,800 N
+Ans: C
+Why: For upward acceleration, T − mg = ma. Therefore T = m(g + a) = 800(10 + 1.5) = 9,200 N.
+Src: AIPMT 2002 (adapted)
+Code: Physics Q4
+Diff: Easy
+Importance: Standard
+Verify: Unverified
+URL: https://www.neet-ug.com/archive/aipmt-2002/
