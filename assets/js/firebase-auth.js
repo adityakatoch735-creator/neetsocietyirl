@@ -153,11 +153,15 @@ if (config && config.apiKey && form) {
           return;
         }
         showStatus('Securely connecting your NEET Society account…');
+        window.neetShowDashboardHandoff?.();
+        await new Promise(resolve => setTimeout(resolve, 850));
         await postFirebaseSession(credential.user, 'signin');
       } catch (error) {
         const code = String(error?.code || '');
         if (code === 'auth/user-not-found' || code === 'auth/invalid-credential') {
           // Legacy PHP accounts are intentionally kept available during migration.
+          window.neetShowDashboardHandoff?.();
+          await new Promise(resolve => setTimeout(resolve, 850));
           HTMLFormElement.prototype.submit.call(form);
           return;
         }
