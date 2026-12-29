@@ -1,0 +1,13 @@
+1. A student sitting on a freely rotating platform moves closer to its axis. If the external torque on the student-platform system is negligible, which quantity remains conserved?
+(A) Linear momentum
+(B) Angular momentum
+(C) Rotational kinetic energy
+(D) Angular velocity
+Ans: B
+Why: With negligible external torque, total angular momentum is conserved. As the moment of inertia decreases, angular speed increases.
+Src: AIPMT 2002 (adapted)
+Code: Physics Q7
+Diff: Intermediate
+Importance: Standard
+Verify: Unverified
+URL: https://www.neet-ug.com/archive/aipmt-2002/
