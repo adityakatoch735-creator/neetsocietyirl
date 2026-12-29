@@ -143,6 +143,7 @@ if (config && config.apiKey && form) {
       const email = String(form.querySelector('[name="email"]')?.value || '').trim();
       const password = String(form.querySelector('[name="password"]')?.value || '');
       setBusy(true, 'Signing in…');
+      window.neetShowDashboardHandoff?.();
       try {
         const credential = await signInWithEmailAndPassword(auth, email, password);
         await reload(credential.user);
@@ -153,14 +154,12 @@ if (config && config.apiKey && form) {
           return;
         }
         showStatus('Securely connecting your NEET Society account…');
-        window.neetShowDashboardHandoff?.();
         await new Promise(resolve => setTimeout(resolve, 850));
         await postFirebaseSession(credential.user, 'signin');
       } catch (error) {
         const code = String(error?.code || '');
         if (code === 'auth/user-not-found' || code === 'auth/invalid-credential') {
           // Legacy PHP accounts are intentionally kept available during migration.
-          window.neetShowDashboardHandoff?.();
           await new Promise(resolve => setTimeout(resolve, 850));
           HTMLFormElement.prototype.submit.call(form);
           return;
@@ -171,6 +170,7 @@ if (config && config.apiKey && form) {
           'auth/network-request-failed': 'Network connection failed. Check your connection and retry.',
           'auth/invalid-email': 'Enter a valid email address.'
         };
+        document.getElementById('ns-dashboard-handoff')?.remove();
         showStatus(messages[code] || 'Sign in failed. Please check your details and try again.', 'error');
         setBusy(false);
       }
