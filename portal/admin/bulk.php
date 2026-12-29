@@ -36,7 +36,7 @@ function parse_questions(string $text): array
         $b = trim($b);
         if ($b === '') { continue; }
         $lines = preg_split('/\r?\n/', $b);
-        $q = ['question' => '', 'opts' => [], 'correct' => null, 'explanation' => '', 'source' => '', 'difficulty' => 'Intermediate'];
+        $q = ['question' => '', 'opts' => [], 'correct' => null, 'explanation' => '', 'source' => '', 'code' => '', 'difficulty' => 'Intermediate'];
         foreach ($lines as $ln) {
             $t = trim($ln);
             if ($t === '') { continue; }
@@ -53,7 +53,16 @@ function parse_questions(string $text): array
                 $q['explanation'] = trim($m[2]);
                 continue;
             }
-            if (preg_match('/^(diff|difficulty|level)\s*[:.)]\s*(easy|intermediate|medium|difficult|hard)\b/iu', $t, $m)) {\n                $level = strtolower($m[2]);\n                $q['difficulty'] = in_array($level, ['easy'], true) ? 'Easy' : (in_array($level, ['difficult','hard'], true) ? 'Difficult' : 'Intermediate');\n                continue;\n            }\n            if (preg_match('/^(src|source|year|from)\s*[:.)]\s*(.+)$/iu', $t, $m)) {
+            if (preg_match('/^(diff|difficulty|level)\\s*[:.)]\\s*(easy|intermediate|medium|difficult|hard)\\b/iu', $t, $m)) {
+                $level = strtolower($m[2]);
+                $q['difficulty'] = $level === 'easy' ? 'Easy' : (in_array($level, ['difficult', 'hard'], true) ? 'Difficult' : 'Intermediate');
+                continue;
+            }
+            if (preg_match('/^(code|paper|booklet)\\s*[:.)]\\s*(.+)$/iu', $t, $m)) {
+                $q['code'] = trim($m[2]);
+                continue;
+            }
+            if (preg_match('/^(src|source|year|from)\s*[:.)]\s*(.+)$/iu', $t, $m)) {
                 $q['source'] = trim($m[2]);
                 continue;
             }
@@ -105,7 +114,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     'option_a' => $q['opts']['A'], 'option_b' => $q['opts']['B'],
                     'option_c' => $q['opts']['C'], 'option_d' => $q['opts']['D'],
                     'correct_option' => (int) $q['correct'], 'explanation' => $q['explanation'],
-                    'pyq_year' => $q['source'] ?: 'Added by admin', 'pyq_code' => '',
+                    'pyq_year' => $q['source'] ?: 'Added by admin', 'pyq_code' => $q['code'],
                     'difficulty' => $q['difficulty'], 'is_active' => 1, 'created_at' => now(),
                 ]);
                 $made++;
@@ -152,7 +161,7 @@ require __DIR__ . '/_top.php';
     </label>
     <div class="tiny muted">
       Separate questions with a blank line. Lines starting <b>(A)…(D)</b> are options, <b>Ans:</b> is the key,
-      <b>Why:</b> is the explanation, <b>Src:</b> is the year/source. Numbering is optional.
+      <b>Why:</b> is the explanation, <b>Src:</b> is the exam/year, <b>Code:</b> is the paper/booklet code, and <b>Diff:</b> is Easy/Intermediate/Difficult. Numbering is optional.
     </div>
     <?php if ($errors): ?><div class="alert err"><?php foreach ($errors as $er) echo '<div>' . e($er) . '</div>'; ?></div><?php endif; ?>
     <div class="row">
