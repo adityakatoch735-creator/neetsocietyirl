@@ -1,179 +1,220 @@
 <?php
 require_once __DIR__ . '/includes/bootstrap.php';
 touch_site_stat();
-if (is_logged_in()) { /* returning students go straight in */ }
 
 $subjects = get_subjects();
 $totCh = (int) q_val('SELECT COUNT(*) FROM chapters');
 $totLec = (int) q_val('SELECT COUNT(*) FROM lectures');
 $totQ = (int) q_val('SELECT COUNT(*) FROM questions');
 $totU = (int) q_val("SELECT COUNT(*) FROM users WHERE role = 'student'");
-$ch1 = (int) date('Y') + 1;
-$PAGE_TITLE = 'Free NEET roadmap, lectures and practice';
-$BODY_CLASS = 'dark-canvas';
+$PAGE_TITLE = 'A clearer path to NEET preparation';
+$BODY_CLASS = 'visitor-home';
+$EXTRA_HEAD = <<<'HTML'
+<style>
+:root{--v-ink:#20231d;--v-muted:#6d7168;--v-paper:#f5f0e5;--v-white:#fffdf8;--v-green:#1d9a57;--v-green-dark:#147443;--v-line:#e5dfd1;--v-soft:#e8f2e7}
+body.visitor-home{margin:0;background:var(--v-paper);color:var(--v-ink);font-family:Inter,Arial,sans-serif}
+.visitor-home *{box-sizing:border-box}.visitor-home a{text-decoration:none}
+.v-wrap{width:min(1180px,calc(100% - 44px));margin:auto}
+.v-nav{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--v-line)}
+.v-brand{display:flex;align-items:center;gap:10px;color:var(--v-ink);font-weight:850;letter-spacing:-.04em;font-size:20px}
+.v-brand-mark{width:34px;height:34px;border-radius:11px;background:var(--v-green);color:white;display:grid;place-items:center;font-size:18px}
+.v-navlinks{display:flex;align-items:center;gap:28px;color:#55594f;font-size:13px;font-weight:650}
+.v-navlinks a{color:inherit}.v-actions{display:flex;align-items:center;gap:10px}
+.v-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 18px;border-radius:999px;font-size:13px;font-weight:750;transition:.2s ease;border:1px solid transparent}
+.v-btn:hover{transform:translateY(-2px)}.v-btn-green{background:var(--v-green);color:#fff;box-shadow:0 7px 18px #1d9a572b}.v-btn-green:hover{background:var(--v-green-dark)}.v-btn-outline{border-color:#cfc9ba;color:var(--v-ink);background:transparent}
+.v-hero{padding:76px 0 58px;display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center}
+.v-kicker{display:inline-flex;align-items:center;gap:8px;color:var(--v-green-dark);font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.v-kicker:before{content:'';width:22px;height:2px;background:var(--v-green)}
+.v-hero h1{font-size:clamp(48px,6.3vw,78px);line-height:.99;letter-spacing:-.075em;margin:18px 0 20px;max-width:690px;font-weight:850}
+.v-hero h1 em{font-style:normal;color:var(--v-green)}
+.v-lead{font-size:16px;line-height:1.8;color:var(--v-muted);max-width:540px;margin:0}
+.v-hero-cta{display:flex;gap:11px;flex-wrap:wrap;margin-top:28px}.v-note{font-size:11px;color:#85877f;margin-top:17px}
+.v-showcase{position:relative;min-height:430px;display:grid;place-items:center}
+.v-orbit{position:absolute;width:360px;height:360px;border-radius:50%;background:#e7e1d1;right:3%;top:4%}
+.v-board{position:relative;z-index:1;width:min(100%,440px);padding:25px;background:var(--v-white);border:1px solid #e9e3d7;border-radius:25px;box-shadow:0 28px 70px #3a39251c;transform:rotate(2deg)}
+.v-board-top{display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--v-muted);font-weight:700}
+.v-board-tag{background:var(--v-soft);color:var(--v-green-dark);padding:7px 10px;border-radius:99px}
+.v-board h3{font-size:25px;letter-spacing:-.05em;margin:22px 0 5px}
+.v-board-sub{font-size:12px;color:var(--v-muted);margin-bottom:18px}
+.v-progress{height:8px;border-radius:9px;background:#eeeae1;overflow:hidden}.v-progress span{display:block;width:62%;height:100%;background:var(--v-green);border-radius:9px}
+.v-task{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #efebe3}
+.v-task-icon{width:35px;height:35px;border-radius:12px;background:#eef3e9;display:grid;place-items:center;font-size:16px}
+.v-task strong{display:block;font-size:12px}.v-task small{display:block;color:#898b83;font-size:10px;margin-top:4px}
+.v-task .v-check{margin-left:auto;color:var(--v-green);font-weight:900}
+.v-board-foot{display:flex;justify-content:space-between;align-items:center;margin-top:18px;font-size:11px;color:var(--v-muted)}
+.v-float{position:absolute;z-index:2;left:-4px;bottom:28px;background:#fff;border:1px solid var(--v-line);border-radius:16px;padding:13px 16px;box-shadow:0 15px 35px #28251a16;font-size:11px}
+.v-float b{display:block;font-size:19px;letter-spacing:-.04em;color:var(--v-green);margin-top:3px}
+.v-stats{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--v-line);padding:23px 0;margin-bottom:15px}
+.v-stat{padding:4px 20px;border-right:1px solid var(--v-line)}.v-stat:first-child{padding-left:0}.v-stat:last-child{border:0}
+.v-stat b{display:block;font-size:25px;letter-spacing:-.05em}.v-stat span{display:block;color:var(--v-muted);font-size:11px;margin-top:4px}
+.v-section{padding:82px 0}.v-section-head{max-width:660px;margin-bottom:34px}.v-section h2{font-size:clamp(34px,4.2vw,51px);line-height:1.04;letter-spacing:-.065em;margin:12px 0}
+.v-section-head p{color:var(--v-muted);line-height:1.75;font-size:14px;max-width:570px}
+.v-feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.v-feature{background:var(--v-white);border:1px solid var(--v-line);border-radius:18px;padding:22px;min-height:205px}
+.v-feature-icon{width:43px;height:43px;border-radius:14px;background:var(--v-soft);color:var(--v-green-dark);display:grid;place-items:center;font-size:20px}
+.v-feature h3{font-size:16px;letter-spacing:-.035em;margin:18px 0 8px}.v-feature p{font-size:12px;line-height:1.7;color:var(--v-muted);margin:0}
+.v-subject-section{background:#ebe6d9;border-block:1px solid #dfd8c8}
+.v-subject-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.v-subject{display:block;background:var(--v-white);border:1px solid #e1dacb;border-radius:18px;padding:22px;color:var(--v-ink);transition:.2s}
+.v-subject:hover{transform:translateY(-4px);box-shadow:0 16px 35px #3a39251a}
+.v-subject .v-subject-top{display:flex;justify-content:space-between;align-items:center}
+.v-subject .v-subject-icon{width:45px;height:45px;border-radius:14px;display:grid;place-items:center;font-size:20px}
+.v-subject h3{font-size:17px;margin:22px 0 5px;letter-spacing:-.04em}.v-subject p{font-size:11px;color:var(--v-muted);margin:0}
+.v-arrow{font-size:18px;color:var(--v-green)}
+.v-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:steps}
+.v-step{padding:23px;border-top:1px solid var(--v-line);counter-increment:steps}
+.v-step:before{content:'0' counter(steps);font-size:11px;font-weight:800;color:var(--v-green);letter-spacing:.12em}
+.v-step h3{font-size:18px;letter-spacing:-.04em;margin:16px 0 7px}.v-step p{font-size:12px;color:var(--v-muted);line-height:1.7;margin:0}
+.v-cta{background:#202a22;color:#fff;border-radius:26px;padding:48px;display:flex;align-items:center;justify-content:space-between;gap:25px}
+.v-cta h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.06em;line-height:1.05;margin:10px 0}.v-cta p{font-size:13px;line-height:1.7;color:#c5d0c5;max-width:480px}
+.v-cta .v-kicker{color:#9ed7ae}.v-faq{max-width:800px;margin:0 auto}.v-faq details{border-bottom:1px solid var(--v-line);padding:19px 0}.v-faq summary{cursor:pointer;font-size:14px;font-weight:750;list-style:none;display:flex;justify-content:space-between}.v-faq summary:after{content:'+';font-size:20px;color:var(--v-green)}.v-faq details[open] summary:after{content:'−'}.v-faq p{font-size:12px;line-height:1.7;color:var(--v-muted);max-width:680px}
+.v-footer{background:#202a22;color:#fff;padding:38px 0 22px}.v-footer-top{display:flex;justify-content:space-between;gap:30px;align-items:flex-start}.v-footer p{color:#c5d0c5;font-size:12px;line-height:1.7;max-width:390px}.v-footer-links{display:flex;gap:18px;flex-wrap:wrap;font-size:11px}.v-footer-links a{color:#d7e0d6}.v-footer-bottom{border-top:1px solid #ffffff25;margin-top:25px;padding-top:17px;color:#aab8aa;font-size:10px}
+@media(max-width:900px){.v-navlinks{display:none}.v-hero{grid-template-columns:1fr;gap:20px;padding-top:58px}.v-showcase{min-height:390px}.v-feature-grid,.v-subject-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.v-wrap{width:min(100% - 30px,1180px)}.v-nav{height:68px}.v-brand{font-size:17px}.v-actions .v-btn-outline{display:none}.v-actions .v-btn{padding:10px 14px}.v-hero{padding:48px 0 35px}.v-hero h1{font-size:48px}.v-lead{font-size:14px}.v-showcase{min-height:340px}.v-orbit{width:280px;height:280px;right:0}.v-board{padding:19px;transform:none}.v-board h3{font-size:21px}.v-float{left:0;bottom:5px}.v-stats{grid-template-columns:repeat(2,1fr);row-gap:18px}.v-stat:nth-child(2){border:0}.v-stat:nth-child(3){padding-left:0}.v-section{padding:58px 0}.v-feature-grid,.v-subject-grid{grid-template-columns:1fr 1fr;gap:9px}.v-feature,.v-subject{padding:16px}.v-feature{min-height:190px}.v-feature h3{font-size:14px}.v-feature p{font-size:11px}.v-subject h3{font-size:14px}.v-steps{grid-template-columns:1fr;gap:3px}.v-cta{padding:29px 22px;display:block}.v-cta .v-btn{margin-top:8px}.v-footer-top{display:block}.v-footer-links{margin-top:20px}}
+@media(prefers-reduced-motion:reduce){.visitor-home *{scroll-behavior:auto!important;transition:none!important}}
+</style>
+HTML;
 require __DIR__ . '/partials/head.php';
 ?>
-<div class="maroon-bg">
-  <header style="padding:18px 0;position:relative;z-index:2">
-    <div class="wrap row between">
-      <a class="logo" href="<?= e(url('index.php')) ?>" style="color:#fff">
-        <span class="mark"><?= icon('heart', 24) ?></span>
-        <span><b style="color:#fff"><?= e(cfg('brand.name')) ?></b><span class="red"><?= e(cfg('brand.suffix')) ?></span></span>
-      </a>
-      <div class="row gap-s">
-        <a class="btn btn-ghost btn-sm" style="background:transparent;border-color:rgba(255,255,255,.28);color:#fff"
-           href="<?= e(url('portal/login.php')) ?>">Sign in</a>
-        <a class="btn btn-gold btn-sm" href="<?= e(signup_href()) ?>"><?= registration_open() ? 'Start free' : 'Sign in' ?></a>
-      </div>
+<div class="v-wrap">
+  <header class="v-nav">
+    <a class="v-brand" href="<?= e(url('index.php')) ?>">
+      <span class="v-brand-mark">N</span>
+      <span><?= e(cfg('brand.name') . cfg('brand.suffix')) ?></span>
+    </a>
+    <nav class="v-navlinks" aria-label="Main navigation">
+      <a href="#how-it-works">How it works</a>
+      <a href="#subjects">Subjects</a>
+      <a href="#features">What you get</a>
+      <a href="#faq">FAQs</a>
+    </nav>
+    <div class="v-actions">
+      <a class="v-btn v-btn-outline" href="<?= e(url('portal/login.php')) ?>">Sign in</a>
+      <a class="v-btn v-btn-green" href="<?= e(signup_href()) ?>"><?= registration_open() ? 'Get started' : 'Enter portal' ?> <span aria-hidden="true">↗</span></a>
     </div>
   </header>
 
-  <section class="wrap hero">
-    <div class="hero-grid">
+  <main>
+    <section class="v-hero">
       <div>
-        <span class="hero-badge"><?= icon('spark', 16) ?> <?= e(public_stat('price_tag', 'FREE FOREVER')) ?></span>
-        <h1 style="margin-top:18px"><?= multiline(public_stat('landing_h1', "Our system will make you feel\nNEET is the simplest exam.")) ?></h1>
-        <p class="lead" style="margin-top:18px"><?= e(public_stat('landing_sub', 'A complete, free chapter-wise system for NEET aspirants — roadmap, one-shot lectures, short notes and PYQ practice.')) ?></p>
-        <div class="hero-cta">
-          <a class="btn btn-gold btn-lg" href="<?= e(signup_href()) ?>"><?= registration_open() ? 'Open my roadmap' : 'Open my roadmap' ?> <?= icon('arrow', 19) ?></a>
-          <a class="btn btn-ghost btn-lg" style="background:transparent;border-color:rgba(255,255,255,.3);color:#fff"
-             href="#features">What is inside</a>
+        <div class="v-kicker">A calmer way to prepare for NEET</div>
+        <h1>Make your next step <em>clear.</em></h1>
+        <p class="v-lead">A chapter-by-chapter preparation space that brings your roadmap, lectures, revision notes and question practice together — so you can spend less time deciding what to study and more time learning.</p>
+        <div class="v-hero-cta">
+          <a class="v-btn v-btn-green" href="<?= e(signup_href()) ?>"><?= registration_open() ? 'Build my study path' : 'Open the student portal' ?> <span aria-hidden="true">↗</span></a>
+          <a class="v-btn v-btn-outline" href="#how-it-works">Explore the system</a>
         </div>
-        <div class="tiny mt-m" style="color:#c8b6ab">
-          <?= e(public_stat('cta_note', 'No fees. No upsell. Just the syllabus, finished.')) ?>
-        </div>
+        <div class="v-note">Free access · Chapter-wise structure · Progress saved to your account</div>
       </div>
-
-      <div style="position:relative">
-        <div class="preview-card" style="background:linear-gradient(165deg,#fffdf8,#f4ecdd);border-radius:30px;padding:22px;box-shadow:0 30px 80px rgba(0,0,0,.5)">
-          <div class="eyebrow" style="color:#8a6100">Physics Roadmap · preview</div>
-          <h3 style="font-size:26px;margin-top:6px">Every chapter has a job</h3>
-          <div class="bar" style="--c:var(--red);margin:16px 0"><i style="width:43%"></i></div>
-          <?php foreach (q_all('SELECT c.*, s.color FROM chapters c JOIN subjects s ON s.id=c.subject_id ORDER BY c.weightage DESC LIMIT 4') as $c): ?>
-            <div style="display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px dashed #e7ddca">
-              <span class="status-dot" style="border-color:<?= e($c['color']) ?>"></span>
-              <b style="flex:1;font-size:15px"><?= e($c['name']) ?></b>
-              <span class="weight-tag">~<?= round((float) $c['weightage'], 1) ?>%</span>
-            </div>
-          <?php endforeach; ?>
-          <div class="row between mt-m">
-            <span class="tiny muted"><?= $totCh ?> chapters mapped</span>
-            <a class="btn btn-primary btn-sm" href="<?= e(signup_href()) ?>"><?= registration_open() ? 'Claim your plan' : 'Sign in' ?></a>
-          </div>
+      <div class="v-showcase" aria-label="Illustration of a chapter study plan">
+        <div class="v-orbit"></div>
+        <div class="v-board">
+          <div class="v-board-top"><span>YOUR STUDY SPACE</span><span class="v-board-tag">Weekly focus</span></div>
+          <h3>One chapter at a time.</h3>
+          <div class="v-board-sub">A simple path from learning to practice.</div>
+          <div class="v-progress"><span></span></div>
+          <div class="v-task"><span class="v-task-icon">▶</span><span><strong>Learn the concept</strong><small>Curated chapter lectures</small></span><span class="v-check">✓</span></div>
+          <div class="v-task"><span class="v-task-icon">▤</span><span><strong>Revise the essentials</strong><small>Short notes and key ideas</small></span><span class="v-check">✓</span></div>
+          <div class="v-task"><span class="v-task-icon">✎</span><span><strong>Test your understanding</strong><small>Chapter-wise question practice</small></span><span class="v-check">→</span></div>
+          <div class="v-board-foot"><span>Keep the next step visible</span><b style="color:var(--v-green)">Study with direction ↗</b></div>
         </div>
+        <div class="v-float">Your preparation, organised<b><?= number_format($totCh) ?> chapters mapped</b></div>
       </div>
-    </div>
+    </section>
 
-    <div class="stat-row">
-      <div class="stat"><b><?= number_format($totCh) ?></b><span>NEET chapters mapped</span></div>
-      <div class="stat"><b><?= number_format($totLec) ?></b><span>curated lectures</span></div>
-      <div class="stat"><b><?= number_format($totQ) ?></b><span>PYQ-style MCQs</span></div>
-      <div class="stat"><b>₹0</b><span>forever, for every student</span></div>
+    <div class="v-stats" aria-label="Portal content statistics">
+      <div class="v-stat"><b><?= number_format($totCh) ?></b><span>Chapters mapped</span></div>
+      <div class="v-stat"><b><?= number_format($totLec) ?></b><span>Curated lectures</span></div>
+      <div class="v-stat"><b><?= number_format($totQ) ?></b><span>Practice questions</span></div>
+      <div class="v-stat"><b>₹0</b><span>Student access fee</span></div>
     </div>
-  </section>
+  </main>
 </div>
 
-<section class="section" id="features">
-  <div class="wrap">
-    <div class="section-head reveal on-dark">
-      <div class="eyebrow">The problem</div>
-      <h2>Two aspirants.<br>Same effort. Different scores.</h2>
-      <p>Most students do not lose marks to inability — they lose them to an unordered syllabus, 6-hour lectures chosen at random and notes they never revise.
-         This portal fixes the order first.</p>
+<section class="v-section" id="features">
+  <div class="v-wrap">
+    <div class="v-section-head">
+      <div class="v-kicker">Built around the way you study</div>
+      <h2>Everything has a place.<br>Every chapter has a next step.</h2>
+      <p>Instead of jumping between disconnected resources, follow one consistent chapter flow — understand, revise, practise, and track what you have completed.</p>
     </div>
-    <div class="feat-grid">
-      <div class="feat reveal">
-        <div class="tile" style="background:#fdeaea;color:var(--red)"><?= icon('layers', 26) ?></div>
-        <h3>Chapter-by-chapter roadmap</h3>
-        <p>All <?= $totCh ?> NEET chapters split into 24 units with the marks each one actually carries. Finish a chapter, watch the subject move.</p>
-      </div>
-      <div class="feat reveal">
-        <div class="tile" style="background:var(--blue-soft);color:var(--blue)"><?= icon('play', 26) ?></div>
-        <h3>One-shots, not chaos</h3>
-        <p>Every chapter opens with a curated lecture list — one-shot, NCERT line-by-line and a PYQ marathon — instead of a 40-tab YouTube mess.</p>
-      </div>
-      <div class="feat reveal">
-        <div class="tile" style="background:#e3f6e6;color:var(--leaf)"><?= icon('book', 26) ?></div>
-        <h3>Short notes you can finish</h3>
-        <p>One note per chapter, built for the last week before the exam — searchable, filterable, and yours to expand in the admin panel.</p>
-      </div>
-      <div class="feat reveal">
-        <div class="tile" style="background:#fdf3d8;color:#8a6100"><?= icon('target', 26) ?></div>
-        <h3>Practice that unlocks nothing</h3>
-        <p>Every set is open from day one. Score on the NEET +4 / −1 scheme and the dashboard tells you which chapters are still weak.</p>
-      </div>
+    <div class="v-feature-grid">
+      <article class="v-feature"><div class="v-feature-icon">⌘</div><h3>A structured roadmap</h3><p>Move through NEET subjects chapter by chapter, with units and weightage context to help organise your preparation.</p></article>
+      <article class="v-feature"><div class="v-feature-icon">▶</div><h3>Curated lectures</h3><p>Find chapter-linked learning resources in one place instead of keeping a long list of scattered tabs.</p></article>
+      <article class="v-feature"><div class="v-feature-icon">▤</div><h3>Quick revision notes</h3><p>Return to concise chapter notes when you need to refresh concepts and important points.</p></article>
+      <article class="v-feature"><div class="v-feature-icon">✎</div><h3>Question practice</h3><p>Practise chapter-wise questions and use your results to decide what deserves another revision.</p></article>
     </div>
   </div>
 </section>
 
-<section class="section light" style="background:#fffdf6;border-block:1px solid var(--line)">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <div class="eyebrow">Four roadmaps</div>
-      <h2>Pick a subject and start today</h2>
-      <p>Physics, Chemistry, Botany and Zoology — each with units, chapters, lectures, notes and a practice set.</p>
+<section class="v-section v-subject-section" id="subjects">
+  <div class="v-wrap">
+    <div class="v-section-head">
+      <div class="v-kicker">Four subject spaces</div>
+      <h2>Choose where to begin.</h2>
+      <p>Each subject has its own units and chapter path. Open a subject to explore its learning resources.</p>
     </div>
-    <div class="subject-strip">
+    <div class="v-subject-grid">
       <?php foreach ($subjects as $s):
         $n = (int) q_val('SELECT COUNT(*) FROM chapters WHERE subject_id = ?', [$s['id']]);
         $nn = (int) q_val('SELECT COUNT(*) FROM units WHERE subject_id = ?', [$s['id']]); ?>
-        <a class="s reveal" href="<?= e(url('portal/subject.php?slug=' . $s['slug'])) ?>">
-          <div class="ic-tile" style="background:<?= e($s['tint']) ?>;color:<?= e($s['color']) ?>"><?= icon($s['icon'], 28) ?></div>
-          <b><?= e($s['name']) ?></b>
-          <span><?= $nn ?> units · <?= $n ?> chapters</span>
+        <a class="v-subject" href="<?= e(url('portal/subject.php?slug=' . $s['slug'])) ?>">
+          <div class="v-subject-top">
+            <span class="v-subject-icon" style="background:<?= e($s['tint']) ?>;color:<?= e($s['color']) ?>"><?= icon($s['icon'], 24) ?></span>
+            <span class="v-arrow">↗</span>
+          </div>
+          <h3><?= e($s['name']) ?></h3>
+          <p><?= $nn ?> units · <?= $n ?> chapters</p>
         </a>
       <?php endforeach; ?>
     </div>
   </div>
 </section>
 
-<section class="section">
-  <div class="wrap">
-    <div class="hero-grid">
-      <div class="reveal on-dark">
-        <div class="eyebrow">Why it is free</div>
-        <h2 style="margin-top:10px">Paid roadmaps keep<br>students hungry.</h2>
-        <p class="muted mt-m">Paid apps lock practice sets behind a plan and stamp “premium” on the concept videos that teach the chapter.
-           Preparation is not the product — your work is. So here nothing is locked: not the lectures, not the notes, not the questions.</p>
-        <div class="list-tight mt-l">
-          <div class="row gap-s"><?= icon('checkc', 19) ?><b>Every chapter, every practice set, open</b></div>
-          <div class="row gap-s"><?= icon('checkc', 19) ?><b>Progress saved to your account, on our server</b></div>
-          <div class="row gap-s"><?= icon('checkc', 19) ?><b>No ads, no payment gateway, no upsell emails</b></div>
-          <div class="row gap-s"><?= icon('checkc', 19) ?><b>Admin panel so your school or cohort can add its own content</b></div>
-        </div>
-      </div>
-      <div class="reveal">
-        <div class="cta-band">
-          <div class="eyebrow" style="color:#e9c98f"><?= e(public_stat('batch_label', 'NEET ' . $ch1 . ' · Free Batch')) ?></div>
-          <h2 style="margin-top:10px">Create your account<br>and start chapter one</h2>
-          <p>Two minutes to register. The roadmap, lectures, notes and practice are waiting on the other side.</p>
-          <?php if (registration_open()): ?>
-          <a class="btn btn-gold btn-lg" href="<?= e(url('portal/signup.php')) ?>">Sign up free <?= icon('arrow', 19) ?></a>
-          <?php else: ?>
-          <a class="btn btn-gold btn-lg" href="<?= e(url('portal/login.php')) ?>">Sign in <?= icon('arrow', 19) ?></a>
-          <?php endif; ?>
-          <div class="tiny mt-m" style="color:#e0cbc2">Already registered? <a href="<?= e(url('portal/login.php')) ?>" style="text-decoration:underline">Sign in →</a></div>
-        </div>
-      </div>
+<section class="v-section" id="how-it-works">
+  <div class="v-wrap">
+    <div class="v-section-head">
+      <div class="v-kicker">A simple repeatable rhythm</div>
+      <h2>Learn. Revise. Practise.</h2>
+      <p>Use the same sequence for every chapter, then return to your roadmap to keep moving.</p>
+    </div>
+    <div class="v-steps">
+      <article class="v-step"><h3>Start with the chapter</h3><p>Open your subject roadmap and choose the chapter you are working on next.</p></article>
+      <article class="v-step"><h3>Use the resources</h3><p>Study with the linked lectures and revisit the chapter notes for a focused recap.</p></article>
+      <article class="v-step"><h3>Practise and track</h3><p>Attempt the available questions, review your performance and continue to the next chapter.</p></article>
+    </div>
+    <div class="v-cta">
+      <div><div class="v-kicker">Your next chapter starts here</div><h2>Make preparation feel manageable.</h2><p>Create an account to keep your chapter progress and practice activity together in one place.</p></div>
+      <a class="v-btn v-btn-green" href="<?= e(signup_href()) ?>"><?= registration_open() ? 'Get started free' : 'Sign in to continue' ?> ↗</a>
     </div>
   </div>
 </section>
 
-<section class="section" style="padding-top:0">
-  <div class="narrow">
-    <h2 class="on-dark" style="margin-bottom:20px">Questions students ask</h2>
-    <?php
-    $faq = [
-        ['Is anything behind a paywall?', 'No. Practice sets were the thing usually sold — here they are open for every chapter from day one.'],
-        ['Which syllabus is this based on?', 'The NTA NEET syllabus (classes 11 and 12), split into 24 units and ' . $totCh . ' chapters. Weightage figures are approximate and the admin can edit any of them.'],
-        ['Where do the lectures come from?', 'Each chapter lists curated YouTube lectures. The admin panel lets you pin your own links or upload your own notes and PDFs.'],
-        ['Is my progress private?', 'Your attempts and completed chapters are tied to your account. Only an administrator of this installation can see the aggregate.'],
-        ['Can a coaching centre run this for its own students?', 'Yes — deploy a copy, log in as admin, and add your own chapters, lectures, notes and question sets in the panel.'],
-    ];
-    foreach ($faq as [$t, $b]): ?>
-      <details class="faq"><summary><?= e($t) ?> <?= icon('arrow', 18) ?></summary><p><?= e($b) ?></p></details>
-    <?php endforeach; ?>
+<section class="v-section" id="faq">
+  <div class="v-wrap v-faq">
+    <div class="v-section-head">
+      <div class="v-kicker">Good to know</div>
+      <h2>Questions, answered.</h2>
+    </div>
+    <details><summary>Is the student portal free to use?</summary><p>Yes. The portal is presented as a free student preparation space. There is no payment step required to access the listed learning areas.</p></details>
+    <details><summary>Which subjects are included?</summary><p>Physics, Chemistry, Botany and Zoology, organised into subject units and chapters.</p></details>
+    <details><summary>What can I find inside a chapter?</summary><p>Depending on the chapter, you can find curated lectures, short notes and question practice.</p></details>
+    <details><summary>Can I keep my progress?</summary><p>Sign in to use your account-linked roadmap and practice features. Your activity is associated with your student account.</p></details>
   </div>
 </section>
 
-<?php require __DIR__ . '/partials/footer.php'; ?>
+<footer class="v-footer">
+  <div class="v-wrap">
+    <div class="v-footer-top">
+      <div><a class="v-brand" style="color:#fff" href="<?= e(url('index.php')) ?>"><span class="v-brand-mark">N</span><span><?= e(cfg('brand.name') . cfg('brand.suffix')) ?></span></a><p>A student-focused space for a clearer NEET preparation routine — roadmap, learning resources, revision and practice.</p></div>
+      <nav class="v-footer-links" aria-label="Footer navigation">
+        <a href="#features">Features</a><a href="#subjects">Subjects</a><a href="#how-it-works">How it works</a><a href="<?= e(url('portal/login.php')) ?>">Sign in</a>
+        <?php if (registration_open()): ?><a href="<?= e(url('portal/signup.php')) ?>">Create account</a><?php endif; ?>
+      </nav>
+    </div>
+    <div class="v-footer-bottom">© <?= date('Y') ?> <?= e(cfg('brand.name') . cfg('brand.suffix')) ?> · Independent student initiative. Not affiliated with NTA. Syllabus weightage figures are approximate.</div>
+  </div>
+</footer>
+<script src="<?= e(url('assets/js/app.js')) ?>?v=5" defer></script>
+</body>
+</html>
