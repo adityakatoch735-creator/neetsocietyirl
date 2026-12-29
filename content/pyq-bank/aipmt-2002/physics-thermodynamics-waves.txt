@@ -1,0 +1,27 @@
+1. A Carnot engine operates between a hot reservoir at 600 K and a cold reservoir at 360 K. If the hot-reservoir temperature remains unchanged and the efficiency is increased to 50%, what must the new cold-reservoir temperature be?
+(A) 240 K
+(B) 300 K
+(C) 360 K
+(D) 400 K
+Ans: B
+Why: Carnot efficiency is η = 1 − Tc/Th. With Th = 600 K and η = 0.50, Tc = 600(1 − 0.50) = 300 K.
+Src: AIPMT 2002, Physics Q16 (concept adapted)
+Code: Physics Q16
+Diff: Intermediate
+Importance: Standard
+Verify: Unverified
+URL: https://www.neet-ug.com/archive/aipmt-2002/
+
+2. A sinusoidal wave travels in the positive x-direction with amplitude 0.10 m, speed 300 m/s and wavelength 50 m. Which expression represents the wave if its phase at x = 0 and t = 0 is zero?
+(A) y = 0.10 sin[2π(6t + x/50)]
+(B) y = 0.10 sin[π(6t − x/50)]
+(C) y = 0.10 sin[2π(6t − x/50)]
+(D) y = 0.10 sin[2π(6t + 50x)]
+Ans: C
+Why: Frequency f = v/λ = 300/50 = 6 Hz. A wave travelling in +x has phase 2π(ft − x/λ), giving the stated expression.
+Src: AIPMT 2002, Physics Q20 (concept adapted)
+Code: Physics Q20
+Diff: Intermediate
+Importance: Standard
+Verify: Unverified
+URL: https://www.neet-ug.com/archive/aipmt-2002/
