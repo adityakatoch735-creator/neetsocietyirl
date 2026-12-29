@@ -194,13 +194,8 @@ if (firebase_enabled()):
 <?php endif; ?>
 <script>
 (function(){
-  var form=document.getElementById('authForm');
-  if(!form)return;
-  var busy=false;
-  form.addEventListener('submit',function(event){
-    if(busy||!form.checkValidity())return;
-    event.preventDefault();
-    busy=true;
+  function showHandoff(){
+    if(document.getElementById('ns-dashboard-handoff'))return;
     var layer=document.createElement('div');
     layer.id='ns-dashboard-handoff';
     layer.setAttribute('role','status');
@@ -208,6 +203,14 @@ if (firebase_enabled()):
     layer.innerHTML='<div class="ns-handoff-card"><div class="ns-handoff-orbit"><b>NS</b></div><div class="ns-handoff-copy"><strong>Preparing your dashboard</strong><span>Opening your NEET Society study space…</span></div><div class="ns-handoff-progress"></div></div>';
     document.body.appendChild(layer);
     requestAnimationFrame(function(){layer.classList.add('active')});
+  }
+  window.neetShowDashboardHandoff=showHandoff;
+  var form=document.getElementById('authForm');
+  if(!form||window.NEET_FIREBASE_CONFIG)return;
+  form.addEventListener('submit',function(event){
+    if(!form.checkValidity())return;
+    event.preventDefault();
+    showHandoff();
     window.setTimeout(function(){HTMLFormElement.prototype.submit.call(form)},850);
   });
 })();
