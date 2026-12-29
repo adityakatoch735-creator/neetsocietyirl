@@ -76,6 +76,72 @@ $EXTRA_HEAD = '<link rel="stylesheet" href="' . e(url('assets/css/liquid-glass.c
 require __DIR__ . '/../partials/head.php';
 require __DIR__ . '/../partials/header.php';
 ?>
+
+<style id="neet-dashboard-cosmos">
+body.lx{--dash-bg:#080e1d;--dash-card:#111d33;--dash-line:#293c5b;--dash-text:#edf4ff;--dash-muted:#9aacc7;background:radial-gradient(ellipse at 8% 0%,#17334b 0,transparent 34%),radial-gradient(ellipse at 92% 18%,#29204c 0,transparent 30%),linear-gradient(180deg,#080e1d,#0b1325 60%,#080e1b)!important;color:var(--dash-text)}
+body.lx:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.28;background-image:radial-gradient(1px 1px at 12% 18%,#b8dcff 98%,transparent),radial-gradient(1px 1px at 78% 31%,#8debd5 98%,transparent),radial-gradient(1px 1px at 48% 76%,#b8dcff 98%,transparent),radial-gradient(1.5px 1.5px at 88% 82%,#a99aff 98%,transparent);background-size:240px 220px,310px 270px,280px 240px,360px 300px;animation:dash-stars 34s linear infinite}
+@keyframes dash-stars{to{background-position:240px 220px,-310px 270px,280px -240px,-360px 300px}}
+body.lx .appbar{position:sticky;top:0;z-index:30;background:#080f1ddd;border-bottom:1px solid #263957;backdrop-filter:blur(18px);box-shadow:0 8px 30px #0003}
+body.lx .appbar .logo{color:#f1f6ff}body.lx .appbar .mark{background:linear-gradient(135deg,#64e6c1,#7ba9ff);color:#071321;box-shadow:0 0 24px #65e7c044}
+body.lx .avatar{background:linear-gradient(135deg,#183c4b,#29234d);color:#9bf3dc;border:1px solid #5a9eaa66}
+body.lx .page{position:relative;z-index:1;padding-bottom:70px!important}
+body.lx .page>.wrap{max-width:1180px}
+body.lx .dashboard-hero{display:flex;align-items:center;justify-content:space-between;gap:25px;padding:clamp(24px,4vw,42px);min-height:190px;border:1px solid #52769b66;border-radius:25px;background:radial-gradient(ellipse at 85% 10%,#28536a,#172641 54%,#111a30);box-shadow:0 25px 70px #0004;overflow:hidden;position:relative}
+body.lx .dashboard-hero:after{content:"";position:absolute;width:260px;height:260px;right:15%;top:-150px;border:1px solid #8dddc52b;border-radius:50%;box-shadow:0 0 0 28px #8dddc510,0 0 0 58px #8dddc508;pointer-events:none}
+body.lx .dashboard-hero>*{position:relative;z-index:1}
+body.lx .dashboard-hero .eyebrow{color:#75eac8;letter-spacing:.16em}
+body.lx .dashboard-hero h2{font-size:clamp(24px,3.5vw,36px);letter-spacing:-.05em;color:#f4f8ff;margin:10px 0}
+body.lx .dashboard-hero p{color:#b4c4da;max-width:570px;font-size:13px;line-height:1.7}
+body.lx .dashboard-hero .btn{background:linear-gradient(110deg,#67e8c4,#85aaff);color:#071522;border:0;border-radius:12px;font-weight:800;box-shadow:0 9px 30px #5ee5c02b;white-space:nowrap}
+body.lx .between{align-items:center;margin:30px 0 20px;gap:20px}
+body.lx .greet{color:#75eac8;text-transform:uppercase;font-size:10px;font-weight:800;letter-spacing:.18em}
+body.lx .between h1{color:#f1f6ff;letter-spacing:-.06em;margin:7px 0}
+body.lx .muted,body.lx .tiny.muted{color:var(--dash-muted)!important}
+body.lx .ring{background:conic-gradient(#70e8c7 calc(var(--p)*1%),#273b59 0);box-shadow:0 0 35px #5de6c022}
+body.lx .ring>div{background:#101c32;color:#effaff;border:1px solid #41637e}
+body.lx .panel,body.lx .kpi,body.lx .lx-glass{background:linear-gradient(145deg,#14223aeb,#0e192deb)!important;border:1px solid var(--dash-line)!important;border-radius:20px!important;color:var(--dash-text);box-shadow:0 17px 45px #0002!important;backdrop-filter:blur(14px)}
+body.lx .panel{padding:clamp(17px,2.6vw,25px);margin-top:16px}
+body.lx .panel-head h3,body.lx .panel h3{color:#f0f5ff;letter-spacing:-.035em}
+body.lx .panel .eyebrow{color:#8fead1}
+body.lx .panel p{color:#a8b9d0}
+body.lx .mini-link{color:#7cebd0;font-weight:750}
+body.lx .dash-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0}
+body.lx .kpi{padding:20px!important;min-width:0}
+body.lx .k-top{color:#9fb2cc}
+body.lx .k-top svg{color:#75eac8}
+body.lx .k-val{color:#f4f8ff;font-size:clamp(28px,4vw,39px);letter-spacing:-.06em;margin:13px 0 5px}
+body.lx .k-sub{color:#93a7c2;font-size:11px;line-height:1.5}
+body.lx .dashboard-glass .panel-head{margin-bottom:18px}
+body.lx .split-bar{height:12px;border-radius:99px;background:#263a58;overflow:hidden}
+body.lx .split-bar i{font-size:8px;line-height:12px}
+body.lx .acc-row{color:#e8f1ff;border-bottom:1px solid #263955;padding:12px 0}
+body.lx .acc-row:last-child{border-bottom:0}
+body.lx .acc-row .nm{color:#e5efff}
+body.lx .mini-bar{background:#263a58;border-radius:99px;overflow:hidden}
+body.lx .mini-bar i{background:linear-gradient(90deg,var(--c),#7fe9cf);border-radius:99px}
+body.lx .chap-row{width:100%;background:#101e34;border:1px solid #2a3e5e;color:#eef4ff;border-radius:13px;margin:7px 0;padding:12px;transition:.2s}
+body.lx .chap-row:hover{background:#182b46;border-color:#64dcbf;transform:translateY(-1px)}
+body.lx .chap-row .nm b{color:#f1f6ff}body.lx .chap-row .nm span{color:#9aacc7}
+body.lx .weight-tag{background:#1b3549;color:#82e9d0;border:1px solid #4a8b7c55;border-radius:8px}
+body.lx .empty{background:#101d32;border:1px dashed #344c6e;border-radius:13px;padding:18px;color:#9aacc7}
+body.lx .week>div{background:#1c2c46;color:#a8b9d0;border:1px solid #2b405f}
+body.lx .week>div.on{background:#1d665c;color:#e1fff6;border-color:#4ad9b2}
+body.lx .week>div.today{outline:2px solid #78aaff;outline-offset:2px}
+body.lx .btn-ghost{border:1px solid #354c6b;color:#d9e7f8;background:#15243b;border-radius:10px}
+body.lx .btn-ghost:hover{border-color:#68dfc2;color:#80efd3}
+body.lx .chip{background:#14243b;color:#d9e8fa;border:1px solid #2e4667;border-radius:99px}
+body.lx .flash-progress-dashboard{border-color:#50668b55;box-shadow:0 22px 60px #0004}
+body.lx .drawer .panel{background:#0e192c!important;border:1px solid #2b4161!important;color:#eef4ff}
+body.lx .drawer .navlink{color:#b8c8df}body.lx .drawer .navlink.on{background:#163a40;color:#83f0d1}body.lx .drawer .dhead{border-color:#2b4161}
+body.lx .drawer .brand-line{color:#f1f6ff}body.lx .drawer .muted{color:#9aacc7!important}
+body.lx .page a:not(.btn):hover{color:#86efd3}
+body.lx .page button:focus-visible,body.lx .page a:focus-visible{outline:2px solid #7be9ce;outline-offset:3px}
+@media(max-width:760px){body.lx .dash-grid{grid-template-columns:1fr 1fr}body.lx .dashboard-hero{align-items:flex-start;flex-direction:column}body.lx .dashboard-hero .btn{align-self:flex-start}}
+@media(max-width:520px){body.lx .dash-grid{grid-template-columns:1fr}body.lx .between{align-items:flex-start}body.lx .ring{width:88px!important;height:88px!important;flex:0 0 88px}body.lx .ring>div{width:68px!important;height:68px!important;font-size:19px!important}body.lx .acc-row{gap:8px;flex-wrap:wrap}body.lx .acc-row .mini-bar{min-width:100%;order:5}}
+@media(prefers-reduced-motion:no-preference){body.lx .panel,body.lx .kpi{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}body.lx .kpi:hover,body.lx .panel:hover{border-color:#416785!important;box-shadow:0 22px 55px #0004!important}body.lx .dashboard-hero:after{animation:dash-orbit 15s ease-in-out infinite alternate}}
+@keyframes dash-orbit{to{transform:translate(-35px,35px) rotate(25deg)}}
+</style>
+
 <main class="page" style="padding-top:22px">
   <div class="wrap">
     <section class="dashboard-hero glass-panel lx-glass lx-raise">
