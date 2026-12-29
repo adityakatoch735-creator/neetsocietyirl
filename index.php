@@ -290,7 +290,7 @@ require __DIR__ . '/partials/head.php';
   screen.setAttribute('aria-live','polite');
   screen.innerHTML='<div class="ns-entry-glow"></div><div class="ns-entry-content"><div class="ns-entry-mark">N</div><h2>Connecting to your <span style="color:#e9d18d">AIIMS goal</span></h2><p>Preparing your NEET Society student space…</p><div class="ns-entry-track"><span></span></div><p class="ns-entry-caption">Your next chapter begins here</p></div>';
   document.body.appendChild(screen);
-  var links=document.querySelectorAll('a.v-btn[href]');
+  var links=document.querySelectorAll('a.v-btn[href*="/portal/"]');
   links.forEach(function(link){
     link.addEventListener('click',function(event){
       if(event.defaultPrevented||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||link.target==='_blank')return;
