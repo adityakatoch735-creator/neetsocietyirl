@@ -102,6 +102,27 @@ body.visitor-home{margin:0;background:var(--v-paper);color:var(--v-ink);font-fam
 .v-reveal-ready .v-feature.v-visible,.v-reveal-ready .v-subject.v-visible,.v-reveal-ready .v-step.v-visible,.v-reveal-ready .v-section-head.v-visible,.v-reveal-ready .v-cta.v-visible,.v-reveal-ready .v-faq details.v-visible{opacity:1;transform:translateY(0)}
 @media(prefers-reduced-motion:reduce){.visitor-home,.visitor-home *{animation:none!important;transition:none!important}.v-reveal-ready .v-feature,.v-reveal-ready .v-subject,.v-reveal-ready .v-step,.v-reveal-ready .v-section-head,.v-reveal-ready .v-cta,.v-reveal-ready .v-faq details{opacity:1;transform:none}}
 
+
+/* Premium portal-entry transition */
+#ns-entry-screen{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#234d35 0%,#14291d 38%,#101a14 78%);color:#fff;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s ease}
+#ns-entry-screen.ns-entry-active{opacity:1;visibility:visible}
+#ns-entry-screen:before,#ns-entry-screen:after{content:"";position:absolute;width:min(78vw,680px);aspect-ratio:1;border:1px solid #a9e2b52b;border-radius:50%;animation:ns-entry-orbit 8s linear infinite}
+#ns-entry-screen:after{width:min(58vw,500px);border-color:#e7c87935;animation-duration:11s;animation-direction:reverse}
+@keyframes ns-entry-orbit{to{transform:rotate(360deg) scale(1.04)}}
+.ns-entry-glow{position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,#4cbd7852,transparent 68%);filter:blur(16px);animation:ns-entry-breathe 2.4s ease-in-out infinite alternate}
+@keyframes ns-entry-breathe{to{transform:scale(1.25);opacity:.65}}
+.ns-entry-content{position:relative;z-index:1;text-align:center;padding:28px;display:flex;align-items:center;flex-direction:column}
+.ns-entry-mark{width:66px;height:66px;display:grid;place-items:center;border:1px solid #d8e8d477;border-radius:21px;background:linear-gradient(145deg,#238b50,#17472d);box-shadow:0 15px 45px #0005;color:#fff;font-size:29px;font-weight:900;animation:ns-entry-mark 1.8s ease-in-out infinite}
+@keyframes ns-entry-mark{50%{transform:translateY(-5px);box-shadow:0 20px 60px #48c47738}}
+.ns-entry-content h2{font-size:clamp(25px,4vw,38px);letter-spacing:-.05em;margin:25px 0 8px;color:#fff}
+.ns-entry-content p{margin:0;color:#c2d8c7;font-size:13px;letter-spacing:.02em}
+.ns-entry-content p strong{color:#e9d18d;font-weight:750}
+.ns-entry-track{width:min(260px,65vw);height:3px;margin-top:30px;background:#ffffff20;border-radius:9px;overflow:hidden}
+.ns-entry-track span{display:block;width:40%;height:100%;border-radius:9px;background:linear-gradient(90deg,#5acb7d,#e8cf83,#5acb7d);animation:ns-entry-load 1.25s ease-in-out infinite}
+@keyframes ns-entry-load{from{transform:translateX(-110%)}to{transform:translateX(270%)}}
+.ns-entry-caption{margin-top:13px!important;font-size:9px!important;letter-spacing:.2em;text-transform:uppercase;color:#91b69b!important}
+@media(prefers-reduced-motion:reduce){#ns-entry-screen:before,#ns-entry-screen:after,.ns-entry-glow,.ns-entry-mark,.ns-entry-track span{animation:none!important}}
+
 </style>
 HTML;
 require __DIR__ . '/partials/head.php';
@@ -260,5 +281,29 @@ require __DIR__ . '/partials/head.php';
 </script>
 
 <script src="<?= e(url('assets/js/app.js')) ?>?v=6" defer></script>
+
+<script>
+(function(){
+  var screen=document.createElement('div');
+  screen.id='ns-entry-screen';
+  screen.setAttribute('role','status');
+  screen.setAttribute('aria-live','polite');
+  screen.innerHTML='<div class="ns-entry-glow"></div><div class="ns-entry-content"><div class="ns-entry-mark">N</div><h2>Connecting to your <span style="color:#e9d18d">AIIMS goal</span></h2><p>Preparing your NEET Society student space…</p><div class="ns-entry-track"><span></span></div><p class="ns-entry-caption">Your next chapter begins here</p></div>';
+  document.body.appendChild(screen);
+  var links=document.querySelectorAll('a.v-btn[href]');
+  links.forEach(function(link){
+    link.addEventListener('click',function(event){
+      if(event.defaultPrevented||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||link.target==='_blank')return;
+      var destination=link.href;
+      if(!destination||destination.indexOf(location.origin)!==0)return;
+      event.preventDefault();
+      screen.classList.add('ns-entry-active');
+      document.body.style.overflow='hidden';
+      window.setTimeout(function(){location.href=destination},1650);
+    });
+  });
+})();
+</script>
+
 </body>
 </html>
