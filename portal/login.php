@@ -87,25 +87,34 @@ body.dark-canvas{background:#f5f0e5!important;color:#20231d}
 .auth-aside-bottom span:nth-child(2){color:#b18742!important}
 @media(max-width:900px){.auth-new-aside{display:none!important}}
 @media(prefers-reduced-motion:reduce){.auth-new-shell,.auth-new-shell *{animation:none!important;transition:none!important}}
-/* Full-screen success celebration: abstract kinetic objects, no red curtain */
-#ns-dashboard-handoff{position:fixed;inset:0;z-index:99999;overflow:hidden;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 48%,#203b31 0%,#101d1b 58%,#09110f 100%);color:#fff;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s ease,visibility .25s ease}
+/* Full-screen science celebration: physics, chemistry and biology */
+#ns-dashboard-handoff{position:fixed;inset:0;z-index:99999;overflow:hidden;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 48%,#183b35 0%,#0c201f 52%,#071110 100%);color:#fff;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s ease,visibility .3s ease}
 #ns-dashboard-handoff.active{opacity:1;visibility:visible}
-.ns-handoff-scene{position:absolute;inset:0;overflow:hidden;perspective:900px}
-.ns-handoff-object{position:absolute;left:50%;top:50%;width:clamp(28px,5vw,74px);aspect-ratio:1;border:1px solid #d6b66c99;background:linear-gradient(145deg,#d8bd7b55,#2ab87822);box-shadow:0 0 35px #6ed8a522,inset 0 0 20px #fff2;backdrop-filter:blur(5px);animation:ns-object-flight 1.8s cubic-bezier(.16,.8,.25,1) both}
-.ns-handoff-object:nth-child(1){--x:-43vw;--y:-34vh;--r:210deg;animation-delay:0s;border-radius:18px}
-.ns-handoff-object:nth-child(2){--x:39vw;--y:-31vh;--r:-145deg;animation-delay:.06s;border-radius:50%}
-.ns-handoff-object:nth-child(3){--x:-38vw;--y:32vh;--r:125deg;animation-delay:.12s;clip-path:polygon(50% 0,100% 100%,0 100%)}
-.ns-handoff-object:nth-child(4){--x:42vw;--y:30vh;--r:-220deg;animation-delay:.08s;border-radius:12px}
-.ns-handoff-object:nth-child(5){--x:0;--y:-47vh;--r:90deg;animation-delay:.1s;width:22px;border-radius:50%}
-.ns-handoff-object:nth-child(6){--x:0;--y:45vh;--r:-90deg;animation-delay:.14s;width:18px;border-radius:50%}
-@keyframes ns-object-flight{0%{transform:translate(-50%,-50%) translate(var(--x),var(--y)) rotate(var(--r)) scale(.2);opacity:0}45%{opacity:1}100%{transform:translate(-50%,-50%) translate(0,0) rotate(0) scale(1);opacity:.8}}
-.ns-handoff-center{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;padding:30px;opacity:0;transform:translateY(18px) scale(.9);animation:ns-success-pop .65s .35s cubic-bezier(.16,1,.3,1) forwards}
+.ns-handoff-scene{position:absolute;inset:0;overflow:hidden;perspective:1000px}
+.ns-science-label{position:absolute;color:#b8d8c7a8;font:600 11px/1.4 ui-monospace,monospace;letter-spacing:.12em;text-shadow:0 0 16px #55e0a755;white-space:nowrap;animation:ns-label-in 1s both}
+.ns-science-label:nth-of-type(1){left:9%;top:19%;animation-delay:.2s}.ns-science-label:nth-of-type(2){right:9%;top:23%;animation-delay:.35s}.ns-science-label:nth-of-type(3){left:12%;bottom:20%;animation-delay:.45s}.ns-science-label:nth-of-type(4){right:10%;bottom:18%;animation-delay:.3s}
+@keyframes ns-label-in{from{opacity:0;transform:translateY(12px)}to{opacity:.85;transform:none}}
+.ns-handoff-object{position:absolute;left:50%;top:50%;display:grid;place-items:center;color:#e4d39c;font:600 clamp(17px,2.5vw,30px) ui-monospace,monospace;text-shadow:0 0 22px currentColor;animation:ns-object-flight 1.9s cubic-bezier(.16,.8,.25,1) both}
+.ns-handoff-object:nth-child(1){--x:-42vw;--y:-32vh;--r:180deg;animation-delay:0s;width:80px;height:80px;border:1px solid #61dba788;border-radius:50%;box-shadow:inset 0 0 24px #48d89b33,0 0 30px #48d89b22}
+.ns-handoff-object:nth-child(2){--x:40vw;--y:-31vh;--r:-140deg;animation-delay:.08s;width:74px;height:74px;border:1px solid #d6b66c99;border-radius:18px;transform-style:preserve-3d;box-shadow:0 0 30px #d6b66c22}
+.ns-handoff-object:nth-child(3){--x:-39vw;--y:31vh;--r:120deg;animation-delay:.13s;width:90px;height:90px;border:1px solid #68c9e699;border-radius:50%;color:#9ee8ff}
+.ns-handoff-object:nth-child(4){--x:42vw;--y:30vh;--r:-210deg;animation-delay:.05s;width:82px;height:82px;border:1px solid #b7d87999;border-radius:12px;color:#c9ed9b}
+.ns-handoff-object:nth-child(5){--x:0;--y:-46vh;--r:90deg;animation-delay:.12s;width:64px;height:64px;border:1px solid #d6b66c99;border-radius:50%;color:#f0d38a}
+.ns-handoff-object:nth-child(6){--x:0;--y:44vh;--r:-90deg;animation-delay:.16s;width:68px;height:68px;border:1px solid #66d5a699;border-radius:50%;color:#9af0c5}
+@keyframes ns-object-flight{0%{transform:translate(-50%,-50%) translate(var(--x),var(--y)) rotate(var(--r)) scale(.15);opacity:0;filter:blur(5px)}45%{opacity:1;filter:blur(0)}100%{transform:translate(-50%,-50%) translate(0,0) rotate(0) scale(1);opacity:.85}}
+.ns-handoff-center{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;padding:30px;opacity:0;transform:translateY(18px) scale(.9);animation:ns-success-pop .7s .45s cubic-bezier(.16,1,.3,1) forwards}
 @keyframes ns-success-pop{to{opacity:1;transform:translateY(0) scale(1)}}
-.ns-handoff-check{width:clamp(76px,11vw,112px);height:clamp(76px,11vw,112px);display:grid;place-items:center;border-radius:50%;border:1px solid #d7bd7a;background:linear-gradient(145deg,#2eaa70,#12613e);box-shadow:0 0 0 12px #d8bd7b12,0 0 70px #38d68a44;font-size:clamp(38px,6vw,58px);color:#fff}
+.ns-handoff-check{position:relative;width:clamp(82px,11vw,116px);height:clamp(82px,11vw,116px);display:grid;place-items:center;border-radius:50%;border:1px solid #d7bd7a;background:linear-gradient(145deg,#2eaa70,#12613e);box-shadow:0 0 0 12px #d8bd7b12,0 0 70px #38d68a44;font-size:clamp(38px,6vw,58px);color:#fff}
+.ns-handoff-check:before,.ns-handoff-check:after{content:"";position:absolute;inset:-17px;border:1px solid #75dca766;border-radius:50%;animation:ns-ripple 2s ease-out infinite}
+.ns-handoff-check:after{animation-delay:.7s}
+@keyframes ns-ripple{to{transform:scale(1.5);opacity:0}}
 .ns-handoff-center strong{margin-top:25px;font-size:clamp(30px,5vw,54px);font-weight:800;letter-spacing:-.055em}
 .ns-handoff-center span{margin-top:10px;color:#c5d8cb;font-size:clamp(12px,1.6vw,16px);letter-spacing:.13em;text-transform:uppercase}
 .ns-handoff-caption{margin-top:28px;color:#d5bd7c;font-size:11px;letter-spacing:.24em;text-transform:uppercase}
-@media(prefers-reduced-motion:reduce){.ns-handoff-object,.ns-handoff-center{animation:none!important;opacity:1;transform:none}}
+.ns-handoff-progress{width:190px;height:2px;margin-top:14px;background:#ffffff20;overflow:hidden}.ns-handoff-progress i{display:block;width:40%;height:100%;background:linear-gradient(90deg,#4bdc9c,#e1c477);animation:ns-progress 1.3s ease-in-out infinite alternate}
+@keyframes ns-progress{to{transform:translateX(150px)}}
+@media(max-width:600px){.ns-science-label{font-size:9px}.ns-science-label:nth-of-type(3){bottom:13%}.ns-science-label:nth-of-type(4){bottom:12%}}
+@media(prefers-reduced-motion:reduce){.ns-handoff-object,.ns-handoff-center,.ns-science-label,.ns-handoff-check:before,.ns-handoff-check:after,.ns-handoff-progress i{animation:none!important;opacity:1;transform:none}}
 </style>
 
 HTML;
@@ -203,7 +212,7 @@ if (firebase_enabled()):
     layer.id='ns-dashboard-handoff';
     layer.setAttribute('role','status');
     layer.setAttribute('aria-live','polite');
-    layer.innerHTML='<div class="ns-handoff-scene" aria-hidden="true"><i class="ns-handoff-object"></i><i class="ns-handoff-object"></i><i class="ns-handoff-object"></i><i class="ns-handoff-object"></i><i class="ns-handoff-object"></i><i class="ns-handoff-object"></i></div><div class="ns-handoff-center"><div class="ns-handoff-check">✓</div><strong>Login Successful</strong><span>Welcome to your NEET Society</span><div class="ns-handoff-caption">Preparing your dashboard</div></div>';
+    layer.innerHTML='<div class="ns-handoff-scene" aria-hidden="true"><div class="ns-science-label">F = ma · MOMENTUM</div><div class="ns-science-label">H₂O · C₆H₁₂O₆</div><div class="ns-science-label">DNA · CELL DIVISION</div><div class="ns-science-label">E = mc² · WAVES</div><i class="ns-handoff-object">⚛</i><i class="ns-handoff-object">⌬</i><i class="ns-handoff-object">λ</i><i class="ns-handoff-object">✧</i><i class="ns-handoff-object">DNA</i><i class="ns-handoff-object">＋</i></div><div class="ns-handoff-center"><div class="ns-handoff-check">✓</div><strong>Login Successful</strong><span>Welcome to your NEET Society</span><div class="ns-handoff-caption">Preparing your dashboard</div><div class="ns-handoff-progress"><i></i></div></div>';
     document.body.appendChild(layer);
     requestAnimationFrame(function(){layer.classList.add('active')});
   }
