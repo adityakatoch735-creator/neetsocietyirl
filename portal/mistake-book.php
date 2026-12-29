@@ -8,7 +8,7 @@ $uid = (int) $U['id'];
 $practice = q_all(
     "SELECT q.id question_id, q.chapter_id, q.question, q.option_a, q.option_b, q.option_c, q.option_d,
             q.correct_option, q.explanation, q.pyq_year, q.difficulty, c.name chapter_name,
-            s.name subject_name, a.chosen, a.correct, a.id answer_id, a.attempt_id, a.created_at
+            s.name subject_name, a.chosen, a.correct, a.id answer_id, a.attempt_id, p.created_at
      FROM practice_answers a JOIN practice_attempts p ON p.id = a.attempt_id
      JOIN questions q ON q.id = a.question_id
      LEFT JOIN chapters c ON c.id = q.chapter_id LEFT JOIN subjects s ON s.id = q.subject_id
