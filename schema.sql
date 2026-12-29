@@ -139,6 +139,9 @@ CREATE TABLE IF NOT EXISTS `questions` (
   `pyq_year` VARCHAR(12),
   `pyq_code` VARCHAR(12),
   `difficulty` VARCHAR(20),
+  `importance` VARCHAR(20),
+  `verification_status` VARCHAR(24),
+  `source_url` TEXT,
   `is_active` INT DEFAULT 0,
   `created_at` TEXT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
