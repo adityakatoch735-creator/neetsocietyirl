@@ -17,6 +17,7 @@ $NAV = [
     'lectures' => ['manage.php?type=lectures', 'Lectures', 'play'],
     'notes' => ['manage.php?type=notes', 'Notes', 'doc'],
     'questions' => ['manage.php?type=questions', 'Questions', 'spark'],
+    'pyq-import' => ['bulk.php', 'PYQ Import', 'file-up'],
     'cbt' => ['cbt.php', 'CBT Exams', 'clipboard-check'],
     'announcements' => ['manage.php?type=announcements', 'Announcements', 'flag'],
     'users' => ['users.php', 'Students', 'users'],
