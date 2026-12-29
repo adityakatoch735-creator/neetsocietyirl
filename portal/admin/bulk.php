@@ -36,7 +36,7 @@ function parse_questions(string $text): array
         $b = trim($b);
         if ($b === '') { continue; }
         $lines = preg_split('/\r?\n/', $b);
-        $q = ['question' => '', 'opts' => [], 'correct' => null, 'explanation' => '', 'source' => ''];
+        $q = ['question' => '', 'opts' => [], 'correct' => null, 'explanation' => '', 'source' => '', 'difficulty' => 'Intermediate'];
         foreach ($lines as $ln) {
             $t = trim($ln);
             if ($t === '') { continue; }
@@ -53,7 +53,7 @@ function parse_questions(string $text): array
                 $q['explanation'] = trim($m[2]);
                 continue;
             }
-            if (preg_match('/^(src|source|year|from)\s*[:.)]\s*(.+)$/iu', $t, $m)) {
+            if (preg_match('/^(diff|difficulty|level)\s*[:.)]\s*(easy|intermediate|medium|difficult|hard)\b/iu', $t, $m)) {\n                $level = strtolower($m[2]);\n                $q['difficulty'] = in_array($level, ['easy'], true) ? 'Easy' : (in_array($level, ['difficult','hard'], true) ? 'Difficult' : 'Intermediate');\n                continue;\n            }\n            if (preg_match('/^(src|source|year|from)\s*[:.)]\s*(.+)$/iu', $t, $m)) {
                 $q['source'] = trim($m[2]);
                 continue;
             }
@@ -106,7 +106,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     'option_c' => $q['opts']['C'], 'option_d' => $q['opts']['D'],
                     'correct_option' => (int) $q['correct'], 'explanation' => $q['explanation'],
                     'pyq_year' => $q['source'] ?: 'Added by admin', 'pyq_code' => '',
-                    'difficulty' => 'medium', 'is_active' => 1, 'created_at' => now(),
+                    'difficulty' => $q['difficulty'], 'is_active' => 1, 'created_at' => now(),
                 ]);
                 $made++;
             }
@@ -119,9 +119,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 $sample = "1. Which of the following is the correct systematic IUPAC name for (CH3)2CH-CH2-OH?\n"
         . "(A) 2-methylpropan-1-ol\n(B) 1-hydroxy-2-methylpropane\n(C) butan-2-ol\n(D) 2-methylpropan-2-ol\n"
-        . "Ans: A\nWhy: The -CH2OH carbon is C-1; the longest chain carrying it has 3 carbons with a methyl at C-2.\nSrc: NEET 2019\n\n"
+        . "Ans: A\nWhy: The -CH2OH carbon is C-1; the longest chain carrying it has 3 carbons with a methyl at C-2.\nSrc: NEET 2019\nDiff: Easy\n\n"
         . "2. The pH of a 10^-8 M HCl solution is approximately:\n(A) 8\n(B) 7\n(C) 6.98\n(D) 2\n"
-        . "Ans: C\nWhy: Water's own 10^-7 M H+ dominates at this dilution, so pH stays just below 7.\nSrc: NEET Pattern";
+        . "Ans: C\nWhy: Water's own 10^-7 M H+ dominates at this dilution, so pH stays just below 7.\nSrc: NEET Pattern\nDiff: Intermediate";
 
 $ADMIN = ['type' => 'questions'];
 require __DIR__ . '/_top.php';
