@@ -132,7 +132,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 $sample = "1. Which of the following is the correct systematic IUPAC name for (CH3)2CH-CH2-OH?\n"
         . "(A) 2-methylpropan-1-ol\n(B) 1-hydroxy-2-methylpropane\n(C) butan-2-ol\n(D) 2-methylpropan-2-ol\n"
-        . "Ans: A\nWhy: The -CH2OH carbon is C-1; the longest chain carrying it has 3 carbons with a methyl at C-2.\nSrc: NEET 2019\nDiff: Easy\nImportance: High\nVerify: Official key\nURL: https://neet.nta.nic.in/\n\n"
+        . "Ans: A\nWhy: The -CH2OH carbon is C-1; the longest chain carrying it has 3 carbons with a methyl at C-2.\nSrc: Demo example\nDiff: Easy\nImportance: Standard\nVerify: Unverified\n\n"
         . "2. The pH of a 10^-8 M HCl solution is approximately:\n(A) 8\n(B) 7\n(C) 6.98\n(D) 2\n"
         . "Ans: C\nWhy: Water's own 10^-7 M H+ dominates at this dilution, so pH stays just below 7.\nSrc: NEET Pattern\nDiff: Intermediate\nImportance: Standard\nVerify: Unverified";
 
