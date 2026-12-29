@@ -94,6 +94,8 @@ if (config && config.apiKey && form) {
       throw new Error(data.message || 'Could not connect this Firebase login to NEET Society.');
     }
     try { sessionStorage.removeItem(PROFILE_KEY); } catch (_) {}
+    window.neetShowDashboardHandoff?.();
+    await new Promise(resolve => setTimeout(resolve, 850));
     window.location.assign(data.redirect || '/portal/roadmap.php');
   }
 
@@ -143,7 +145,6 @@ if (config && config.apiKey && form) {
       const email = String(form.querySelector('[name="email"]')?.value || '').trim();
       const password = String(form.querySelector('[name="password"]')?.value || '');
       setBusy(true, 'Signing in…');
-      window.neetShowDashboardHandoff?.();
       try {
         const credential = await signInWithEmailAndPassword(auth, email, password);
         await reload(credential.user);
