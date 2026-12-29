@@ -36,7 +36,7 @@ function parse_questions(string $text): array
         $b = trim($b);
         if ($b === '') { continue; }
         $lines = preg_split('/\r?\n/', $b);
-        $q = ['question' => '', 'opts' => [], 'correct' => null, 'explanation' => '', 'source' => '', 'code' => '', 'difficulty' => 'Intermediate'];
+        $q = ['question' => '', 'opts' => [], 'correct' => null, 'explanation' => '', 'source' => '', 'code' => '', 'difficulty' => 'Intermediate', 'importance' => 'Standard', 'verification' => 'Unverified', 'source_url' => ''];
         foreach ($lines as $ln) {
             $t = trim($ln);
             if ($t === '') { continue; }
@@ -58,6 +58,9 @@ function parse_questions(string $text): array
                 $q['difficulty'] = $level === 'easy' ? 'Easy' : (in_array($level, ['difficult', 'hard'], true) ? 'Difficult' : 'Intermediate');
                 continue;
             }
+            if (preg_match('/^(importance|priority)\\s*[:.)]\\s*(high|medium|standard)\\b/iu', $t, $m)) { $q['importance'] = ucfirst(strtolower($m[2])); continue; }
+            if (preg_match('/^(verify|verification|answercheck)\\s*[:.)]\\s*(official key|cross-checked|unverified)\\b/iu', $t, $m)) { $v = strtolower($m[2]); $q['verification'] = $v === 'official key' ? 'Official key' : ($v === 'cross-checked' ? 'Cross-checked' : 'Unverified'); continue; }
+            if (preg_match('/^(url|sourceurl)\\s*[:.)]\\s*(https?:\\/\\/\\S+)/iu', $t, $m)) { $q['source_url'] = trim($m[2]); continue; }
             if (preg_match('/^(code|paper|booklet)\\s*[:.)]\\s*(.+)$/iu', $t, $m)) {
                 $q['code'] = trim($m[2]);
                 continue;
@@ -115,7 +118,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     'option_c' => $q['opts']['C'], 'option_d' => $q['opts']['D'],
                     'correct_option' => (int) $q['correct'], 'explanation' => $q['explanation'],
                     'pyq_year' => $q['source'] ?: 'Added by admin', 'pyq_code' => $q['code'],
-                    'difficulty' => $q['difficulty'], 'is_active' => 1, 'created_at' => now(),
+                    'difficulty' => $q['difficulty'], 'importance' => $q['importance'],
+                    'verification_status' => $q['verification'], 'source_url' => $q['source_url'], 'is_active' => 1, 'created_at' => now(),
                 ]);
                 $made++;
             }
@@ -128,9 +132,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 $sample = "1. Which of the following is the correct systematic IUPAC name for (CH3)2CH-CH2-OH?\n"
         . "(A) 2-methylpropan-1-ol\n(B) 1-hydroxy-2-methylpropane\n(C) butan-2-ol\n(D) 2-methylpropan-2-ol\n"
-        . "Ans: A\nWhy: The -CH2OH carbon is C-1; the longest chain carrying it has 3 carbons with a methyl at C-2.\nSrc: NEET 2019\nDiff: Easy\n\n"
+        . "Ans: A\nWhy: The -CH2OH carbon is C-1; the longest chain carrying it has 3 carbons with a methyl at C-2.\nSrc: NEET 2019\nDiff: Easy\nImportance: High\nVerify: Official key\nURL: https://neet.nta.nic.in/\n\n"
         . "2. The pH of a 10^-8 M HCl solution is approximately:\n(A) 8\n(B) 7\n(C) 6.98\n(D) 2\n"
-        . "Ans: C\nWhy: Water's own 10^-7 M H+ dominates at this dilution, so pH stays just below 7.\nSrc: NEET Pattern\nDiff: Intermediate";
+        . "Ans: C\nWhy: Water's own 10^-7 M H+ dominates at this dilution, so pH stays just below 7.\nSrc: NEET Pattern\nDiff: Intermediate\nImportance: Standard\nVerify: Unverified";
 
 $ADMIN = ['type' => 'questions'];
 require __DIR__ . '/_top.php';
@@ -161,7 +165,7 @@ require __DIR__ . '/_top.php';
     </label>
     <div class="tiny muted">
       Separate questions with a blank line. Lines starting <b>(A)…(D)</b> are options, <b>Ans:</b> is the key,
-      <b>Why:</b> is the explanation, <b>Src:</b> is the exam/year, <b>Code:</b> is the paper/booklet code, and <b>Diff:</b> is Easy/Intermediate/Difficult. Numbering is optional.
+      <b>Why:</b> is the explanation, <b>Src:</b> is the exam/year, <b>Code:</b> is the paper/booklet code, and <b>Diff:</b> is Easy/Intermediate/Difficult. <b>Importance:</b> High/Medium/Standard, <b>Verify:</b> Official key/Cross-checked/Unverified, and <b>URL:</b> original source link. Numbering is optional.
     </div>
     <?php if ($errors): ?><div class="alert err"><?php foreach ($errors as $er) echo '<div>' . e($er) . '</div>'; ?></div><?php endif; ?>
     <div class="row">
