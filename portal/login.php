@@ -87,6 +87,22 @@ body.dark-canvas{background:#f5f0e5!important;color:#20231d}
 .auth-aside-bottom span:nth-child(2){color:#b18742!important}
 @media(max-width:900px){.auth-new-aside{display:none!important}}
 @media(prefers-reduced-motion:reduce){.auth-new-shell,.auth-new-shell *{animation:none!important;transition:none!important}}
+/* Premium dashboard handoff: floating orbital graphic, never a full-screen curtain */
+#ns-dashboard-handoff{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;background:rgba(241,244,235,.24);backdrop-filter:blur(0);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s ease,backdrop-filter .35s ease,visibility .25s ease}
+#ns-dashboard-handoff.active{opacity:1;visibility:visible;backdrop-filter:blur(7px)}
+.ns-handoff-card{position:relative;display:flex;align-items:center;gap:15px;padding:18px 24px;border:1px solid #ffffffd9;border-radius:20px;background:#fffdf4ed;box-shadow:0 20px 65px #173d2630;transform:translateY(16px) scale(.94);transition:transform .42s cubic-bezier(.16,1,.3,1)}
+#ns-dashboard-handoff.active .ns-handoff-card{transform:translateY(0) scale(1)}
+.ns-handoff-orbit{position:relative;width:52px;height:52px;display:grid;place-items:center}
+.ns-handoff-orbit:before,.ns-handoff-orbit:after{content:"";position:absolute;inset:1px;border:1.5px solid #269b5c;border-radius:50%;animation:ns-handoff-spin 1.8s linear infinite}
+.ns-handoff-orbit:after{inset:8px;border-color:#d3a34c;animation-duration:1.2s;animation-direction:reverse}
+.ns-handoff-orbit b{width:23px;height:23px;display:grid;place-items:center;border-radius:8px;background:linear-gradient(145deg,#2eb66c,#12683d);color:#fff;font-size:12px;box-shadow:0 4px 14px #16864d50}
+@keyframes ns-handoff-spin{to{transform:rotate(360deg)}}
+.ns-handoff-copy strong{display:block;color:#203326;font-size:13px;letter-spacing:-.02em}
+.ns-handoff-copy span{display:block;color:#718074;font-size:10px;margin-top:4px}
+.ns-handoff-progress{position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:0 0 20px 20px;background:#e5eee5;overflow:hidden}
+.ns-handoff-progress:after{content:"";display:block;width:35%;height:100%;background:linear-gradient(90deg,#2eb66c,#d5aa58);animation:ns-handoff-load .8s ease-in-out infinite}
+@keyframes ns-handoff-load{from{transform:translateX(-110%)}to{transform:translateX(300%)}}
+@media(prefers-reduced-motion:reduce){#ns-dashboard-handoff,.ns-handoff-card,.ns-handoff-orbit:before,.ns-handoff-orbit:after,.ns-handoff-progress:after{animation:none!important;transition:none!important}}
 </style>
 
 HTML;
@@ -176,4 +192,24 @@ if (firebase_enabled()):
 <script>window.NEET_FIREBASE_CONFIG = <?= json_encode($firebaseClientConfig, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT) ?>;</script>
 <script type="module" src="<?= e(url('assets/js/firebase-auth.js')) ?>?v=4"></script>
 <?php endif; ?>
+<script>
+(function(){
+  var form=document.getElementById('authForm');
+  if(!form)return;
+  var busy=false;
+  form.addEventListener('submit',function(event){
+    if(busy||!form.checkValidity())return;
+    event.preventDefault();
+    busy=true;
+    var layer=document.createElement('div');
+    layer.id='ns-dashboard-handoff';
+    layer.setAttribute('role','status');
+    layer.setAttribute('aria-live','polite');
+    layer.innerHTML='<div class="ns-handoff-card"><div class="ns-handoff-orbit"><b>NS</b></div><div class="ns-handoff-copy"><strong>Preparing your dashboard</strong><span>Opening your NEET Society study space…</span></div><div class="ns-handoff-progress"></div></div>';
+    document.body.appendChild(layer);
+    requestAnimationFrame(function(){layer.classList.add('active')});
+    window.setTimeout(function(){HTMLFormElement.prototype.submit.call(form)},850);
+  });
+})();
+</script>
 <?php require __DIR__ . '/../partials/footer.php'; ?>
