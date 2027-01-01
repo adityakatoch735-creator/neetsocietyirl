@@ -108,6 +108,9 @@
             const root = $('[data-site-player]', sheetHost);
             const play = $('[data-ns-play]', root), seek = $('[data-ns-seek]', root), vol = $('[data-ns-volume]', root), mute = $('[data-ns-mute]', root), speed = $('[data-ns-speed]', root), full = $('[data-ns-fullscreen]', root), time = $('[data-ns-time]', root);
             play.onclick = () => event.target.getPlayerState() === 1 ? event.target.pauseVideo() : event.target.playVideo();
+            const back = $('[data-ns-back]', root), forward = $('[data-ns-forward]', root);
+            if (back) back.onclick = () => event.target.seekTo(Math.max(0, event.target.getCurrentTime() - 15), true);
+            if (forward) forward.onclick = () => event.target.seekTo(Math.min(event.target.getDuration() || 0, event.target.getCurrentTime() + 15), true);
             vol.oninput = () => event.target.setVolume(Number(vol.value));
             mute.onclick = () => { event.target.isMuted() ? event.target.unMute() : event.target.mute(); mute.textContent = event.target.isMuted() ? '🔊' : '🔇'; };
             speed.onchange = () => event.target.setPlaybackRate(Number(speed.value));
@@ -131,6 +134,9 @@
             const root = $('[data-site-player]', sheetHost);
             const play = $('[data-ns-play]', root), seek = $('[data-ns-seek]', root), vol = $('[data-ns-volume]', root), mute = $('[data-ns-mute]', root), speed = $('[data-ns-speed]', root), full = $('[data-ns-fullscreen]', root), time = $('[data-ns-time]', root);
             play.onclick = () => event.target.getPlayerState() === 1 ? event.target.pauseVideo() : event.target.playVideo();
+            const back = $('[data-ns-back]', root), forward = $('[data-ns-forward]', root);
+            if (back) back.onclick = () => event.target.seekTo(Math.max(0, event.target.getCurrentTime() - 15), true);
+            if (forward) forward.onclick = () => event.target.seekTo(Math.min(event.target.getDuration() || 0, event.target.getCurrentTime() + 15), true);
             vol.oninput = () => event.target.setVolume(Number(vol.value));
             mute.onclick = () => { event.target.isMuted() ? event.target.unMute() : event.target.mute(); mute.textContent = event.target.isMuted() ? '🔊' : '🔇'; };
             speed.onchange = () => event.target.setPlaybackRate(Number(speed.value));
