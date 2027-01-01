@@ -101,7 +101,46 @@
         const frame = $('[data-site-video]', sheetHost);
         const title = $('[data-site-video-title]', sheetHost);
         if (!player || !frame) return;
-        frame.src = embed + (embed.includes('?') ? '&' : '?') + 'autoplay=1&rel=0&controls=1&playsinline=1&vq=small&enablejsapi=1&origin=' + encodeURIComponent(location.origin);
+        frame.src = embed + (embed.includes('?') ? '&' : '?') + 'autoplay=1&rel=0&controls=0&playsinline=1&iv_load_policy=3&disablekb=0&vq=small&enablejsapi=1&origin=' + encodeURIComponent(location.origin);
+        if (window.YT && window.YT.Player) {
+          try { if (window.nsYtPlayer) window.nsYtPlayer.destroy(); } catch (_) {}
+          window.nsYtPlayer = new YT.Player(frame, { events: { onReady: function (event) {
+            const root = $('[data-site-player]', sheetHost);
+            const play = $('[data-ns-play]', root), seek = $('[data-ns-seek]', root), vol = $('[data-ns-volume]', root), mute = $('[data-ns-mute]', root), speed = $('[data-ns-speed]', root), full = $('[data-ns-fullscreen]', root), time = $('[data-ns-time]', root);
+            play.onclick = () => event.target.getPlayerState() === 1 ? event.target.pauseVideo() : event.target.playVideo();
+            vol.oninput = () => event.target.setVolume(Number(vol.value));
+            mute.onclick = () => { event.target.isMuted() ? event.target.unMute() : event.target.mute(); mute.textContent = event.target.isMuted() ? '🔊' : '🔇'; };
+            speed.onchange = () => event.target.setPlaybackRate(Number(speed.value));
+            seek.oninput = () => { const d = event.target.getDuration(); if (d) event.target.seekTo(d * Number(seek.value) / 1000, true); };
+            full.onclick = () => { const box = root.querySelector('.site-video-player-frame'); if (!document.fullscreenElement) box.requestFullscreen?.(); else document.exitFullscreen?.(); };
+            event.target.setVolume(80);
+            window.nsPlayerTicker && clearInterval(window.nsPlayerTicker);
+            window.nsPlayerTicker = setInterval(() => {
+              if (!root.isConnected) { clearInterval(window.nsPlayerTicker); return; }
+              const d = event.target.getDuration() || 0, t = event.target.getCurrentTime() || 0;
+              const fmt = n => Math.floor(n / 60) + ':' + String(Math.floor(n % 60)).padStart(2, '0');
+              time.textContent = fmt(t) + ' / ' + fmt(d);
+              if (!seek.matches(':active')) seek.value = d ? String(Math.round(t / d * 1000)) : '0';
+              play.textContent = event.target.getPlayerState() === 1 ? 'Ⅱ' : '▶';
+            }, 500);
+          } } });
+        } else {
+          const api = document.createElement('script'); api.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(api);
+          const previous = window.onYouTubeIframeAPIReady;
+          window.onYouTubeIframeAPIReady = function () { if (typeof previous === 'function') previous(); if (window.nsYtPlayer) window.nsYtPlayer.destroy(); window.nsYtPlayer = new YT.Player(frame, { events: { onReady: function (event) {
+            const root = $('[data-site-player]', sheetHost);
+            const play = $('[data-ns-play]', root), seek = $('[data-ns-seek]', root), vol = $('[data-ns-volume]', root), mute = $('[data-ns-mute]', root), speed = $('[data-ns-speed]', root), full = $('[data-ns-fullscreen]', root), time = $('[data-ns-time]', root);
+            play.onclick = () => event.target.getPlayerState() === 1 ? event.target.pauseVideo() : event.target.playVideo();
+            vol.oninput = () => event.target.setVolume(Number(vol.value));
+            mute.onclick = () => { event.target.isMuted() ? event.target.unMute() : event.target.mute(); mute.textContent = event.target.isMuted() ? '🔊' : '🔇'; };
+            speed.onchange = () => event.target.setPlaybackRate(Number(speed.value));
+            seek.oninput = () => { const d = event.target.getDuration(); if (d) event.target.seekTo(d * Number(seek.value) / 1000, true); };
+            full.onclick = () => { const box = root.querySelector('.site-video-player-frame'); if (!document.fullscreenElement) box.requestFullscreen?.(); else document.exitFullscreen?.(); };
+            event.target.setVolume(80);
+            window.nsPlayerTicker && clearInterval(window.nsPlayerTicker);
+            window.nsPlayerTicker = setInterval(() => { if (!root.isConnected) { clearInterval(window.nsPlayerTicker); return; } const d=event.target.getDuration()||0,t=event.target.getCurrentTime()||0,fmt=n=>Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0');time.textContent=fmt(t)+' / '+fmt(d);if(!seek.matches(':active'))seek.value=d?String(Math.round(t/d*1000)):'0';play.textContent=event.target.getPlayerState()===1?'Ⅱ':'▶';},500);
+          } } }); };
+        }
         if (title) title.textContent = this.querySelector('b')?.textContent || 'Physics lecture';
         player.hidden = false;
         $$('[data-play-video]', sheetHost).forEach((item) => item.classList.toggle('active', item === this));
@@ -112,6 +151,9 @@
     if (stopVideo) stopVideo.addEventListener('click', function () {
       const frame = $('[data-site-video]', sheetHost);
       const player = $('[data-site-player]', sheetHost);
+      try { if (window.nsYtPlayer) window.nsYtPlayer.destroy(); } catch (_) {}
+      window.nsYtPlayer = null;
+      if (window.nsPlayerTicker) clearInterval(window.nsPlayerTicker);
       if (frame) frame.src = '';
       if (player) player.hidden = true;
       $$('[data-play-video]', sheetHost).forEach((item) => item.classList.remove('active'));
