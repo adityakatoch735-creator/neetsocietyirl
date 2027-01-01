@@ -640,3 +640,13 @@ button:active, .btn:active, .icon-btn:active, .physics-open-btn:active { transfo
 @media(max-width:900px){.auth-new-shell{grid-template-columns:1fr}.auth-new-aside{display:none}.auth-new-main{padding-inline:clamp(20px,6vw,64px)}}
 @media(max-width:560px){.auth-new-main{padding:18px 18px 16px}.auth-new-logo{font-size:20px}.auth-new-logo .mark{width:37px;height:37px}.auth-back-link{font-size:11px}.auth-new-content{padding:36px 0 28px}.auth-new-heading h1{font-size:54px}.auth-new-heading>p{font-size:13px;margin-bottom:22px}.auth-new-form-card{padding:21px 18px;border-radius:19px}.auth-form-heading h2{font-size:21px}.auth-form-meta{font-size:10px}.auth-new-bottom{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.auth-new-form .auth-submit{transition:none}}
+
+
+/* NEET Society branded YouTube lecture shell: YouTube retains its native controls/settings. */
+.site-video-player{background:linear-gradient(145deg,#fffdf8,#f5efe5);border:1px solid #e7ddca;padding:13px;box-shadow:0 14px 34px rgba(34,7,7,.10)}
+.site-video-player:before{content:"NEET SOCIETY  /  LECTURE PLAYER";display:block;margin:0 2px 10px;color:#7b2233;font-size:10px;font-weight:900;letter-spacing:.16em}
+.site-video-player-frame{background:#16090c;border-radius:14px;box-shadow:0 8px 22px rgba(18,6,10,.16)}
+.site-video-player-caption{padding:11px 3px 1px}
+.site-video-player-caption>span:after{content:" · Data saver start";display:inline-block;margin-left:7px;color:#7a756b;font-size:10px;font-weight:650}
+.site-video-close{background:#f2e6e1;border:1px solid #ead8d0}
+@media(max-width:520px){.site-video-player{padding:9px}.site-video-player:before{font-size:9px}.site-video-player-caption{gap:8px}}
