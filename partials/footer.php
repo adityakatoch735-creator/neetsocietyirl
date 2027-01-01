@@ -1,4 +1,4 @@
-<script src="<?= e(url('assets/js/app.js')) ?>?v=5" defer></script>
+<script src="<?= e(url('assets/js/app.js')) ?>?v=6" defer></script>
   <footer class="site">
     <div class="wrap">
       <div class="foot-cols">
