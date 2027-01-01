@@ -663,3 +663,32 @@ button:active, .btn:active, .icon-btn:active, .physics-open-btn:active { transfo
 .site-video-player-frame:fullscreen{width:100vw;height:100vh;aspect-ratio:auto;border-radius:0}
 .site-video-player-frame:fullscreen iframe{width:100%;height:100%}
 @media(max-width:520px){.ns-player-controls{gap:6px}.ns-player-controls [data-ns-volume]{width:55px}.ns-player-controls [data-ns-time]{font-size:10px}}
+
+
+/* Full-bleed cinematic NEET Society player layout. */
+.site-video-player.ns-cinema-player{padding:0;border:0;border-radius:24px;background:#111;overflow:hidden;box-shadow:0 20px 55px rgba(31,15,18,.22)}
+.ns-cinema-frame{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:24px;background:#090b12;isolation:isolate}
+.ns-cinema-frame [data-site-video-host],.ns-cinema-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ns-video-shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(5,8,18,.52),transparent 27%,transparent 55%,rgba(5,8,18,.82))}
+.ns-video-top{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:16px 18px;color:#fff}
+.ns-live-mark{font-size:10px;font-weight:900;letter-spacing:.18em;text-shadow:0 1px 8px #000}
+.ns-top-actions{display:flex;align-items:center;gap:9px}
+.ns-top-actions>button,.ns-settings>summary{width:42px;height:42px;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(8,12,24,.48);color:#fff;font-size:27px;cursor:pointer;backdrop-filter:blur(8px)}
+.ns-settings{position:relative}.ns-settings>summary{list-style:none}.ns-settings>summary::-webkit-details-marker{display:none}
+.ns-settings-menu{position:absolute;right:0;top:50px;width:210px;padding:14px;border:1px solid rgba(255,255,255,.15);border-radius:15px;background:rgba(17,20,32,.94);color:#fff;box-shadow:0 14px 35px #0006;backdrop-filter:blur(16px)}
+.ns-settings-menu label{display:grid;gap:7px;margin:0 0 12px;font-size:12px;font-weight:700}
+.ns-settings-menu input{width:100%;accent-color:#e6b83d}.ns-settings-menu select,.ns-settings-menu button{width:100%;padding:8px;border:1px solid #ffffff30;border-radius:8px;background:#292d3b;color:#fff}
+.ns-center-controls{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:clamp(18px,4vw,48px)}
+.ns-center-controls button{position:relative;width:clamp(48px,6vw,68px);height:clamp(48px,6vw,68px);display:grid;place-content:center;border:1px solid #ffffff30;border-radius:50%;background:rgba(9,13,28,.52);color:#fff;font-size:27px;cursor:pointer;backdrop-filter:blur(9px);transition:transform .18s,background .18s}
+.ns-center-controls button:hover{transform:scale(1.07);background:rgba(9,13,28,.78)}
+.ns-center-controls button small{position:absolute;left:50%;top:53%;transform:translate(-50%,-50%);font-size:9px;font-weight:900}
+.ns-center-controls .ns-main-play{width:clamp(78px,9vw,112px);height:clamp(78px,9vw,112px);font-size:36px;background:rgba(12,15,30,.72)}
+.ns-video-bottom{position:absolute;z-index:3;left:0;right:0;bottom:0;padding:34px 20px 15px;color:#fff}
+.ns-video-meta{display:flex;align-items:end;justify-content:space-between;gap:14px;margin-bottom:11px;text-shadow:0 1px 8px #000}
+.ns-video-meta strong{font-size:clamp(13px,1.7vw,18px);font-weight:750}.ns-video-meta span{font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ns-progress{display:block;width:100%;height:5px;margin:0;accent-color:#fff;cursor:pointer}
+.ns-close-player{display:block;margin:0 0 0 auto;border-radius:0 0 24px 24px;padding:10px 16px}
+.ns-cinema-frame:fullscreen{width:100vw;height:100vh;aspect-ratio:auto;border-radius:0}
+.ns-cinema-frame:fullscreen .ns-video-bottom{padding:42px 34px 24px}
+.ns-cinema-frame:fullscreen .ns-center-controls{gap:55px}
+@media(max-width:600px){.site-video-player.ns-cinema-player{border-radius:17px}.ns-cinema-frame{border-radius:17px}.ns-video-top{padding:9px 10px}.ns-top-actions>button,.ns-settings>summary{width:34px;height:34px;font-size:22px}.ns-center-controls{gap:17px}.ns-center-controls button{width:48px;height:48px;font-size:21px}.ns-center-controls .ns-main-play{width:70px;height:70px;font-size:29px}.ns-video-bottom{padding:24px 12px 10px}.ns-video-meta{margin-bottom:7px}.ns-video-meta span{font-size:10px}.ns-close-player{border-radius:0 0 17px 17px}}
