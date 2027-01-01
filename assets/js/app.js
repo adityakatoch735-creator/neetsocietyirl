@@ -101,7 +101,7 @@
         const frame = $('[data-site-video]', sheetHost);
         const title = $('[data-site-video-title]', sheetHost);
         if (!player || !frame) return;
-        frame.src = embed + (embed.includes('?') ? '&' : '?') + 'autoplay=1&rel=0&modestbranding=1';
+        frame.src = embed + (embed.includes('?') ? '&' : '?') + 'autoplay=1&rel=0&controls=1&playsinline=1&vq=small&enablejsapi=1&origin=' + encodeURIComponent(location.origin);
         if (title) title.textContent = this.querySelector('b')?.textContent || 'Physics lecture';
         player.hidden = false;
         $$('[data-play-video]', sheetHost).forEach((item) => item.classList.toggle('active', item === this));
