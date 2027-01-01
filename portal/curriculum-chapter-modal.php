@@ -261,18 +261,29 @@ $sections = [
         <?php if ($sectionIndex === 1 && $lectureResources): ?>
           <div class="chapter-video-links">
             <div class="eyebrow">NEET Society chapter player</div>
-            <div class="site-video-player" data-site-player hidden>
-              <div class="site-video-player-frame"><div data-site-video-host><iframe title="Chapter lecture" data-site-video allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></div></div>
-              <div class="ns-player-controls" data-ns-controls>
-                <button type="button" data-ns-play aria-label="Play or pause">▶</button>
-                <span data-ns-time>0:00 / 0:00</span>
-                <input data-ns-seek type="range" min="0" max="1000" value="0" aria-label="Seek video">
-                <button type="button" data-ns-mute aria-label="Mute or unmute">🔊</button>
-                <input data-ns-volume type="range" min="0" max="100" value="80" aria-label="Volume">
-                <select data-ns-speed aria-label="Playback speed"><option>0.5</option><option>0.75</option><option selected>1</option><option>1.25</option><option>1.5</option><option>1.75</option><option>2</option></select>
-                <button type="button" data-ns-fullscreen aria-label="Fullscreen">⛶</button>
+            <div class="site-video-player ns-cinema-player" data-site-player hidden>
+              <div class="site-video-player-frame ns-cinema-frame">
+                <div data-site-video-host><iframe title="Chapter lecture" data-site-video allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></div>
+                <div class="ns-video-shade"></div>
+                <div class="ns-video-top"><span class="ns-live-mark">NEET SOCIETY</span><div class="ns-top-actions">
+                  <details class="ns-settings"><summary aria-label="Player settings">⋮</summary><div class="ns-settings-menu">
+                    <label>Volume <input data-ns-volume type="range" min="0" max="100" value="80"></label>
+                    <label>Playback speed <select data-ns-speed><option>0.5</option><option>0.75</option><option selected>1</option><option>1.25</option><option>1.5</option><option>1.75</option><option>2</option></select></label>
+                    <button type="button" data-ns-mute>Mute / unmute</button>
+                  </div></details>
+                  <button type="button" data-ns-fullscreen aria-label="Fullscreen">⛶</button>
+                </div></div>
+                <div class="ns-center-controls">
+                  <button type="button" data-ns-back aria-label="Back 15 seconds">↶<small>15</small></button>
+                  <button type="button" class="ns-main-play" data-ns-play aria-label="Play or pause">▶</button>
+                  <button type="button" data-ns-forward aria-label="Forward 15 seconds">↷<small>15</small></button>
+                </div>
+                <div class="ns-video-bottom">
+                  <div class="ns-video-meta"><strong data-site-video-title>Now playing</strong><span data-ns-time>0:00 / 0:00</span></div>
+                  <input class="ns-progress" data-ns-seek type="range" min="0" max="1000" value="0" aria-label="Seek video">
+                </div>
               </div>
-              <div class="site-video-player-caption"><span data-site-video-title>Now playing · Data saver</span><button type="button" class="site-video-close" data-stop-video>Close player</button></div>
+              <button type="button" class="site-video-close ns-close-player" data-stop-video>Close player</button>
             </div>
             <?php if (!empty($lectureResources['playlist'])): ?>
               <button type="button" class="chapter-video-link" data-play-video data-video-url="<?= e($lectureResources['playlist']) ?>"><span class="chapter-video-play"><?= icon('play', 17) ?></span><span><b>Full chapter playlist</b><small>Topic-wise classes · YouTube</small></span><?= icon('arrow', 15) ?></button>
