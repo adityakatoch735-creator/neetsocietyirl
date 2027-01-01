@@ -263,7 +263,7 @@ $sections = [
             <div class="eyebrow">NEET Society chapter player</div>
             <div class="site-video-player ns-cinema-player" data-site-player hidden>
               <div class="site-video-player-frame ns-cinema-frame">
-                <div data-site-video-host><iframe title="Chapter lecture" data-site-video allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></div>
+                <div class="ns-video-host" data-site-video aria-label="Lecture video"></div>
                 <div class="ns-video-shade"></div>
                 <div class="ns-video-top"><span class="ns-live-mark">NEET SOCIETY</span><div class="ns-top-actions">
                   <details class="ns-settings"><summary aria-label="Player settings">⋮</summary><div class="ns-settings-menu">
