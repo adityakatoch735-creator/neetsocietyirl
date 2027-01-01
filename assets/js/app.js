@@ -82,9 +82,31 @@
       })
     );
 
-    /* embedded lesson player: keep the student inside NEET Society */
+    /* Branded YouTube playback with NEET Society controls. */
+    const ensureYouTubeApi = () => {
+      if (window.YT && window.YT.Player) return Promise.resolve(window.YT);
+      if (window.nsYtApiPromise) return window.nsYtApiPromise;
+      window.nsYtApiPromise = new Promise((resolve, reject) => {
+        const prior = window.onYouTubeIframeAPIReady;
+        window.onYouTubeIframeAPIReady = () => {
+          if (typeof prior === 'function') { try { prior(); } catch (_) {} }
+          if (window.YT && window.YT.Player) resolve(window.YT);
+          else reject(new Error('YouTube player API unavailable'));
+        };
+        let script = document.querySelector('script[src*="youtube.com/iframe_api"]');
+        if (!script) {
+          script = document.createElement('script');
+          script.src = 'https://www.youtube.com/iframe_api';
+          script.async = true;
+          script.onerror = () => reject(new Error('Could not load YouTube player API'));
+          document.head.appendChild(script);
+        }
+      });
+      return window.nsYtApiPromise;
+    };
+
     $$('[data-play-video]', sheetHost).forEach((button) => {
-      button.addEventListener('click', function () {
+      button.addEventListener('click', async function () {
         const raw = this.dataset.videoUrl || '';
         let parsed;
         try { parsed = new URL(raw); } catch (_) { return; }
@@ -94,73 +116,98 @@
           : parsed.searchParams.get('v');
         const listId = parsed.searchParams.get('list');
         if ((!videoId || !/^[A-Za-z0-9_-]{6,20}$/.test(videoId)) && (!listId || !/^PL[A-Za-z0-9_-]{8,}$/.test(listId))) return;
-        const embed = videoId
-          ? 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(videoId) + (listId ? '?list=' + encodeURIComponent(listId) : '?rel=0')
-          : 'https://www.youtube-nocookie.com/embed/videoseries?list=' + encodeURIComponent(listId);
+
         const player = $('[data-site-player]', sheetHost);
-        const frame = $('[data-site-video]', sheetHost);
+        const host = $('[data-site-video]', sheetHost);
         const title = $('[data-site-video-title]', sheetHost);
-        if (!player || !frame) return;
-        frame.src = embed + (embed.includes('?') ? '&' : '?') + 'autoplay=1&rel=0&controls=0&playsinline=1&iv_load_policy=3&disablekb=0&vq=small&enablejsapi=1&origin=' + encodeURIComponent(location.origin);
-        if (window.YT && window.YT.Player) {
-          try { if (window.nsYtPlayer) window.nsYtPlayer.destroy(); } catch (_) {}
-          window.nsYtPlayer = new YT.Player(frame, { events: { onReady: function (event) {
-            const root = $('[data-site-player]', sheetHost);
-            const play = $('[data-ns-play]', root), seek = $('[data-ns-seek]', root), vol = $('[data-ns-volume]', root), mute = $('[data-ns-mute]', root), speed = $('[data-ns-speed]', root), full = $('[data-ns-fullscreen]', root), time = $('[data-ns-time]', root);
-            play.onclick = () => event.target.getPlayerState() === 1 ? event.target.pauseVideo() : event.target.playVideo();
-            const back = $('[data-ns-back]', root), forward = $('[data-ns-forward]', root);
-            if (back) back.onclick = () => event.target.seekTo(Math.max(0, event.target.getCurrentTime() - 15), true);
-            if (forward) forward.onclick = () => event.target.seekTo(Math.min(event.target.getDuration() || 0, event.target.getCurrentTime() + 15), true);
-            vol.oninput = () => event.target.setVolume(Number(vol.value));
-            mute.onclick = () => { event.target.isMuted() ? event.target.unMute() : event.target.mute(); mute.textContent = event.target.isMuted() ? '🔊' : '🔇'; };
-            speed.onchange = () => event.target.setPlaybackRate(Number(speed.value));
-            seek.oninput = () => { const d = event.target.getDuration(); if (d) event.target.seekTo(d * Number(seek.value) / 1000, true); };
-            full.onclick = () => { const box = root.querySelector('.site-video-player-frame'); if (!document.fullscreenElement) box.requestFullscreen?.(); else document.exitFullscreen?.(); };
-            event.target.setVolume(80);
-            window.nsPlayerTicker && clearInterval(window.nsPlayerTicker);
-            window.nsPlayerTicker = setInterval(() => {
-              if (!root.isConnected) { clearInterval(window.nsPlayerTicker); return; }
-              const d = event.target.getDuration() || 0, t = event.target.getCurrentTime() || 0;
-              const fmt = n => Math.floor(n / 60) + ':' + String(Math.floor(n % 60)).padStart(2, '0');
-              time.textContent = fmt(t) + ' / ' + fmt(d);
-              if (!seek.matches(':active')) seek.value = d ? String(Math.round(t / d * 1000)) : '0';
-              play.textContent = event.target.getPlayerState() === 1 ? 'Ⅱ' : '▶';
-            }, 500);
-          } } });
-        } else {
-          const api = document.createElement('script'); api.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(api);
-          const previous = window.onYouTubeIframeAPIReady;
-          window.onYouTubeIframeAPIReady = function () { if (typeof previous === 'function') previous(); if (window.nsYtPlayer) window.nsYtPlayer.destroy(); window.nsYtPlayer = new YT.Player(frame, { events: { onReady: function (event) {
-            const root = $('[data-site-player]', sheetHost);
-            const play = $('[data-ns-play]', root), seek = $('[data-ns-seek]', root), vol = $('[data-ns-volume]', root), mute = $('[data-ns-mute]', root), speed = $('[data-ns-speed]', root), full = $('[data-ns-fullscreen]', root), time = $('[data-ns-time]', root);
-            play.onclick = () => event.target.getPlayerState() === 1 ? event.target.pauseVideo() : event.target.playVideo();
-            const back = $('[data-ns-back]', root), forward = $('[data-ns-forward]', root);
-            if (back) back.onclick = () => event.target.seekTo(Math.max(0, event.target.getCurrentTime() - 15), true);
-            if (forward) forward.onclick = () => event.target.seekTo(Math.min(event.target.getDuration() || 0, event.target.getCurrentTime() + 15), true);
-            vol.oninput = () => event.target.setVolume(Number(vol.value));
-            mute.onclick = () => { event.target.isMuted() ? event.target.unMute() : event.target.mute(); mute.textContent = event.target.isMuted() ? '🔊' : '🔇'; };
-            speed.onchange = () => event.target.setPlaybackRate(Number(speed.value));
-            seek.oninput = () => { const d = event.target.getDuration(); if (d) event.target.seekTo(d * Number(seek.value) / 1000, true); };
-            full.onclick = () => { const box = root.querySelector('.site-video-player-frame'); if (!document.fullscreenElement) box.requestFullscreen?.(); else document.exitFullscreen?.(); };
-            event.target.setVolume(80);
-            window.nsPlayerTicker && clearInterval(window.nsPlayerTicker);
-            window.nsPlayerTicker = setInterval(() => { if (!root.isConnected) { clearInterval(window.nsPlayerTicker); return; } const d=event.target.getDuration()||0,t=event.target.getCurrentTime()||0,fmt=n=>Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0');time.textContent=fmt(t)+' / '+fmt(d);if(!seek.matches(':active'))seek.value=d?String(Math.round(t/d*1000)):'0';play.textContent=event.target.getPlayerState()===1?'Ⅱ':'▶';},500);
-          } } }); };
-        }
-        if (title) title.textContent = this.querySelector('b')?.textContent || 'Physics lecture';
+        if (!player || !host) return;
+        try { if (window.nsYtPlayer) window.nsYtPlayer.destroy(); } catch (_) {}
+        window.nsYtPlayer = null;
+        host.innerHTML = '';
         player.hidden = false;
+        if (title) title.textContent = this.querySelector('b')?.textContent || 'Chapter lecture';
         $$('[data-play-video]', sheetHost).forEach((item) => item.classList.toggle('active', item === this));
         player.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+        const play = $('[data-ns-play]', player);
+        const seek = $('[data-ns-seek]', player);
+        const vol = $('[data-ns-volume]', player);
+        const mute = $('[data-ns-mute]', player);
+        const speed = $('[data-ns-speed]', player);
+        const full = $('[data-ns-fullscreen]', player);
+        const time = $('[data-ns-time]', player);
+        const back = $('[data-ns-back]', player);
+        const forward = $('[data-ns-forward]', player);
+
+        try {
+          await ensureYouTubeApi();
+          if (!host.isConnected) return;
+          const playerVars = {
+            autoplay: 1, controls: 0, disablekb: 1, fs: 0, modestbranding: 1,
+            playsinline: 1, rel: 0, iv_load_policy: 3, enablejsapi: 1,
+            origin: window.location.origin
+          };
+          if (!videoId && listId) { playerVars.listType = 'playlist'; playerVars.list = listId; }
+          else if (listId) { playerVars.listType = 'playlist'; playerVars.list = listId; }
+          window.nsYtPlayer = new YT.Player(host, {
+            width: '100%', height: '100%',
+            ...(videoId ? { videoId } : {}),
+            playerVars,
+            events: {
+              onReady: (event) => {
+                const yt = event.target;
+                yt.setVolume(Number(vol?.value || 80));
+                if (play) play.onclick = () => yt.getPlayerState() === 1 ? yt.pauseVideo() : yt.playVideo();
+                if (back) back.onclick = () => yt.seekTo(Math.max(0, yt.getCurrentTime() - 15), true);
+                if (forward) forward.onclick = () => yt.seekTo(Math.min(yt.getDuration() || 0, yt.getCurrentTime() + 15), true);
+                if (vol) vol.oninput = () => yt.setVolume(Number(vol.value));
+                if (mute) mute.onclick = () => {
+                  if (yt.isMuted()) { yt.unMute(); mute.textContent = '🔊'; }
+                  else { yt.mute(); mute.textContent = '🔇'; }
+                };
+                if (speed) speed.onchange = () => yt.setPlaybackRate(Number(speed.value));
+                if (seek) seek.onchange = () => {
+                  const duration = yt.getDuration();
+                  if (duration) yt.seekTo(duration * Number(seek.value) / 1000, true);
+                };
+                if (full) full.onclick = () => {
+                  const box = player.querySelector('.site-video-player-frame');
+                  if (!document.fullscreenElement) {
+                    const request = box?.requestFullscreen || box?.webkitRequestFullscreen;
+                    if (request) request.call(box);
+                  } else {
+                    (document.exitFullscreen || document.webkitExitFullscreen)?.call(document);
+                  }
+                };
+                window.clearInterval(window.nsPlayerTicker);
+                window.nsPlayerTicker = window.setInterval(() => {
+                  if (!player.isConnected || player.hidden || !window.nsYtPlayer) {
+                    window.clearInterval(window.nsPlayerTicker); return;
+                  }
+                  const duration = yt.getDuration() || 0;
+                  const current = yt.getCurrentTime() || 0;
+                  const format = (n) => Math.floor(n / 60) + ':' + String(Math.floor(n % 60)).padStart(2, '0');
+                  if (time) time.textContent = format(current) + ' / ' + format(duration);
+                  if (seek && !seek.matches(':active')) seek.value = duration ? String(Math.round(current / duration * 1000)) : '0';
+                  if (play) play.textContent = yt.getPlayerState() === 1 ? 'Ⅱ' : '▶';
+                }, 500);
+              }
+            }
+          });
+        } catch (_) {
+          host.innerHTML = '<p class="ns-player-error">Video player could not load. Check your connection and try again.</p>';
+        }
       });
     });
+
     const stopVideo = $('[data-stop-video]', sheetHost);
     if (stopVideo) stopVideo.addEventListener('click', function () {
-      const frame = $('[data-site-video]', sheetHost);
+      const host = $('[data-site-video]', sheetHost);
       const player = $('[data-site-player]', sheetHost);
       try { if (window.nsYtPlayer) window.nsYtPlayer.destroy(); } catch (_) {}
       window.nsYtPlayer = null;
-      if (window.nsPlayerTicker) clearInterval(window.nsPlayerTicker);
-      if (frame) frame.src = '';
+      window.clearInterval(window.nsPlayerTicker);
+      if (host) host.innerHTML = '';
       if (player) player.hidden = true;
       $$('[data-play-video]', sheetHost).forEach((item) => item.classList.remove('active'));
     });
