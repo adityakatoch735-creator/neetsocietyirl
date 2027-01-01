@@ -650,3 +650,16 @@ button:active, .btn:active, .icon-btn:active, .physics-open-btn:active { transfo
 .site-video-player-caption>span:after{content:" · Data saver start";display:inline-block;margin-left:7px;color:#7a756b;font-size:10px;font-weight:650}
 .site-video-close{background:#f2e6e1;border:1px solid #ead8d0}
 @media(max-width:520px){.site-video-player{padding:9px}.site-video-player:before{font-size:9px}.site-video-player-caption{gap:8px}}
+
+
+/* Custom NEET Society playback controls (YouTube iframe is the playback engine). */
+.ns-player-controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:11px 4px 3px;color:#32151a}
+.ns-player-controls button,.ns-player-controls select{height:34px;min-width:36px;border:1px solid #e7d8d0;border-radius:9px;background:#fffaf3;color:#6f2031;font-weight:800;padding:0 9px}
+.ns-player-controls button:active{transform:scale(.96)}
+.ns-player-controls [data-ns-time]{font-size:11px;font-variant-numeric:tabular-nums;white-space:nowrap;color:#665d57}
+.ns-player-controls [data-ns-seek]{flex:1 1 120px;min-width:90px;accent-color:#7b2233}
+.ns-player-controls [data-ns-volume]{width:72px;accent-color:#7b2233}
+.ns-player-controls select{font-size:11px}
+.site-video-player-frame:fullscreen{width:100vw;height:100vh;aspect-ratio:auto;border-radius:0}
+.site-video-player-frame:fullscreen iframe{width:100%;height:100%}
+@media(max-width:520px){.ns-player-controls{gap:6px}.ns-player-controls [data-ns-volume]{width:55px}.ns-player-controls [data-ns-time]{font-size:10px}}
