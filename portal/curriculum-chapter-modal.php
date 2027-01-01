@@ -262,8 +262,17 @@ $sections = [
           <div class="chapter-video-links">
             <div class="eyebrow">NEET Society chapter player</div>
             <div class="site-video-player" data-site-player hidden>
-              <div class="site-video-player-frame"><iframe title="Chapter lecture" data-site-video allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></div>
-              <div class="site-video-player-caption"><span data-site-video-title>Now playing</span><button type="button" class="site-video-close" data-stop-video>Close player</button></div>
+              <div class="site-video-player-frame"><div data-site-video-host><iframe title="Chapter lecture" data-site-video allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></div></div>
+              <div class="ns-player-controls" data-ns-controls>
+                <button type="button" data-ns-play aria-label="Play or pause">▶</button>
+                <span data-ns-time>0:00 / 0:00</span>
+                <input data-ns-seek type="range" min="0" max="1000" value="0" aria-label="Seek video">
+                <button type="button" data-ns-mute aria-label="Mute or unmute">🔊</button>
+                <input data-ns-volume type="range" min="0" max="100" value="80" aria-label="Volume">
+                <select data-ns-speed aria-label="Playback speed"><option>0.5</option><option>0.75</option><option selected>1</option><option>1.25</option><option>1.5</option><option>1.75</option><option>2</option></select>
+                <button type="button" data-ns-fullscreen aria-label="Fullscreen">⛶</button>
+              </div>
+              <div class="site-video-player-caption"><span data-site-video-title>Now playing · Data saver</span><button type="button" class="site-video-close" data-stop-video>Close player</button></div>
             </div>
             <?php if (!empty($lectureResources['playlist'])): ?>
               <button type="button" class="chapter-video-link" data-play-video data-video-url="<?= e($lectureResources['playlist']) ?>"><span class="chapter-video-play"><?= icon('play', 17) ?></span><span><b>Full chapter playlist</b><small>Topic-wise classes · YouTube</small></span><?= icon('arrow', 15) ?></button>
